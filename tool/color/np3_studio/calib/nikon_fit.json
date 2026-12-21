@@ -1,0 +1,13 @@
+{
+ "par": {
+  "alpha": 0.09375,
+  "contrast": 0.20812499999999998,
+  "hl": 0.065,
+  "sh": 0.14049999999999999,
+  "sat_up": 1.271875,
+  "g_bright": 0.06,
+  "g_shape": 1.0,
+  "g_chroma": 0.18
+ },
+ "note": "CAL_* pairs DSC_6965..6970 vs 6970; hold-out C100 2.29->1.67; grading brightness damped near black (Classic Neg pair), amplitude halved"
+}

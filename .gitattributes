@@ -1,0 +1,5 @@
+*.json -text
+*.bat text eol=crlf
+*.sh text eol=lf
+*.BIN binary
+*.OMR binary

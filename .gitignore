@@ -1,0 +1,8 @@
+# 올림푸스/OM 펌웨어와 그 수정본은 절대 올리지 않음 (OM 소프트웨어 사용권 계약)
+*.BIN
+*.bin
+!tool/releases/**/card/EM1MOD/LOOKS.BIN
+output/
+__pycache__/
+*.pyc
+input/

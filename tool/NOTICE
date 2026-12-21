@@ -1,0 +1,54 @@
+Caduceus — firmware patches for the Olympus PEN E-P7
+Copyright 2026 cakelesscoder
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains no Olympus / OM Digital Solutions firmware. The builder downloads the
+official firmware from OM's own server on the user's machine.
+
+Third-party:
+- external/oly_fw_analysis (git submodule, fishcu): PEN-F firmware research and MN103 emulator harness,
+  used by the developer verification tools only. It is not part of Caduceus and keeps its own licence
+  (GPL-3.0 for its code); it is not needed to build or install Caduceus.
+- webapp/src/om3.ts, webapp/src/om3names.ts, webapp/src/split.ts, webapp/src/om3films.ts, webapp/src/data/om3films.json
+  (its film sims, androidfanman's own designs) and webapp/tests/om3.test.ts are from Caduceus for OM-3
+  (androidfanman/caduceus-om3 @ 87b3e6f, Apache-2.0, Copyright 2026 androidfanman), unchanged, with a source line added
+  to each .ts file.
+- The colour-grain method (CPU grain on the developed photo through the bus window) follows Caduceus for OM-3
+  (androidfanman/caduceus-om3, Apache-2.0), research/grain/model.py and firmware/src/xblock.s. The E-P7 code in
+  patches/grain_cpu is our own.
+- webapp/public/fonts/om3label.woff2: a renamed ASCII subset of DejaVu Sans Condensed (Bitstream Vera
+  licence; DejaVu changes public domain), see webapp/public/fonts/FONT-LICENSE.txt.
+- 65:24 aspect fixes adapted from flickering-star's work (fork of oly_fw_analysis), with thanks.
+  patches/aspect_fix (issue #23) uses that fork's site list and approach (branch ep7-aperture-ar, GPL-3.0);
+  the stubs and data there are written for our ids 6/7, see docs/ASPECT.md section 1i.
+- Community film recipes are credited to their authors in docs/LIBRARY_V1.md.
+
+"Olympus", "PEN", "OM SYSTEM" and film names are trademarks of their respective owners. Not affiliated
+with OM Digital Solutions, Fujifilm or Kodak.
+
+Research contributions:
+- E-M5 III 1.7 address-mapping correction and reproducibility notes: Roy Kittrell,
+  with AI-assisted preparation; static evidence only, no camera validation.
+
+Noto Sans KR (Google / Adobe), SIL Open Font License 1.1: the E-M1 Mark II recipe panel glyphs (patches/omdem1mk2/ui_panel/font.inc) are rendered from it.
+
+--------------------------------------------------------------------------------
+Olymging Recipe (E-M1 Mark II port)
+
+This folder is a trimmed copy of the Caduceus builder (caduceus.py), from the E-M1 Mark II port
+(github.com/emudojo/caduceus, branch omdem12-implement-colors-more), with one E-M1 Mark II
+release (releases/em1mk2/np3-g37) added by the Olymging Recipe project (gguram). Changes from
+upstream Caduceus: E-M1 Mark II camera support, NP3/OMR colour recipes, recipe slots, film
+grain, star rating and Super Control Panel additions, all expressed as edits.json. olymging.py
+is a Korean front end for caduceus.py and the NP3 -> OMR colour converter (color/, from the
+project's NP3 Studio; color/caduceus/tools/ep7_tone*.py and data/tone_hsm.json are unchanged
+copies from Caduceus, Apache-2.0). Licensed under the Apache License, Version 2.0.
+No OM Digital Solutions firmware is included.
+
+The NP3 parser and Nikon reference model in color/np3/ adapt format knowledge and code from
+MIT-licensed projects; their licences are in color/third_party_licenses/:
+- ssssota/nikon-flexible-color-picture-control, Copyright (c) 2025 TOMIKAWA Sotaro
+- SweetSourFox/open-camera-color-studio, Copyright (c) 2026 Open Camera Color Studio Contributors
+- MJ-best/np3-lab, Copyright (c) 2026 Min Jun (MJ-best)
+"Nikon" and "Picture Control" are trademarks of Nikon Corporation; not affiliated.
