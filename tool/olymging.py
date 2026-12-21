@@ -21,8 +21,8 @@ from pathlib import Path
 TOOL = Path(__file__).resolve().parent
 ROOT = TOOL.parent
 INPUT = ROOT / 'input'
-RELEASE = 'np3-g37'
-VERSION = '1.0 (g37)'
+RELEASE = 'np3-g38'
+VERSION = '1.0 (g38)'
 STOCK_NAME = 'OLY_E_125_3700_0000_0000.BIN'
 
 

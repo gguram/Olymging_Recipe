@@ -38,7 +38,7 @@ Olymging Recipe (E-M1 Mark II port)
 
 This folder is a trimmed copy of the Caduceus builder (caduceus.py), from the E-M1 Mark II port
 (github.com/emudojo/caduceus, branch omdem12-implement-colors-more), with one E-M1 Mark II
-release (releases/em1mk2/np3-g37) added by the Olymging Recipe project (gguram). Changes from
+release (releases/em1mk2/np3-g38) added by the Olymging Recipe project (gguram). Changes from
 upstream Caduceus: E-M1 Mark II camera support, NP3/OMR colour recipes, recipe slots, film
 grain, star rating and Super Control Panel additions, all expressed as edits.json. olymging.py
 is a Korean front end for caduceus.py and the NP3 -> OMR colour converter (color/, from the
