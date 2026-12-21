@@ -129,7 +129,7 @@ def collect_np3(paths):
     for a in paths:
         p = Path(str(a).strip('"'))
         for q in (sorted(p.rglob('*')) if p.is_dir() else [p]):
-            if q.is_file() and q.suffix.upper() == '.NP3' and q not in out:
+            if q.is_file() and q.suffix.upper() in ('.NP3', '.NP2', '.NCP') and q not in out:
                 out.append(q)
     return out
 
@@ -251,7 +251,7 @@ def gui():
     # ---- 레시피 탭
     rc = ttk.Frame(nb, padding=12)
     nb.add(rc, text='  레시피  ')
-    ttk.Label(rc, text='니콘 레시피(.NP3)를 불러와 카메라용 레시피(.OMR)로 바꿉니다.').pack(anchor='w')
+    ttk.Label(rc, text='니콘 레시피(.NP3, .NP2, .NCP)를 불러와 카메라용 레시피(.OMR)로 바꿉니다.').pack(anchor='w')
     ttk.Label(rc, text='톤 커브, 채도, 컬러 블렌더, 컬러 그레이딩을 카메라 색 조절값으로 자동 번역합니다.',
               foreground='#666').pack(anchor='w', pady=(2, 8))
     lrow = ttk.Frame(rc)
@@ -279,7 +279,7 @@ def gui():
     side = ttk.Frame(lrow)
     side.pack(side='left', fill='y', padx=(6, 0))
     ttk.Button(side, text='파일 불러오기', command=lambda: add(filedialog.askopenfilenames(
-        title='NP3 레시피 고르기', filetypes=[('니콘 레시피', '*.NP3'), ('모든 파일', '*.*')]))).pack(fill='x')
+        title='NP3 레시피 고르기', filetypes=[('니콘 레시피', '*.NP3 *.NP2 *.NCP'), ('모든 파일', '*.*')]))).pack(fill='x')
     ttk.Button(side, text='폴더 불러오기', command=lambda: add(
         [d] if (d := filedialog.askdirectory(title='NP3가 든 폴더 고르기')) else [])).pack(fill='x', pady=4)
     ttk.Button(side, text='선택 빼기', command=remove).pack(fill='x')
