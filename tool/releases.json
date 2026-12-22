@@ -1,0 +1,19 @@
+{
+ "_note": "기종별 빌드. 빌드를 바꿀 때는 tool/set_release.py 를 쓰세요. enabled=false면 도구에서 숨김.",
+ "em1mk2": {
+  "enabled": true,
+  "name": "OM-D E-M1 Mark II",
+  "firmware": "3.7",
+  "label": "g41",
+  "builder": "caduceus",
+  "release": "np3-g41",
+  "stock_name": "OLY_E_125_3700_0000_0000.BIN",
+  "stock_size": 93050944,
+  "stock_sha256": "691a8a8e90af75b3848b70856a3a49ef24d72394cdfd2766fa37bdfe6325de70",
+  "card_name": "E1259999.BIN",
+  "catalog": [
+   "OLYE125000000000",
+   "00003000"
+  ]
+ }
+}

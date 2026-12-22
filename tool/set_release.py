@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""기종의 빌드를 바꿉니다 (개발자용).
+
+  python set_release.py em1mk2 <caduceus 릴리스 폴더, 예: .../releases/em1mk2/np3-g40> [--label g40] [--verify 공식.BIN]
+
+가져오는 것: edits.json, SHA256SUMS(펌웨어 해시 줄만), card/ (E-M1 II 기본 목록). 펌웨어 .BIN은 절대 복사하지 않습니다.
+이전 빌드 폴더는 지우고 releases.json의 release/label을 바꿉니다. --verify를 주면 그 공식 파일로 만들어 해시를 확인합니다.
+"""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+TOOL = Path(__file__).resolve().parent
+
+
+def main(a):
+    cam, src = a[0], Path(a[1])
+    label = a[a.index('--label') + 1] if '--label' in a else src.name.split('-')[-1]
+    stock = a[a.index('--verify') + 1] if '--verify' in a else None
+    cfg_path = TOOL / 'releases.json'
+    cfg = json.loads(cfg_path.read_text(encoding='utf-8'))
+    if cam not in cfg:
+        sys.exit(f'모르는 기종: {cam}')
+    spec = json.loads((src / 'edits.json').read_text(encoding='utf-8'))
+    if spec.get('stock_sha256') != cfg[cam]['stock_sha256']:
+        sys.exit('edits.json의 공식 파일 해시가 releases.json과 다릅니다.')
+    keep = ('E1259999.BIN', 'restore-stock.pkg.bin', 'card/') if cam == 'em1mk2' else ('DCOLYMP/', 'restore/')
+    sums = [ln for ln in (src / 'SHA256SUMS').read_text().splitlines()
+            if ln.strip() and ln.split(maxsplit=1)[1].lstrip('*').startswith(keep)]
+    rel = TOOL / 'releases' / cam
+    dst = rel / src.name
+    old = rel / cfg[cam]['release']
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.mkdir(parents=True)
+    shutil.copy2(src / 'edits.json', dst / 'edits.json')
+    (dst / 'SHA256SUMS').write_text('\n'.join(sums) + '\n', newline='\n')
+    if (src / 'card').is_dir():
+        for f in (src / 'card').rglob('*'):
+            if f.is_file() and f.suffix.upper() != '.OMR':
+                (dst / f.relative_to(src)).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dst / f.relative_to(src))
+    if old.exists() and old != dst:
+        shutil.rmtree(old)
+    cfg[cam]['release'], cfg[cam]['label'] = src.name, label
+    cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    print(f'{cam}: {src.name} ({label})')
+    if stock:
+        r = subprocess.run([sys.executable, str(TOOL / 'olymging.py'), '--firmware', stock])
+        print('검증 통과' if r.returncode == 0 else '검증 실패')
+        return r.returncode
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

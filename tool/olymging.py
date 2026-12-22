@@ -1,31 +1,41 @@
 #!/usr/bin/env python3
-"""Olymging Recipe 변환 도구 (OM-D E-M1 Mark II, 펌웨어 3.7)
+"""Olymging Recipe 변환 도구 (OM-D E-M1 Mark II 3.7)
 
 창 하나에 탭 두 개:
-  [펌웨어]  공식 펌웨어 파일(OLY_E_125_3700_0000_0000.BIN)을 불러와 Olymging Recipe 기능을 더한 업데이트 파일을 만듭니다.
+  [펌웨어]  공식 펌웨어 파일을 불러오면 기종을 알아내고, 그 기종용 Olymging Recipe 기능을 더한 업데이트 파일을 만듭니다.
   [레시피]  니콘 픽처 컨트롤 레시피(.NP3)를 불러와 카메라용 레시피(.OMR)로 바꿉니다(색감 자동 변환).
 
   python olymging.py                                   창 열기
-  python olymging.py --firmware [공식.BIN]             펌웨어만 (명령줄)
+  python olymging.py --firmware 공식.BIN               펌웨어만 (명령줄, 기종 자동)
+  python olymging.py --firmware --camera em1mk2        공식 파일 없이 OM 서버에서 받아 만들기
   python olymging.py --recipes 파일.NP3 폴더 ...       레시피만 (명령줄)
 
+기종별 빌드는 tool/releases.json 에서 정합니다(빌드 교체: tool/set_release.py).
 결과는 output/<날짜-시간>/ 에 SD 카드에 그대로 복사할 수 있는 모양으로 생깁니다.
 올림푸스/OM 펌웨어는 이 도구에 들어 있지 않습니다. 카메라와는 통신하지 않습니다.
 """
+import hashlib
+import json
 import os
 import shutil
 import subprocess
 import sys
 import threading
 import time
+import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().parent
 ROOT = TOOL.parent
-RELEASE = 'np3-g38'
-VERSION = '1.0 (g38)'
-STOCK_NAME = 'OLY_E_125_3700_0000_0000.BIN'
-STOCK_SIZE = 93050944
+APP = 'Olymging Recipe 1.1'
+CATALOG = 'https://fw01.om-digitalsolutions.net/ww_inform/fcache.do'
+
+
+def cameras() -> dict:
+    """기종별 설정 (tool/releases.json). enabled가 false인 기종은 도구에서 숨김."""
+    d = json.loads((TOOL / 'releases.json').read_text(encoding='utf-8'))
+    return {k: v for k, v in d.items() if not k.startswith('_') and v.get('enabled', True)}
 
 
 def new_out() -> Path:
@@ -33,12 +43,51 @@ def new_out() -> Path:
 
 
 # ---------------------------------------------------------------- 펌웨어
+def detect(path: Path):
+    """공식 파일 -> (기종 id, 설정). 크기와 SHA-256이 releases.json의 공식 파일과 같아야 함."""
+    size = path.stat().st_size
+    cams = {k: v for k, v in cameras().items() if v['stock_size'] == size}
+    if not cams:
+        return None, None
+    h = hashlib.sha256(path.read_bytes()).hexdigest()
+    for k, v in cams.items():
+        if v['stock_sha256'] == h:
+            return k, v
+    return None, None
+
+
 def find_stock():
-    for d in (ROOT, ROOT / 'input', TOOL, Path.home() / 'Downloads'):
-        p = d / STOCK_NAME
-        if p.is_file() and p.stat().st_size == STOCK_SIZE:
-            return p
+    for k, v in cameras().items():
+        for d in (ROOT, ROOT / 'input', TOOL, Path.home() / 'Downloads'):
+            p = d / v['stock_name']
+            if p.is_file() and p.stat().st_size == v['stock_size']:
+                return p
     return None
+
+
+def fetch_stock(cam, log) -> bytes:
+    """OM Digital Solutions 서버에서 공식 파일 받기 (OM 업데이터와 같은 요청)."""
+    t = time.strftime('%Y%m%d%H%M%S', time.gmtime())
+    hc, fv = cam['catalog']
+    req = (f"<?xml version='1.0' encoding='utf-8'?><firmware_demand><revision>0001</revision>"
+           f"<mac_address>00-00-00-00-00-00</mac_address><time>{t}</time><language>ENU</language>"
+           f"<application>FWUT</application><type>0000</type><version>00005000</version><os>WIN</os>"
+           f"<country_code>0001</country_code><hardwares><firmup_mode>0</firmup_mode><hardware_info>"
+           f"<hard_code>{hc}</hard_code><firmware_version>{fv}</firmware_version>"
+           f"<serial_no>000000000</serial_no></hardware_info></hardwares></firmware_demand>")
+    hdrs = {'User-Agent': 'Olympus', 'Content-Type': 'text/xml; Charset=UTF-8'}
+    with urllib.request.urlopen(urllib.request.Request(CATALOG, req.encode(), hdrs), timeout=60) as r:
+        info = ET.fromstring(r.read()).find('.//firmware_info')
+    if info is None or info.findtext('file_name') != cam['stock_name']:
+        raise RuntimeError(f'OM 서버가 {cam["name"]} {cam["firmware"]} 파일을 주지 않았습니다. 공식 파일을 직접 불러와 주세요.')
+    url = info.findtext('url')
+    log(f'  {cam["stock_name"]} 받는 중 ({url.split("/")[2]})')
+    buf = bytearray()
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Olympus'}), timeout=120) as r:
+        while chunk := r.read(1 << 20):
+            buf += chunk
+            log(f'  {len(buf) >> 20} / {cam["stock_size"] >> 20} MiB', replace=len(buf) > (1 << 20))
+    return bytes(buf)
 
 
 def _run(cmd, log) -> int:
@@ -61,33 +110,54 @@ def _run(cmd, log) -> int:
     return p.wait()
 
 
-def build_firmware(stock, log) -> Path | None:
-    out = new_out()
-    log(f'Olymging Recipe {VERSION}: 공식 펌웨어에 기능을 더합니다.')
+def _build_em1(cam, stock, out, log) -> bool:
     cmd = [sys.executable, str(TOOL / 'caduceus.py'), 'build', '--camera', 'em1mk2',
-           '--release', RELEASE, '--out', str(out)]
+           '--release', cam['release'], '--out', str(out)]
     if stock:
-        log(f'공식 펌웨어 파일: {stock}')
         cmd += ['--stock', str(stock)]
-    else:
-        log('공식 파일을 고르지 않아 OM Digital Solutions 서버에서 공식 3.7 파일을 직접 받습니다.')
     if _run(cmd, log) != 0:
-        log('\n펌웨어를 만들지 못했습니다. 아무 파일도 쓰지 않았습니다.')
-        log(f'공식 파일({STOCK_NAME}, 93,050,944바이트)이 맞는지 확인해 주세요.')
-        return None
+        return False
     if _run([sys.executable, str(TOOL / 'caduceus.py'), 'verify', str(out)], log) != 0:
         log('\n검사에 실패했습니다. 이 파일은 카메라에 넣지 마세요.')
+        return False
+    return True
+
+
+def build_firmware(stock, log, cam_id=None) -> Path | None:
+    cams = cameras()
+    if stock:
+        cam_id, cam = detect(Path(stock))
+        if not cam:
+            log(f'공식 펌웨어 파일이 아닙니다: {stock}')
+            log('지원 파일: ' + ', '.join(f'{c["name"]} {c["firmware"]} ({c["stock_name"]})' for c in cams.values()))
+            return None
+    else:
+        cam = cams.get(cam_id)
+        if not cam:
+            log('기종을 골라 주세요.')
+            return None
+    out = new_out()
+    log(f'{APP}: {cam["name"]} {cam["firmware"]} 공식 펌웨어에 기능을 더합니다 (빌드 {cam["label"]}).')
+    log(f'공식 펌웨어 파일: {stock}' if stock else
+        f'공식 파일을 고르지 않아 OM Digital Solutions 서버에서 공식 {cam["firmware"]} 파일을 직접 받습니다.')
+    ok = _build_em1(cam, stock, out, log)
+    if not ok:
+        log('\n펌웨어를 만들지 못했습니다. 아무 파일도 쓰지 않았습니다.')
+        if out.exists() and not any(out.rglob('*.BIN')):
+            shutil.rmtree(out, ignore_errors=True)
         return None
     (out / 'info').mkdir(exist_ok=True)
     for f in ('SHA256SUMS', 'RELEASE', 'CAMERA'):        # 검사가 끝난 기록은 info 폴더로
         if (out / f).is_file():
             (out / f).replace(out / 'info' / f)
+    (out / 'info' / 'BUILD').write_text(f'{cam["name"]} {cam["firmware"]} {cam["label"]}\n', encoding='utf-8')
     n = bundled_recipes(out / 'EM1MOD')
+    card = cam['card_name']
     log('\n완료했습니다. 결과 폴더:')
     log(f'  {out}')
-    log('  DCOLYMP\\E1259999.BIN   수정된 펌웨어         -> SD 카드 맨 위로')
-    log(f'  EM1MOD\\                목록 파일 + 기본 레시피 {n}개 -> SD 카드 맨 위로')
-    log('  restore\\E1259999.BIN   순정 되돌리기용       -> 컴퓨터에 보관 (카드에 넣지 않음)')
+    log(f'  DCOLYMP\\{card}   수정된 펌웨어         -> SD 카드 맨 위로')
+    log(f'  EM1MOD\\                기본 레시피 {n}개 -> SD 카드 맨 위로')
+    log(f'  restore\\{card}   순정 되돌리기용       -> 컴퓨터에 보관 (카드에 넣지 않음)')
     return out
 
 
@@ -168,7 +238,7 @@ def gui():
     from tkinter.scrolledtext import ScrolledText
 
     root = tk.Tk()
-    root.title(f'Olymging Recipe {VERSION} - OM-D E-M1 Mark II')
+    root.title(f'{APP} - ' + ', '.join(c['name'] for c in cameras().values()))
     root.geometry('760x560')
     root.minsize(620, 460)
     nb = ttk.Notebook(root)
@@ -208,10 +278,11 @@ def gui():
         threading.Thread(target=run, daemon=True).start()
 
     # ---- 펌웨어 탭
+    cams = cameras()
     fw = ttk.Frame(nb, padding=12)
     nb.add(fw, text='  펌웨어  ')
-    ttk.Label(fw, text='공식 펌웨어 3.7 파일을 불러와 기능을 더한 업데이트 파일을 만듭니다.').pack(anchor='w')
-    ttk.Label(fw, text='파일이 없으면 비워 두세요. OM Digital Solutions 서버에서 공식 파일을 직접 받습니다.',
+    ttk.Label(fw, text='공식 펌웨어 파일을 불러오면 기종을 알아내 그 기종용 업데이트 파일을 만듭니다.').pack(anchor='w')
+    ttk.Label(fw, text='지원: ' + ', '.join(f'{c["name"]} {c["firmware"]}' for c in cams.values()),
               foreground='#666').pack(anchor='w', pady=(2, 8))
     row = ttk.Frame(fw)
     row.pack(fill='x')
@@ -221,10 +292,34 @@ def gui():
 
     def pick_stock():
         p = filedialog.askopenfilename(title='공식 펌웨어 파일 고르기',
-                                       filetypes=[('E-M1 II 펌웨어', 'OLY_E_125_*.BIN'), ('BIN', '*.BIN'), ('모든 파일', '*.*')])
+                                       filetypes=[('올림푸스 펌웨어', 'OLY_E_*.BIN'), ('BIN', '*.BIN'), ('모든 파일', '*.*')])
         if p:
             st.set(p)
     ttk.Button(row, text='불러오기', command=pick_stock).pack(side='left')
+    info = tk.StringVar()
+    ttk.Label(fw, textvariable=info).pack(anchor='w', pady=(6, 0))
+    # 파일이 없을 때: 기종을 골라 OM 서버에서 받기
+    dl = ttk.Frame(fw)
+    cam_sel = tk.StringVar(value=next(iter(cams)))
+    ttk.Label(dl, text='파일 없이 서버에서 받기:').pack(side='left')
+    for k, c in cams.items():
+        ttk.Radiobutton(dl, text=f'{c["name"]} {c["firmware"]}', value=k, variable=cam_sel).pack(side='left', padx=4)
+
+    def on_path(*_):
+        s = st.get().strip()
+        if not s:
+            info.set('')
+            dl.pack(anchor='w', pady=(6, 0), before=brow)
+            return
+        dl.pack_forget()
+        p = Path(s)
+        if not p.is_file():
+            info.set('파일을 찾을 수 없습니다.')
+            return
+        k, c = detect(p)
+        info.set(f'감지된 기종: {c["name"]} {c["firmware"]}  (빌드 {c["label"]})' if c else
+                 '지원하는 공식 펌웨어 파일이 아닙니다.')
+    st.trace_add('write', on_path)
     brow = ttk.Frame(fw)
     brow.pack(fill='x', pady=8)
     fw_go = ttk.Button(brow, text='펌웨어 만들기')
@@ -234,6 +329,7 @@ def gui():
     fw_box, fw_log = make_log(fw)
     fw_box.pack(fill='both', expand=True)
     fw_res = {}
+    on_path()
 
     def fw_run():
         s = st.get().strip()
@@ -244,7 +340,8 @@ def gui():
         def done(res):
             fw_res['out'] = res
             fw_open.configure(state='normal' if res else 'disabled')
-        worker([fw_go], lambda: build_firmware(Path(s) if s else None, fw_log), done)
+        cid = cam_sel.get()
+        worker([fw_go], lambda: build_firmware(Path(s) if s else None, fw_log, cid), done)
     fw_go.configure(command=fw_run)
     fw_open.configure(command=lambda: open_dir(fw_res.get('out')))
 
@@ -317,8 +414,10 @@ def cli(argv) -> int:
         log('Python 3.10 이상이 필요합니다.')
         return 1
     if argv[0] == '--firmware':
-        stock = Path(argv[1]) if len(argv) > 1 else find_stock()
-        return 0 if build_firmware(stock, log) else 1
+        cam = argv[argv.index('--camera') + 1] if '--camera' in argv else None
+        files = [a for a in argv[1:] if not a.startswith('--') and a != cam]
+        stock = Path(files[0]) if files else (None if cam else find_stock())
+        return 0 if build_firmware(stock, log, cam) else 1
     if argv[0] == '--recipes':
         return 0 if convert_recipes(collect_np3(argv[1:]), log) else 1
     log(__doc__)
