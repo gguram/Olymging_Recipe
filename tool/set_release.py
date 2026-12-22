@@ -2,6 +2,7 @@
 """기종의 빌드를 바꿉니다 (개발자용).
 
   python set_release.py em1mk2 <caduceus 릴리스 폴더, 예: .../releases/em1mk2/np3-g40> [--label g40] [--verify 공식.BIN]
+  python set_release.py em5mk2 <E-M5 II 릴리스 폴더, 예: .../release_em5/np3-v8g>     [--label v8g] [--verify 공식.BIN]
 
 가져오는 것: edits.json, SHA256SUMS(펌웨어 해시 줄만), card/ (E-M1 II 기본 목록). 펌웨어 .BIN은 절대 복사하지 않습니다.
 이전 빌드 폴더는 지우고 releases.json의 release/label을 바꿉니다. --verify를 주면 그 공식 파일로 만들어 해시를 확인합니다.

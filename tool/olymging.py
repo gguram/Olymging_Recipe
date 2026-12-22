@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Olymging Recipe 변환 도구 (OM-D E-M1 Mark II 3.7)
+"""Olymging Recipe 변환 도구 (OM-D E-M1 Mark II 3.7, E-M5 Mark II 4.1)
 
 창 하나에 탭 두 개:
   [펌웨어]  공식 펌웨어 파일을 불러오면 기종을 알아내고, 그 기종용 Olymging Recipe 기능을 더한 업데이트 파일을 만듭니다.
-  [레시피]  니콘 픽처 컨트롤 레시피(.NP3)를 불러와 카메라용 레시피(.OMR)로 바꿉니다(색감 자동 변환).
+  [레시피]  니콘 픽처 컨트롤 레시피(.NP3)를 불러와 카메라용 레시피(.OMR)로 바꿉니다(색감 자동 변환, 두 기종 공통).
 
   python olymging.py                                   창 열기
   python olymging.py --firmware 공식.BIN               펌웨어만 (명령줄, 기종 자동)
-  python olymging.py --firmware --camera em1mk2        공식 파일 없이 OM 서버에서 받아 만들기
+  python olymging.py --firmware --camera em5mk2        공식 파일 없이 OM 서버에서 받아 만들기
   python olymging.py --recipes 파일.NP3 폴더 ...       레시피만 (명령줄)
 
 기종별 빌드는 tool/releases.json 에서 정합니다(빌드 교체: tool/set_release.py).
@@ -123,6 +123,18 @@ def _build_em1(cam, stock, out, log) -> bool:
     return True
 
 
+def _build_em5(cam, stock, out, log) -> bool:
+    sys.path.insert(0, str(TOOL))
+    import em5_build
+    try:
+        data = Path(stock).read_bytes() if stock else fetch_stock(cam, log)
+        em5_build.build(TOOL / 'releases' / 'em5mk2' / cam['release'], data, out, log=lambda s: log('  ' + s))
+        return True
+    except (em5_build.Refuse, OSError, RuntimeError, ET.ParseError) as e:
+        log('  ' + str(e))
+        return False
+
+
 def build_firmware(stock, log, cam_id=None) -> Path | None:
     cams = cameras()
     if stock:
@@ -140,7 +152,7 @@ def build_firmware(stock, log, cam_id=None) -> Path | None:
     log(f'{APP}: {cam["name"]} {cam["firmware"]} 공식 펌웨어에 기능을 더합니다 (빌드 {cam["label"]}).')
     log(f'공식 펌웨어 파일: {stock}' if stock else
         f'공식 파일을 고르지 않아 OM Digital Solutions 서버에서 공식 {cam["firmware"]} 파일을 직접 받습니다.')
-    ok = _build_em1(cam, stock, out, log)
+    ok = (_build_em1 if cam['builder'] == 'caduceus' else _build_em5)(cam, stock, out, log)
     if not ok:
         log('\n펌웨어를 만들지 못했습니다. 아무 파일도 쓰지 않았습니다.')
         if out.exists() and not any(out.rglob('*.BIN')):

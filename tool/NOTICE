@@ -52,3 +52,8 @@ MIT-licensed projects; their licences are in color/third_party_licenses/:
 - SweetSourFox/open-camera-color-studio, Copyright (c) 2026 Open Camera Color Studio Contributors
 - MJ-best/np3-lab, Copyright (c) 2026 Min Jun (MJ-best)
 "Nikon" and "Picture Control" are trademarks of Nikon Corporation; not affiliated.
+
+E-M5 Mark II (firmware 4.1) support
+  tool/em5_build.py and tool/releases/em5mk2/ apply the E-M5 Mark II port of the same
+  recipe, grain and rating features to the official OLY_E_118_4100_0000_0000.BIN on the
+  user's computer. Only patch data (edits.json) and hashes are included, no firmware.
