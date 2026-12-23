@@ -1,0 +1,106 @@
+# Olymging Recipe
+
+[한국어](README.md) | **English**
+
+An unofficial firmware patcher and recipe converter that adds color recipes, film grain and star ratings to the OM-D E-M1 Mark II and E-M5 Mark II.
+
+| Camera | Official firmware | Official file |
+|---|---|---|
+| OM-D E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` |
+| OM-D E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` |
+
+The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii). Screenshots show the camera in Korean; English menu names are given in the text.
+
+> [!WARNING]
+> **You install and use this entirely at your own risk (damage, bricking, data loss, loss of warranty and so on).**
+> The authors accept no liability for any damage. This is a personal project, not affiliated with Olympus or OM Digital Solutions.
+> Do not share the firmware files you build (the OM software license forbids redistribution).
+
+## Features
+
+### Color recipes
+Converts Nikon Picture Control recipes (.NP3) into camera recipes (.OMR) that you pick straight from the Picture Mode list. Load up to 32 from the card, then set the slot order and the mix amount.
+
+![Recipe list](docs/img/1_recipe_list.png)
+
+### Film grain
+Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel. Applied to JPEGs only.
+
+![Grain icon on the shooting info screen](docs/img/4_grain_info.png)
+
+### Star ratings
+Rate images in playback with the front buttons (Fn1/Fn2). Lightroom and Windows Explorer read the rating (XMP inside JPGs, a .XMP sidecar for ORFs).
+
+## Using the Super Control Panel
+Press **OK** on the shooting screen to open the Super Control Panel. Move between cells with the **rear dial** (or the arrow pad).
+
+![Super Control Panel areas](docs/img/3_scp_areas.png)
+
+| Area | Front dial | OK |
+|---|---|---|
+| ① Picture Mode cell: recipe | Steps through recipes and picture modes | Opens the list to pick one |
+| ② Filter cell: grain | Strength Off → 1 … 6 | Size S → M → L |
+
+- Cell ① shows the selected recipe's name.
+- In the Monotone picture mode, cell ② goes back to the stock monochrome filter cell.
+
+## Requirements
+- A camera running the official firmware in the table above, a fully charged battery, an SD card
+- [Python 3.10 or later](https://www.python.org/downloads/) (on Windows, tick "Add python.exe to PATH" during setup)
+
+## Installation
+1. Download with **Code > Download ZIP** and unzip.
+2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`).
+3. **Firmware tab**: load the official firmware file for your camera; the detected camera is shown. Click **펌웨어 만들기** (Build firmware). Without the file, leave the field empty and pick your camera; the tool downloads it from the OM server.
+4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer.
+5. Put the card in the camera while it is off, then **hold the OK button and turn the camera on.** Do not turn it off or remove the card until the update finishes.
+6. Afterwards, delete only the `.BIN` inside `DCOLYMP` on the card.
+
+## Adding recipes
+1. On the **Recipe tab**, load NP3 files and click **변환하기** (Convert).
+2. Put the resulting `.OMR` files in the card's `EM1MOD` folder.
+3. On the camera, place them in slots with **Manage recipes** (below).
+
+The sources of the 5 bundled recipes are listed in `recipes/README.md`.
+
+## Managing recipes
+**Menu > Shooting Menu 1 > Manage recipes** (right below Picture Mode)
+
+![Manage recipes menu](docs/img/5_mgr_menu.png)
+
+16 slots are shown. Blue boxes are filled slots (name and mix amount); orange boxes are empty slots. Empty slots are hidden from the Picture Mode list and the dial.
+
+![Slot list](docs/img/6_mgr_slots.png)
+
+Select a slot and press **OK** to open its menu.
+
+![Slot menu](docs/img/7_mgr_slot_menu.png)
+
+| | Menu | What it does |
+|---|---|---|
+| ① | Mix | How strongly the recipe is applied, 100%–10% |
+| ② | Move to another slot | Pick the target slot and press OK; the two slots swap places |
+| ③ | Import from card | Pick from the recipes in the card's `EM1MOD` (15 per page, up to 32) to put in this slot (add or replace) |
+| ④ | Clear slot | Press OK twice to empty the slot (delete) |
+
+③ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
+
+![Import from card](docs/img/8_mgr_import.png)
+
+① Mix:
+
+![Mix](docs/img/9_mgr_mix.png)
+
+**MENU** goes back. Slots are stored in the camera and stay after the card is removed.
+
+## Differences on the E-M5 Mark II
+- **Choosing and managing recipes**: Menu > Shooting Menu 1 > Picture Mode. The recipe, grain, rating button and Manage recipes rows are inside that list (below Underwater). There are 21 slots.
+- **Super Control Panel**: the Picture Mode cell shows the recipe name, but recipes are chosen only from the menu. Grain is set in the color space (sRGB) cell: dial for strength, OK for size. Change the color space in the Custom Menu.
+- **Star ratings**: in playback (single image), the button beside the lens. Set how many stars it gives in the rating button row of the Picture Mode list.
+- The card folder name (`EM1MOD`) and recipe files (.OMR) are the same on both cameras.
+
+## Restoring stock firmware
+Put the `.BIN` from the output folder's `restore` into `DCOLYMP/` on the card and update as in installation step 5.
+
+## License
+Apache License 2.0. Based on [Caduceus](https://github.com/cakelesscoder/caduceus-ep7) and its [E-M1 Mark II port](https://github.com/emudojo/caduceus). Sources and third-party licenses: `tool/NOTICE`.

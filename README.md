@@ -1,5 +1,7 @@
 # Olymging Recipe
 
+**한국어** | [English](README_EN.md)
+
 OM-D E-M1 Mark II, E-M5 Mark II에 컬러 레시피, 필름 그레인, 별점을 더하는 비공식 펌웨어 수정·레시피 변환 도구.
 
 | 기종 | 공식 펌웨어 | 공식 파일 |
