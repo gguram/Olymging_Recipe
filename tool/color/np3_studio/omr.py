@@ -9,6 +9,7 @@ Command line:  python omr.py FILE.NP3 [...] [-o DIR] [--no-bridge]     python om
 """
 import glob, json, os, struct, sys, zlib
 import numpy as np
+from i18n import T, TM
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
@@ -124,10 +125,10 @@ def to_np3(r):
 
 
 def report(r):
-    m = r["meta"]; t = ["%s  등급 %s  평균 ΔE %.2f  p95 %.2f" % (r["name"], r["grade"], m["mean"], m["p95"])]
+    m = r["meta"]; t = [T("%s  등급 %s  평균 ΔE %.2f  p95 %.2f") % (r["name"], r["grade"], m["mean"], m["p95"])]
     if m["low_confidence"]:
-        t.append("신뢰도 낮음: 니콘 계산식 가정에 민감한 레시피 (U %.1f)" % m["U"])
-    t += ["주의: " + k for k, (_, _, o) in m["guards"].items() if not o] + m["notes"]; return "\n  ".join(t)
+        t.append(T("신뢰도 낮음: 니콘 계산식 가정에 민감한 레시피 (U %.1f)") % m["U"])
+    t += [T("주의") + ": " + TM(k) for k, (_, _, o) in m["guards"].items() if not o] + [TM(x) for x in m["notes"]]; return "\n  ".join(t)
 
 
 def main(a):

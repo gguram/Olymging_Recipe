@@ -52,7 +52,7 @@
 
 ## 설치
 1. **Code > Download ZIP**으로 받아 압축을 풉니다.
-2. `Olymging_Windows.bat` 실행 (macOS/Linux: `sh Olymging_Mac_Linux.sh`).
+2. `Olymging_Windows.bat` 실행 (macOS/Linux: `sh Olymging_Mac_Linux.sh`). 화면은 컴퓨터 언어를 따르고, 창 오른쪽 위에서 한국어와 영어를 바꿀 수 있습니다.
 3. **펌웨어 탭**: 기종의 공식 펌웨어 파일을 불러오면 기종이 표시됩니다. **펌웨어 만들기**. 파일이 없으면 비워 두고 기종을 고르면 OM 서버에서 받습니다.
 4. 결과 폴더의 `DCOLYMP`, `EM1MOD`를 SD 카드 맨 위에 복사합니다. `restore`는 컴퓨터에 보관합니다.
 5. 전원을 끈 카메라에 카드를 넣고 **OK 버튼을 누른 채 전원을 켭니다.** 끝날 때까지 전원을 끄거나 카드를 빼지 마세요.

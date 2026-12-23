@@ -9,7 +9,9 @@
   python olymging.py --firmware 공식.BIN               펌웨어만 (명령줄, 기종 자동)
   python olymging.py --firmware --camera em5mk2        공식 파일 없이 OM 서버에서 받아 만들기
   python olymging.py --recipes 파일.NP3 폴더 ...       레시피만 (명령줄)
+  python olymging.py --lang en                         화면 언어 (ko, en. 창 오른쪽 위에서도 바꿈)
 
+언어 파일: tool/lang/*.json (이 도구), tool/color/np3_studio/lang/*.json (변환기). 파일을 더하면 언어가 늘어남.
 기종별 빌드는 tool/releases.json 에서 정합니다(빌드 교체: tool/set_release.py).
 결과는 output/<날짜-시간>/ 에 SD 카드에 그대로 복사할 수 있는 모양으로 생깁니다.
 올림푸스/OM 펌웨어는 이 도구에 들어 있지 않습니다. 카메라와는 통신하지 않습니다.
@@ -28,6 +30,11 @@ from pathlib import Path
 
 TOOL = Path(__file__).resolve().parent
 ROOT = TOOL.parent
+sys.path.insert(0, str(TOOL / 'color' / 'np3_studio'))
+import i18n                        # noqa: E402  (NP3 Studio와 같은 파일)
+from i18n import T, TM             # noqa: E402
+i18n.add_dir(str(TOOL / 'lang'))
+SETTINGS = ROOT / 'settings.json'
 APP = 'Olymging Recipe 1.1'
 CATALOG = 'https://fw01.om-digitalsolutions.net/ww_inform/fcache.do'
 
@@ -40,6 +47,20 @@ def cameras() -> dict:
 
 def new_out() -> Path:
     return ROOT / 'output' / time.strftime('%Y%m%d-%H%M%S')
+
+
+def saved_lang() -> str:
+    try:
+        return json.loads(SETTINGS.read_text(encoding='utf-8')).get('lang', '')
+    except (OSError, ValueError, AttributeError):
+        return ''                  # 고른 적 없음 -> 컴퓨터 언어
+
+
+def save_lang(code):
+    try:
+        SETTINGS.write_text(json.dumps({'lang': code}), encoding='utf-8')
+    except OSError:
+        pass                       # 저장이 안 돼도 이번 실행에는 적용됨
 
 
 # ---------------------------------------------------------------- 펌웨어
@@ -79,9 +100,9 @@ def fetch_stock(cam, log) -> bytes:
     with urllib.request.urlopen(urllib.request.Request(CATALOG, req.encode(), hdrs), timeout=60) as r:
         info = ET.fromstring(r.read()).find('.//firmware_info')
     if info is None or info.findtext('file_name') != cam['stock_name']:
-        raise RuntimeError(f'OM 서버가 {cam["name"]} {cam["firmware"]} 파일을 주지 않았습니다. 공식 파일을 직접 불러와 주세요.')
+        raise RuntimeError(T('OM 서버가 {name} {fw} 파일을 주지 않았습니다. 공식 파일을 직접 불러와 주세요.', name=cam['name'], fw=cam['firmware']))
     url = info.findtext('url')
-    log(f'  {cam["stock_name"]} 받는 중 ({url.split("/")[2]})')
+    log(T('  {file} 받는 중 ({host})', file=cam['stock_name'], host=url.split('/')[2]))
     buf = bytearray()
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Olympus'}), timeout=120) as r:
         while chunk := r.read(1 << 20):
@@ -118,7 +139,7 @@ def _build_em1(cam, stock, out, log) -> bool:
     if _run(cmd, log) != 0:
         return False
     if _run([sys.executable, str(TOOL / 'caduceus.py'), 'verify', str(out)], log) != 0:
-        log('\n검사에 실패했습니다. 이 파일은 카메라에 넣지 마세요.')
+        log(T('\n검사에 실패했습니다. 이 파일은 카메라에 넣지 마세요.'))
         return False
     return True
 
@@ -140,21 +161,21 @@ def build_firmware(stock, log, cam_id=None) -> Path | None:
     if stock:
         cam_id, cam = detect(Path(stock))
         if not cam:
-            log(f'공식 펌웨어 파일이 아닙니다: {stock}')
-            log('지원 파일: ' + ', '.join(f'{c["name"]} {c["firmware"]} ({c["stock_name"]})' for c in cams.values()))
+            log(T('공식 펌웨어 파일이 아닙니다: {path}', path=stock))
+            log(T('지원 파일: ') + ', '.join(f'{c["name"]} {c["firmware"]} ({c["stock_name"]})' for c in cams.values()))
             return None
     else:
         cam = cams.get(cam_id)
         if not cam:
-            log('기종을 골라 주세요.')
+            log(T('기종을 골라 주세요.'))
             return None
     out = new_out()
-    log(f'{APP}: {cam["name"]} {cam["firmware"]} 공식 펌웨어에 기능을 더합니다 (빌드 {cam["label"]}).')
-    log(f'공식 펌웨어 파일: {stock}' if stock else
-        f'공식 파일을 고르지 않아 OM Digital Solutions 서버에서 공식 {cam["firmware"]} 파일을 직접 받습니다.')
+    log(T('{app}: {name} {fw} 공식 펌웨어에 기능을 더합니다 (빌드 {build}).', app=APP, name=cam['name'], fw=cam['firmware'], build=cam['label']))
+    log(T('공식 펌웨어 파일: {path}', path=stock) if stock else
+        T('공식 파일을 고르지 않아 OM Digital Solutions 서버에서 공식 {fw} 파일을 직접 받습니다.', fw=cam['firmware']))
     ok = (_build_em1 if cam['builder'] == 'caduceus' else _build_em5)(cam, stock, out, log)
     if not ok:
-        log('\n펌웨어를 만들지 못했습니다. 아무 파일도 쓰지 않았습니다.')
+        log(T('\n펌웨어를 만들지 못했습니다. 아무 파일도 쓰지 않았습니다.'))
         if out.exists() and not any(out.rglob('*.BIN')):
             shutil.rmtree(out, ignore_errors=True)
         return None
@@ -165,11 +186,11 @@ def build_firmware(stock, log, cam_id=None) -> Path | None:
     (out / 'info' / 'BUILD').write_text(f'{cam["name"]} {cam["firmware"]} {cam["label"]}\n', encoding='utf-8')
     n = bundled_recipes(out / 'EM1MOD')
     card = cam['card_name']
-    log('\n완료했습니다. 결과 폴더:')
+    log(T('\n완료했습니다. 결과 폴더:'))
     log(f'  {out}')
-    log(f'  DCOLYMP\\{card}   수정된 펌웨어         -> SD 카드 맨 위로')
-    log(f'  EM1MOD\\                기본 레시피 {n}개 -> SD 카드 맨 위로')
-    log(f'  restore\\{card}   순정 되돌리기용       -> 컴퓨터에 보관 (카드에 넣지 않음)')
+    log(T('  {path}   수정된 펌웨어         -> SD 카드 맨 위로', path=f'DCOLYMP\\{card}'))
+    log(T('  {path}                기본 레시피 {n}개 -> SD 카드 맨 위로', path='EM1MOD\\', n=n))
+    log(T('  {path}   순정 되돌리기용       -> 컴퓨터에 보관 (카드에 넣지 않음)', path=f'restore\\{card}'))
     return out
 
 
@@ -190,9 +211,9 @@ def load_converter(log):
     try:
         import numpy  # noqa: F401
     except ImportError:
-        log('색 변환에 필요한 numpy를 설치합니다 (python -m pip install --user numpy) ...')
+        log(T('색 변환에 필요한 numpy를 설치합니다 (python -m pip install --user numpy) ...'))
         if _run([sys.executable, '-m', 'pip', 'install', '--user', 'numpy>=2.0'], log) != 0:
-            log('numpy를 설치하지 못했습니다. 명령 프롬프트에서 "python -m pip install numpy"를 실행해 주세요.')
+            log(T('numpy를 설치하지 못했습니다. 명령 프롬프트에서 "python -m pip install numpy"를 실행해 주세요.'))
             return None
         import importlib
         import site
@@ -218,14 +239,14 @@ def collect_np3(paths):
 
 def convert_recipes(np3s, log) -> Path | None:
     if not np3s:
-        log('바꿀 .NP3 파일이 없습니다.')
+        log(T('바꿀 .NP3 파일이 없습니다.'))
         return None
     omr = load_converter(log)
     if omr is None:
         return None
     dest = new_out() / 'EM1MOD'
     dest.mkdir(parents=True, exist_ok=True)
-    log(f'NP3 {len(np3s)}개를 카메라용 OMR로 바꿉니다 (한 개에 몇 초씩 걸립니다).')
+    log(T('레시피 {n}개를 카메라용 OMR로 바꿉니다 (한 개에 몇 초씩 걸립니다).', n=len(np3s)))
     used, done = set(), 0
     for i, p in enumerate(np3s, 1):
         try:
@@ -236,28 +257,45 @@ def convert_recipes(np3s, log) -> Path | None:
             log(f'{i}/{len(np3s)}  {p.name} -> {k}.OMR\n    ' + omr.report(r))
             done += 1
         except Exception as e:     # 한 파일이 잘못돼도 나머지는 계속
-            log(f'{i}/{len(np3s)}  {p.name}: 바꾸지 못함 ({e})')
-    log(f'\n완료했습니다. {done}개를 만들었습니다. 결과 폴더:')
+            log(f'{i}/{len(np3s)}  ' + T('{file}: 바꾸지 못함 ({why})', file=p.name, why=TM(str(e))))
+    log(T('\n완료했습니다. {n}개를 만들었습니다. 결과 폴더:', n=done))
     log(f'  {dest}')
-    log('  이 EM1MOD 폴더의 .OMR 파일을 SD 카드의 EM1MOD 폴더에 넣고 카메라에서 "카드에서 가져오기"를 하세요.')
+    log(T('  이 EM1MOD 폴더의 .OMR 파일을 SD 카드의 EM1MOD 폴더에 넣고 카메라에서 "카드에서 가져오기"를 하세요.'))
     return dest.parent
 
 
 # ---------------------------------------------------------------- 창
 def gui():
     import tkinter as tk
-    from tkinter import filedialog, ttk
-    from tkinter.scrolledtext import ScrolledText
 
     root = tk.Tk()
     root.title(f'{APP} - ' + ', '.join(c['name'] for c in cameras().values()))
     root.geometry('760x560')
     root.minsize(620, 460)
+    keep = dict(stock=str(find_stock() or ''), cam=next(iter(cameras())), files=[], fw={}, rc={}, logs={}, tab=0)
+    build_window(root, keep)
+    root.mainloop()
+
+
+def build_window(root, keep):
+    """창 내용. 언어를 바꾸면 keep(고른 파일, 결과, 기록)을 그대로 두고 다시 그림."""
+    import tkinter as tk
+    from tkinter import filedialog, ttk
+    from tkinter.scrolledtext import ScrolledText
+
+    for w in root.winfo_children():
+        w.destroy()
+    busy = []                      # 실행 중인 작업 (그동안 언어 바꾸기를 막음)
     nb = ttk.Notebook(root)
     nb.pack(fill='both', expand=True, padx=10, pady=10)
 
-    def make_log(parent):
+    def make_log(parent, key):
         box = ScrolledText(parent, height=14, state='disabled', wrap='word', font=('Consolas', 9))
+        if keep['logs'].get(key):
+            box.configure(state='normal')
+            box.insert('end', keep['logs'][key])
+            box.see('end')
+            box.configure(state='disabled')
 
         def log(s, replace=False):
             def f():
@@ -267,6 +305,7 @@ def gui():
                 box.insert('end', s + '\n')
                 box.see('end')
                 box.configure(state='disabled')
+                keep['logs'][key] = box.get('1.0', 'end-1c')
             root.after(0, f)
         return box, log
 
@@ -280,45 +319,57 @@ def gui():
     def worker(btns, job, done):
         for b in btns:
             b.configure(state='disabled')
+        busy.append(1)
+        lang_box.configure(state='disabled')
+
+        def finish(res):
+            for b in btns:
+                b.configure(state='normal')
+            busy.pop()
+            if not busy:
+                lang_box.configure(state='readonly')
+            done(res)
 
         def run():
             res = None
             try:
                 res = job()
             finally:
-                root.after(0, lambda: ([b.configure(state='normal') for b in btns], done(res)))
+                root.after(0, lambda: finish(res))
         threading.Thread(target=run, daemon=True).start()
 
     # ---- 펌웨어 탭
     cams = cameras()
     fw = ttk.Frame(nb, padding=12)
-    nb.add(fw, text='  펌웨어  ')
-    ttk.Label(fw, text='공식 펌웨어 파일을 불러오면 기종을 알아내 그 기종용 업데이트 파일을 만듭니다.').pack(anchor='w')
-    ttk.Label(fw, text='지원: ' + ', '.join(f'{c["name"]} {c["firmware"]}' for c in cams.values()),
+    nb.add(fw, text=T('  펌웨어  '))
+    ttk.Label(fw, text=T('공식 펌웨어 파일을 불러오면 기종을 알아내 그 기종용 업데이트 파일을 만듭니다.')).pack(anchor='w')
+    ttk.Label(fw, text=T('지원: ') + ', '.join(f'{c["name"]} {c["firmware"]}' for c in cams.values()),
               foreground='#666').pack(anchor='w', pady=(2, 8))
     row = ttk.Frame(fw)
     row.pack(fill='x')
-    ttk.Label(row, text='공식 펌웨어').pack(side='left')
-    st = tk.StringVar(value=str(find_stock() or ''))
+    ttk.Label(row, text=T('공식 펌웨어')).pack(side='left')
+    st = tk.StringVar(value=keep['stock'])
     ttk.Entry(row, textvariable=st).pack(side='left', fill='x', expand=True, padx=6)
 
     def pick_stock():
-        p = filedialog.askopenfilename(title='공식 펌웨어 파일 고르기',
-                                       filetypes=[('올림푸스 펌웨어', 'OLY_E_*.BIN'), ('BIN', '*.BIN'), ('모든 파일', '*.*')])
+        p = filedialog.askopenfilename(title=T('공식 펌웨어 파일 고르기'),
+                                       filetypes=[(T('올림푸스 펌웨어'), 'OLY_E_*.BIN'), ('BIN', '*.BIN'), (T('모든 파일'), '*.*')])
         if p:
             st.set(p)
-    ttk.Button(row, text='불러오기', command=pick_stock).pack(side='left')
+    ttk.Button(row, text=T('불러오기'), command=pick_stock).pack(side='left')
     info = tk.StringVar()
     ttk.Label(fw, textvariable=info).pack(anchor='w', pady=(6, 0))
     # 파일이 없을 때: 기종을 골라 OM 서버에서 받기
     dl = ttk.Frame(fw)
-    cam_sel = tk.StringVar(value=next(iter(cams)))
-    ttk.Label(dl, text='파일 없이 서버에서 받기:').pack(side='left')
+    cam_sel = tk.StringVar(value=keep['cam'])
+    cam_sel.trace_add('write', lambda *_: keep.update(cam=cam_sel.get()))
+    ttk.Label(dl, text=T('파일 없이 서버에서 받기:')).pack(side='left')
     for k, c in cams.items():
         ttk.Radiobutton(dl, text=f'{c["name"]} {c["firmware"]}', value=k, variable=cam_sel).pack(side='left', padx=4)
 
     def on_path(*_):
         s = st.get().strip()
+        keep['stock'] = s
         if not s:
             info.set('')
             dl.pack(anchor='w', pady=(6, 0), before=brow)
@@ -326,27 +377,29 @@ def gui():
         dl.pack_forget()
         p = Path(s)
         if not p.is_file():
-            info.set('파일을 찾을 수 없습니다.')
+            info.set(T('파일을 찾을 수 없습니다.'))
             return
         k, c = detect(p)
-        info.set(f'감지된 기종: {c["name"]} {c["firmware"]}  (빌드 {c["label"]})' if c else
-                 '지원하는 공식 펌웨어 파일이 아닙니다.')
+        info.set(T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label']) if c else
+                 T('지원하는 공식 펌웨어 파일이 아닙니다.'))
     st.trace_add('write', on_path)
     brow = ttk.Frame(fw)
     brow.pack(fill='x', pady=8)
-    fw_go = ttk.Button(brow, text='펌웨어 만들기')
+    fw_go = ttk.Button(brow, text=T('펌웨어 만들기'))
     fw_go.pack(side='left')
-    fw_open = ttk.Button(brow, text='결과 폴더 열기', state='disabled')
+    fw_open = ttk.Button(brow, text=T('결과 폴더 열기'), state='disabled')
     fw_open.pack(side='left', padx=6)
-    fw_box, fw_log = make_log(fw)
+    fw_box, fw_log = make_log(fw, 'fw')
     fw_box.pack(fill='both', expand=True)
-    fw_res = {}
+    fw_res = keep['fw']
+    if fw_res.get('out'):
+        fw_open.configure(state='normal')
     on_path()
 
     def fw_run():
         s = st.get().strip()
         if s and not Path(s).is_file():
-            fw_log(f'파일을 찾을 수 없습니다: {s}')
+            fw_log(T('파일을 찾을 수 없습니다: {path}', path=s))
             return
 
         def done(res):
@@ -359,21 +412,21 @@ def gui():
 
     # ---- 레시피 탭
     rc = ttk.Frame(nb, padding=12)
-    nb.add(rc, text='  레시피  ')
-    ttk.Label(rc, text='니콘 레시피(.NP3, .NP2, .NCP)를 불러와 카메라용 레시피(.OMR)로 바꿉니다.').pack(anchor='w')
-    ttk.Label(rc, text='톤 커브, 채도, 컬러 블렌더, 컬러 그레이딩을 카메라 색 조절값으로 자동 번역합니다.',
+    nb.add(rc, text=T('  레시피  '))
+    ttk.Label(rc, text=T('니콘 레시피(.NP3, .NP2, .NCP)를 불러와 카메라용 레시피(.OMR)로 바꿉니다.')).pack(anchor='w')
+    ttk.Label(rc, text=T('톤 커브, 채도, 컬러 블렌더, 컬러 그레이딩을 카메라 색 조절값으로 자동 번역합니다.'),
               foreground='#666').pack(anchor='w', pady=(2, 8))
     lrow = ttk.Frame(rc)
     lrow.pack(fill='x')
     lb = tk.Listbox(lrow, height=6, selectmode='extended')
     lb.pack(side='left', fill='x', expand=True)
-    files = []
+    files = keep['files']
 
     def refresh():
         lb.delete(0, 'end')
         for p in files:
             lb.insert('end', p.name)
-        rc_go.configure(text=f'변환하기 ({len(files)}개)')
+        rc_go.configure(text=T('변환하기 ({n}개)', n=len(files)))
 
     def add(paths):
         for p in collect_np3(paths):
@@ -387,20 +440,23 @@ def gui():
         refresh()
     side = ttk.Frame(lrow)
     side.pack(side='left', fill='y', padx=(6, 0))
-    ttk.Button(side, text='파일 불러오기', command=lambda: add(filedialog.askopenfilenames(
-        title='NP3 레시피 고르기', filetypes=[('니콘 레시피', '*.NP3 *.NP2 *.NCP'), ('모든 파일', '*.*')]))).pack(fill='x')
-    ttk.Button(side, text='폴더 불러오기', command=lambda: add(
-        [d] if (d := filedialog.askdirectory(title='NP3가 든 폴더 고르기')) else [])).pack(fill='x', pady=4)
-    ttk.Button(side, text='선택 빼기', command=remove).pack(fill='x')
+    ttk.Button(side, text=T('파일 불러오기'), command=lambda: add(filedialog.askopenfilenames(
+        title=T('레시피 고르기'), filetypes=[(T('니콘 레시피'), '*.NP3 *.NP2 *.NCP'), (T('모든 파일'), '*.*')]))).pack(fill='x')
+    ttk.Button(side, text=T('폴더 불러오기'), command=lambda: add(
+        [d] if (d := filedialog.askdirectory(title=T('레시피가 든 폴더 고르기'))) else [])).pack(fill='x', pady=4)
+    ttk.Button(side, text=T('선택 빼기'), command=remove).pack(fill='x')
     crow = ttk.Frame(rc)
     crow.pack(fill='x', pady=8)
-    rc_go = ttk.Button(crow, text='변환하기 (0개)')
+    rc_go = ttk.Button(crow, text=T('변환하기 ({n}개)', n=len(files)))
     rc_go.pack(side='left')
-    rc_open = ttk.Button(crow, text='결과 폴더 열기', state='disabled')
+    rc_open = ttk.Button(crow, text=T('결과 폴더 열기'), state='disabled')
     rc_open.pack(side='left', padx=6)
-    rc_box, rc_log = make_log(rc)
+    rc_box, rc_log = make_log(rc, 'rc')
     rc_box.pack(fill='both', expand=True)
-    rc_res = {}
+    rc_res = keep['rc']
+    if rc_res.get('out'):
+        rc_open.configure(state='normal')
+    refresh()
 
     def rc_run():
         todo = list(files)
@@ -412,10 +468,24 @@ def gui():
     rc_go.configure(command=rc_run)
     rc_open.configure(command=lambda: open_dir(rc_res.get('out')))
 
-    foot = ttk.Label(root, text='비공식 도구입니다. 설치와 사용으로 생기는 문제는 사용자 본인 책임입니다 (README.md).',
+    foot = ttk.Label(root, text=T('비공식 도구입니다. 설치와 사용으로 생기는 문제는 사용자 본인 책임입니다 (README.md).'),
                      foreground='#a33')
     foot.pack(anchor='w', padx=12, pady=(0, 8))
-    root.mainloop()
+    # ---- 언어 (탭 줄 오른쪽)
+    langs = i18n.languages()
+    lang_box = ttk.Combobox(root, state='readonly', width=10, values=[n for _, n in langs])
+    lang_box.set(dict(langs)[i18n.lang()])
+    lang_box.place(relx=1.0, x=-10, y=6, anchor='ne')
+
+    def on_lang(_):
+        code = langs[lang_box.current()][0]
+        if code != i18n.lang():
+            i18n.set_lang(code)
+            save_lang(code)
+            keep['tab'] = nb.index('current')
+            root.after_idle(lambda: build_window(root, keep))
+    lang_box.bind('<<ComboboxSelected>>', on_lang)
+    nb.select(keep['tab'])
 
 
 # ---------------------------------------------------------------- 명령줄
@@ -423,7 +493,7 @@ def cli(argv) -> int:
     def log(s, replace=False):
         print(s, flush=True)
     if sys.version_info < (3, 10):
-        log('Python 3.10 이상이 필요합니다.')
+        log(T('Python 3.10 이상이 필요합니다.'))
         return 1
     if argv[0] == '--firmware':
         cam = argv[argv.index('--camera') + 1] if '--camera' in argv else None
@@ -432,11 +502,18 @@ def cli(argv) -> int:
         return 0 if build_firmware(stock, log, cam) else 1
     if argv[0] == '--recipes':
         return 0 if convert_recipes(collect_np3(argv[1:]), log) else 1
-    log(__doc__)
+    log(T('사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN] [--camera em1mk2|em5mk2]   펌웨어 만들기\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환'))
     return 1
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
-        sys.exit(cli(sys.argv[1:]))
+    args = sys.argv[1:]
+    code = saved_lang()
+    if '--lang' in args:
+        i = args.index('--lang')
+        code = args[i + 1] if i + 1 < len(args) else ''
+        del args[i:i + 2]
+    i18n.set_lang(code)
+    if args:
+        sys.exit(cli(args))
     gui()

@@ -52,14 +52,14 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 
 ## Installation
 1. Download with **Code > Download ZIP** and unzip.
-2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`).
-3. **Firmware tab**: load the official firmware file for your camera; the detected camera is shown. Click **펌웨어 만들기** (Build firmware). Without the file, leave the field empty and pick your camera; the tool downloads it from the OM server.
+2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`). The tool opens in your computer's language; switch between English and Korean at the top right.
+3. **Firmware tab**: load the official firmware file for your camera; the detected camera is shown. Click **Build firmware**. Without the file, leave the field empty and pick your camera; the tool downloads it from the OM server.
 4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer.
 5. Put the card in the camera while it is off, then **hold the OK button and turn the camera on.** Do not turn it off or remove the card until the update finishes.
 6. Afterwards, delete only the `.BIN` inside `DCOLYMP` on the card.
 
 ## Adding recipes
-1. On the **Recipe tab**, load NP3 files and click **변환하기** (Convert).
+1. On the **Recipes tab**, load NP3 files and click **Convert**.
 2. Put the resulting `.OMR` files in the card's `EM1MOD` folder.
 3. On the camera, place them in slots with **Manage recipes** (below).
 

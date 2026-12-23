@@ -1,0 +1,20 @@
+{
+"_name": "English",
+"주의": "Caution",
+"OMR 파일이 아닙니다": "Not an OMR file",
+"다른 기종 또는 다른 버전의 OMR입니다": "This OMR is for another camera or version",
+"파일이 손상되었습니다 (CRC)": "The file is damaged (CRC)",
+"커브 값이 잘못되었습니다": "Invalid curve values",
+"색 값이 범위를 벗어났습니다": "Color values out of range",
+"%s  등급 %s  평균 ΔE %.2f  p95 %.2f": "%s  grade %s  mean ΔE %.2f  p95 %.2f",
+"신뢰도 낮음: 니콘 계산식 가정에 민감한 레시피 (U %.1f)": "Low confidence: this recipe is sensitive to assumptions about Nikon's math (U %.1f)",
+"%s커브 완화 %.3f": "%s curve softened %.3f",
+"G1 커브 기울기": "G1 curve slope",
+"G2 커브 곡률": "G2 curve bend",
+"G3 색조 차": "G3 hue step",
+"G4 접힘/신장": "G4 color folding/stretch",
+"G5 중립 부근": "G5 near neutral",
+"G6 색 잡음": "G6 color noise",
+"G7 클립 증가": "G7 added clipping",
+"평활 x%d": "smoothing x%d"
+}
