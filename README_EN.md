@@ -24,7 +24,7 @@ Converts Nikon Picture Control recipes (.NP3) into camera recipes (.OMR) that yo
 ![Recipe list](docs/img/1_recipe_list.png)
 
 ### Film grain
-Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel. Applied to JPEGs only.
+Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel. Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode.
 
 ![Grain icon on the shooting info screen](docs/img/4_grain_info.png)
 
@@ -96,6 +96,7 @@ Select a slot and press **OK** to open its menu.
 ## Differences on the E-M5 Mark II
 - **Choosing and managing recipes**: Menu > Shooting Menu 1 > Picture Mode. The recipe, grain, rating button and Manage recipes rows are inside that list (below Underwater). There are 21 slots.
 - **Super Control Panel**: the Picture Mode cell shows the recipe name, but recipes are chosen only from the menu. Grain is set in the color space (sRGB) cell: dial for strength, OK for size. Change the color space in the Custom Menu.
+- **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO. It is hidden in movie mode, while recording, and on the screen with all info turned off.
 - **Star ratings**: in playback (single image), the button beside the lens. Set how many stars it gives in the rating button row of the Picture Mode list.
 - The card folder name (`EM1MOD`) and recipe files (.OMR) are the same on both cameras.
 
