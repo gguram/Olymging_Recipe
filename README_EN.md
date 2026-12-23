@@ -2,7 +2,9 @@
 
 [한국어](README.md) | **English**
 
-An unofficial firmware patcher and recipe converter that adds color recipes, film grain and star ratings to the OM-D E-M1 Mark II and E-M5 Mark II.
+An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes used like film simulations), **film grain** and **star ratings**.
+
+No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes into camera recipes. Runs on Windows, macOS and Linux.
 
 | Camera | Official firmware | Official file |
 |---|---|---|
