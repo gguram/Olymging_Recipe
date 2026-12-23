@@ -63,6 +63,8 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 2. Put the resulting `.OMR` files in the card's `EM1MOD` folder.
 3. On the camera, place them in slots with **Manage recipes** (below).
 
+**Black-and-white recipes**: Nikon monochrome recipes become .OMR files in a new format that carries black-and-white data. On the E-M5 Mark II they come out as true black and white, mixing R/G/B in the recipe's ratio. The current E-M1 Mark II build still renders them as desaturated color, as before. **Convert black-and-white .OMR files made with an older version of the tool again, then clear the slot in Manage recipes and import the new file.**
+
 The sources of the 5 bundled recipes are listed in `recipes/README.md`.
 
 ## Managing recipes
@@ -96,10 +98,12 @@ Select a slot and press **OK** to open its menu.
 **MENU** goes back. Slots are stored in the camera and stay after the card is removed.
 
 ## Differences on the E-M5 Mark II
-- **Choosing and managing recipes**: Menu > Shooting Menu 1 > Picture Mode. The recipe, grain, rating button and Manage recipes rows are inside that list (below Underwater). There are 21 slots.
-- **Super Control Panel**: the Picture Mode cell shows the recipe name, but recipes are chosen only from the menu. Grain is set in the color space (sRGB) cell: dial for strength, OK for size. Change the color space in the Custom Menu.
+- **Choosing recipes**: from the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode, below Underwater), or from the icon row that opens when you press OK on the Picture Mode cell of the Super Control Panel. Recipes have a film-cartridge icon.
+- **Managing recipes**: the Manage recipes row in the Picture Mode list. There are 21 slots; with more than 30 recipes on the card, the import list is split into pages of 30.
+- **Grain**: set in the color space (sRGB) cell of the Super Control Panel: dial for strength, OK for size. Sizes are S, M, L and the round-grain RS, RM, RL. Color grain is turned on or off in Picture Mode > Grain (off by default). Change the color space in the Custom Menu.
 - **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO. It is hidden in movie mode, while recording, and on the screen with all info turned off.
-- **Star ratings**: in playback (single image), the button beside the lens. Set how many stars it gives in the rating button row of the Picture Mode list.
+- **Star ratings**: in playback (single image), the button beside the lens. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
+- **Black-and-white recipes**: new-format .OMR files come out as true black and white (see "Black-and-white recipes" above).
 - The card folder name (`EM1MOD`) and recipe files (.OMR) are the same on both cameras.
 
 ## Restoring stock firmware

@@ -16,5 +16,10 @@
 "G5 중립 부근": "G5 near neutral",
 "G6 색 잡음": "G6 color noise",
 "G7 클립 증가": "G7 added clipping",
-"평활 x%d": "smoothing x%d"
+"평활 x%d": "smoothing x%d",
+"흑백 비율이 잘못되었습니다": "Invalid black-and-white weights",
+"흑백 (%s), R/G/B 비율 %d/%d/%d": "Black and white (%s), R/G/B weights %d/%d/%d",
+"톤만": "tone only",
+"색별 밝기": "per-colour brightness",
+"색별 밝기와 색조": "per-colour brightness and tint"
 }

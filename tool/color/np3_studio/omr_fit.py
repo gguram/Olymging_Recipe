@@ -315,3 +315,72 @@ def fit(F, pixels, holdout=None, mus=(1, 4, 16, 64)):
     bad = [k for k, (_, _, o) in g.items() if not o]; st = (float(de.mean()), float(np.percentile(de, 95)))
     grade = "C" if st[0] > 2.5 or st[1] > 6 or bad else ("A" if st[0] <= 1.5 and st[1] <= 4 and not notes else "B")
     return dict(curves=c65, hue=v[:12].tolist(), light=v[12:24].tolist(), sat=v[24:].tolist(), guards=g, failed=bad, mean=st[0], p95=st[1], notes=notes, grade=grade, v=v)
+
+
+# ------------------------------------------------------------------------------------------------ black and white (SHARED.md, OMR +478)
+# The camera mixes linear R/G/B into one grey (weights / 1024) and then applies the R/G/B curves; a tint lives in the curves.
+MONO_BASE, MONO_GAMMA, MONO_LO, MONO_HI = np.array([306, 601, 117]), 2.2, -1024, 3072
+_Y = np.array([0.299, 0.587, 0.114])
+
+
+def _light(y):
+    return srgb_to_lab(np.repeat(np.clip(y, 0, 1)[..., None], 3, -1))[..., 0]
+
+
+def _toned(y, c65):
+    c = expand(c65) / 4095.0; return np.stack([np.interp(y, X257, c[k]) for k in range(3)], -1)
+
+
+def mono_mix(x, mix):
+    return np.clip((np.clip(x, 0, 1) ** MONO_GAMMA) @ (np.asarray(mix, float) / 1024), 0, 1) ** (1 / MONO_GAMMA)
+
+
+def chip_mono(x, c65, m):
+    """rgb -> what the camera makes of a black-and-white recipe (m: dict with mix, rgbtint, cb, cr)."""
+    o = _toned(mono_mix(np.asarray(x, float), m["mix"]), c65)
+    if not m["rgbtint"]:
+        cb, cr = (m["cb"] - 128) / 255, (m["cr"] - 128) / 255; o = o + np.array([1.402 * cr, -0.344136 * cb - 0.714136 * cr, 1.772 * cb])
+    return np.clip(o, 0, 1)
+
+
+def camera(x, r):
+    """rgb -> camera prediction for a recipe dict, colour or black and white."""
+    return chip_mono(x, r["curves"], r["mono"]) if r.get("mono") else chip(x, r["curves"], r["v"])
+
+
+def mono_target(F, F0):
+    """(rgb -> wanted black-and-white rgb, curves, notes, tinted).  F: the recipe, F0: the same recipe without its per-colour brightness.
+    A recipe without per-colour brightness is the camera's own Monotone grey plus tone: how Nikon weighs colours at saturation -100 was never measured."""
+    c, notes = fit_curves(F); tinted = float(np.hypot(*srgb_to_lab(np.clip(F(np.repeat(KN65[:, None], 3, 1)), 0, 1))[:, 1:].T).max()) > 1
+    if not tinted:
+        c = np.repeat(np.rint(c.mean(0))[None].astype(int), 3, 0)
+    g = np.linspace(0, 1, 2049); t = _toned(g, c); L = np.maximum.accumulate(_light(t @ _Y)) + np.arange(2049) * 1e-9
+
+    def f(x):
+        x = np.asarray(x, float); l = np.interp(mono_mix(x, MONO_BASE), g, L) + _light(F(x) @ _Y) - _light(F0(x) @ _Y)
+        return _toned(np.interp(l, L, g), c)
+    return f, c, notes, tinted
+
+
+def fit_mono(r, F, F0, pixels, holdout, gray, split):
+    """r: colour fit of the same recipe (its 12 sectors stay in the file for older firmware) -> black-and-white recipe."""
+    want, c, notes, tinted = mono_target(F, F0); real = pixels[:: max(1, len(pixels) // 1500)]
+    vivid = np.array([v * (1 - s * np.clip(2 - np.abs((h / 60 + np.array([5, 3, 1])) % 6 - 2), 0, 1)) for h in range(0, 360, 20) for s in (.35, .7) for v in (.35, .65, .9)])
+    x = np.concatenate([real, vivid]); w = np.r_[np.full(len(real), 1 / len(real)), np.full(len(vivid), .5 / len(vivid))]; t = _light(want(x) @ _Y); lin = x ** MONO_GAMMA
+    cost = lambda a: float((w * np.sqrt((_light(_toned(np.clip(lin @ np.r_[a, 1 - a.sum()], 0, 1) ** (1 / MONO_GAMMA), c) @ _Y) - t) ** 2 + .01)).sum())
+    a0 = MONO_BASE[:2] / 1024; best, step = (cost(a0) - 1e-3, a0), .4                          # stay on the stock weights unless a mix is better
+    while any(gray) and step > .002:
+        for i in range(-3, 4):
+            for j in range(-3, 4):
+                a = a0 + np.array([i, j]) * step / 3; k = np.r_[a, 1 - a.sum()] * 1024
+                if k.min() < MONO_LO + 2 or k.max() > MONO_HI - 2:
+                    continue
+                v = cost(a)
+                if v < best[0] - 1e-9:
+                    best = (v, a)
+        a0 = best[1]; step *= .55
+    mix = np.rint(np.r_[best[1], 1 - best[1].sum()] * 1024).astype(int); mix[1] += 1024 - mix.sum()
+    m = dict(kind=2 if tinted else 1 if any(gray) else 0, mix=mix.tolist(), rgbtint=tinted, gray=[int(round(max(-100, min(100, k)))) for k in gray], cb=128, cr=128, split=[int(round(k)) for k in split] if tinted else [0] * 5)
+    f = lambda q: chip_mono(q, c, m); de = delta_e2000(srgb_to_lab(f(holdout)), srgb_to_lab(want(holdout))); dv = delta_e2000(srgb_to_lab(f(vivid)), srgb_to_lab(want(vivid)))
+    g = {k: v for k, v in guards(c, np.zeros(36, int), pixels[:6000]).items() if k[:2] in ("G1", "G2")}; bad = [k for k, (_, _, o) in g.items() if not o]; s = (float(de.mean()), float(np.percentile(de, 95)))
+    m.update(vivid=round(float(dv.mean()), 2)); return dict(r, curves=c, mono=m, guards=g, failed=bad, mean=s[0], p95=s[1], notes=notes, grade="C" if s[0] > 2.5 or s[1] > 6 or bad else ("A" if s[0] <= 1.5 and s[1] <= 4 and not notes else "B"))
