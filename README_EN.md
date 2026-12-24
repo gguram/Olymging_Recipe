@@ -100,7 +100,7 @@ Select a slot and press **OK** to open its menu.
 ## Differences on the E-M5 Mark II
 - **Choosing recipes**: from the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode, below Underwater), or from the icon row that opens when you press OK on the Picture Mode cell of the Super Control Panel. Recipes have a film-cartridge icon.
 - **Managing recipes**: the Manage recipes row in the Picture Mode list. There are 21 slots; with more than 30 recipes on the card, the import list is split into pages of 30.
-- **Grain**: set in the color space (sRGB) cell of the Super Control Panel: dial for strength, OK for size. Sizes are S, M, L and the round-grain RS, RM, RL. Color grain is turned on or off in Picture Mode > Grain (off by default). Change the color space in the Custom Menu.
+- **Grain**: round grain modeled on negative film, coarser in the shadows and finer in the highlights. Set it in the color space (sRGB) cell of the Super Control Panel: dial for strength, OK for size (S, M, L). Color grain is Off, Low, Medium or High in Picture Mode > Grain > Color grain (off by default). With RAW+JPG, the preview inside the RAW file has no grain. Change the color space in the Custom Menu.
 - **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO. It is hidden in movie mode, while recording, and on the screen with all info turned off.
 - **Star ratings**: in playback (single image), the button beside the lens. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
 - **Black-and-white recipes**: new-format .OMR files come out as true black and white (see "Black-and-white recipes" above).
