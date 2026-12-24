@@ -21,17 +21,17 @@ The tool reads the official file, detects the camera and adds the matching featu
 ## Features
 
 ### Color recipes
-Converts Nikon Picture Control recipes (.NP3) into camera recipes (.OMR) that you pick straight from the Picture Mode list. Load up to 32 from the card, then set the slot order and the mix amount.
+Converts Nikon Picture Control recipes (.NP3) into camera recipes (.OMR) that you pick straight from the Picture Mode list. Load recipes from the card, then set the slot order and the mix amount. Black-and-white recipes come out as true black and white.
 
 ![Recipe list](docs/img/1_recipe_list.png)
 
 ### Film grain
-Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel. Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode.
+Round grain modeled on negative film, coarser in the shadows and finer in the highlights. Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel. Color grain is Off, Low, Medium or High in Picture Mode > Grain (off by default, never added to black-and-white recipes). Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode. With RAW+JPG, the preview inside the RAW file has no grain.
 
 ![Grain icon on the shooting info screen](docs/img/4_grain_info.png)
 
 ### Star ratings
-Rate images in playback with the front buttons (Fn1/Fn2). Lightroom and Windows Explorer read the rating (XMP inside JPGs, a .XMP sidecar for ORFs).
+Rate images in playback with the front buttons (Fn1/Fn2). Set how many stars each button gives in **Playback Menu > Rating buttons** (in place of the stock Print Order row); the row is grayed out with no card or no pictures. Lightroom and Windows Explorer read the rating (XMP inside JPGs, a .XMP sidecar for ORFs).
 
 ## Using the Super Control Panel
 Press **OK** on the shooting screen to open the Super Control Panel. Move between cells with the **rear dial** (or the arrow pad).
@@ -63,7 +63,7 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 2. Put the resulting `.OMR` files in the card's `EM1MOD` folder.
 3. On the camera, place them in slots with **Manage recipes** (below).
 
-**Black-and-white recipes**: Nikon monochrome recipes become .OMR files in a new format that carries black-and-white data. On the E-M5 Mark II they come out as true black and white, mixing R/G/B in the recipe's ratio. The current E-M1 Mark II build still renders them as desaturated color, as before. **Convert black-and-white .OMR files made with an older version of the tool again, then clear the slot in Manage recipes and import the new file.**
+**Black-and-white recipes**: Nikon monochrome recipes become .OMR files in a new format that carries black-and-white data. Both cameras render them as true black and white, mixing R/G/B in the recipe's ratio. **Convert black-and-white .OMR files made with an older version of the tool again, then clear the slot in Manage recipes and import the new file.**
 
 The sources of the 5 bundled recipes are listed in `recipes/README.md`.
 
@@ -84,7 +84,7 @@ Select a slot and press **OK** to open its menu.
 |---|---|---|
 | ① | Mix | How strongly the recipe is applied, 100%–10% |
 | ② | Move to another slot | Pick the target slot and press OK; the two slots swap places |
-| ③ | Import from card | Pick from the recipes in the card's `EM1MOD` (15 per page, up to 32) to put in this slot (add or replace) |
+| ③ | Import from card | Pick from the recipes in the card's `EM1MOD` (split into pages of 14) to put in this slot (add or replace) |
 | ④ | Clear slot | Press OK twice to empty the slot (delete) |
 
 ③ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
@@ -99,11 +99,10 @@ Select a slot and press **OK** to open its menu.
 
 ## Differences on the E-M5 Mark II
 - **Choosing recipes**: from the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode, below Underwater), or from the icon row that opens when you press OK on the Picture Mode cell of the Super Control Panel. Recipes have a film-cartridge icon.
-- **Managing recipes**: the Manage recipes row in the Picture Mode list. There are 21 slots; with more than 30 recipes on the card, the import list is split into pages of 30.
-- **Grain**: round grain modeled on negative film, coarser in the shadows and finer in the highlights. Set it in the color space (sRGB) cell of the Super Control Panel: dial for strength, OK for size (S, M, L). Color grain is Off, Low, Medium or High in Picture Mode > Grain > Color grain (off by default). With RAW+JPG, the preview inside the RAW file has no grain. Change the color space in the Custom Menu.
+- **Managing recipes**: the Manage recipes row in the Picture Mode list. There are 21 slots, and the import list is split into pages of 30.
+- **Grain**: set in the color space (sRGB) cell of the Super Control Panel: dial for strength, OK for size (S, M, L). Change the color space in the Custom Menu.
 - **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO. It is hidden in movie mode, while recording, and on the screen with all info turned off.
 - **Star ratings**: in playback (single image), the button beside the lens. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
-- **Black-and-white recipes**: new-format .OMR files come out as true black and white (see "Black-and-white recipes" above).
 - The card folder name (`EM1MOD`) and recipe files (.OMR) are the same on both cameras.
 
 ## Restoring stock firmware
