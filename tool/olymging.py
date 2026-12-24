@@ -3,7 +3,7 @@
 
 창 하나에 탭 두 개:
   [펌웨어]  공식 펌웨어 파일을 불러오면 기종을 알아내고, 그 기종용 Olymging Recipe 기능을 더한 업데이트 파일을 만듭니다.
-  [레시피]  니콘 픽처 컨트롤 레시피(.NP3)를 불러와 카메라용 레시피(.OMR)로 바꿉니다(색감 자동 변환, 두 기종 공통).
+  [레시피]  니콘 픽처 컨트롤 레시피(.NP3)와 라이트룸 프리셋(.xmp, .lrtemplate)을 불러와 카메라용 레시피(.OMR)로 바꿉니다(색감 자동 변환, 두 기종 공통).
 
   python olymging.py                                   창 열기
   python olymging.py --firmware 공식.BIN               펌웨어만 (명령줄, 기종 자동)
@@ -227,19 +227,22 @@ def load_converter(log):
     return omr
 
 
+RECIPE_EXT = ('.NP3', '.NP2', '.NCP', '.XMP', '.LRTEMPLATE')     # 니콘 레시피, 라이트룸 프리셋
+
+
 def collect_np3(paths):
     out = []
     for a in paths:
         p = Path(str(a).strip('"'))
         for q in (sorted(p.rglob('*')) if p.is_dir() else [p]):
-            if q.is_file() and q.suffix.upper() in ('.NP3', '.NP2', '.NCP') and q not in out:
+            if q.is_file() and q.suffix.upper() in RECIPE_EXT and not q.name.startswith('._') and q not in out:
                 out.append(q)
     return out
 
 
 def convert_recipes(np3s, log) -> Path | None:
     if not np3s:
-        log(T('바꿀 .NP3 파일이 없습니다.'))
+        log(T('바꿀 레시피(.NP3)나 라이트룸 프리셋(.xmp, .lrtemplate)이 없습니다.'))
         return None
     omr = load_converter(log)
     if omr is None:
@@ -250,8 +253,9 @@ def convert_recipes(np3s, log) -> Path | None:
     used, done = set(), 0
     for i, p in enumerate(np3s, 1):
         try:
-            r = omr.from_np3(p.read_bytes(), bridge=True)
-            k = omr.file_name(p.stem, used)
+            raw = p.read_bytes()
+            r = omr.from_file(raw, p.stem, True)
+            k = omr.card_name(p.stem, raw, used)
             used.add(k)
             (dest / (k + '.OMR')).write_bytes(omr.pack(r))
             log(f'{i}/{len(np3s)}  {p.name} -> {k}.OMR\n    ' + omr.report(r))
@@ -413,7 +417,7 @@ def build_window(root, keep):
     # ---- 레시피 탭
     rc = ttk.Frame(nb, padding=12)
     nb.add(rc, text=T('  레시피  '))
-    ttk.Label(rc, text=T('니콘 레시피(.NP3, .NP2, .NCP)를 불러와 카메라용 레시피(.OMR)로 바꿉니다.')).pack(anchor='w')
+    ttk.Label(rc, text=T('니콘 레시피(.NP3, .NP2, .NCP)나 라이트룸 프리셋(.xmp, .lrtemplate)을 불러와 카메라용 레시피(.OMR)로 바꿉니다.')).pack(anchor='w')
     ttk.Label(rc, text=T('톤 커브, 채도, 컬러 블렌더, 컬러 그레이딩을 카메라 색 조절값으로 자동 번역합니다.'),
               foreground='#666').pack(anchor='w', pady=(2, 8))
     lrow = ttk.Frame(rc)
@@ -441,7 +445,7 @@ def build_window(root, keep):
     side = ttk.Frame(lrow)
     side.pack(side='left', fill='y', padx=(6, 0))
     ttk.Button(side, text=T('파일 불러오기'), command=lambda: add(filedialog.askopenfilenames(
-        title=T('레시피 고르기'), filetypes=[(T('니콘 레시피'), '*.NP3 *.NP2 *.NCP'), (T('모든 파일'), '*.*')]))).pack(fill='x')
+        title=T('레시피 고르기'), filetypes=[(T('레시피·라이트룸 프리셋'), '*.NP3 *.NP2 *.NCP *.xmp *.lrtemplate'), (T('모든 파일'), '*.*')]))).pack(fill='x')
     ttk.Button(side, text=T('폴더 불러오기'), command=lambda: add(
         [d] if (d := filedialog.askdirectory(title=T('레시피가 든 폴더 고르기'))) else [])).pack(fill='x', pady=4)
     ttk.Button(side, text=T('선택 빼기'), command=remove).pack(fill='x')

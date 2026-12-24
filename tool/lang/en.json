@@ -14,6 +14,7 @@
 "공식 펌웨어 파일: {path}": "Official firmware file: {path}",
 "공식 파일을 고르지 않아 OM Digital Solutions 서버에서 공식 {fw} 파일을 직접 받습니다.": "No official file selected, so the official {fw} file is downloaded from the OM Digital Solutions server.",
 "\n펌웨어를 만들지 못했습니다. 아무 파일도 쓰지 않았습니다.": "\nThe firmware could not be built. No files were written.",
+"바꿀 레시피(.NP3)나 라이트룸 프리셋(.xmp, .lrtemplate)이 없습니다.": "There are no recipes (.NP3) or Lightroom presets (.xmp, .lrtemplate) to convert.",
 "  펌웨어  ": "  Firmware  ",
 "펌웨어 만들기": "Build firmware",
 "결과 폴더 열기": "Open output folder",
@@ -35,6 +36,7 @@
 "공식 펌웨어": "Official firmware",
 "불러오기": "Browse",
 "파일 없이 서버에서 받기:": "No file? Download from the server:",
+"니콘 레시피(.NP3, .NP2, .NCP)나 라이트룸 프리셋(.xmp, .lrtemplate)을 불러와 카메라용 레시피(.OMR)로 바꿉니다.": "Converts Nikon recipes (.NP3, .NP2, .NCP) and Lightroom presets (.xmp, .lrtemplate) to camera recipes (.OMR).",
 "톤 커브, 채도, 컬러 블렌더, 컬러 그레이딩을 카메라 색 조절값으로 자동 번역합니다.": "Tone curve, saturation, Color Blender and Color Grading are translated to the camera's color settings.",
 "파일 불러오기": "Add files",
 "폴더 불러오기": "Add folder",
@@ -44,9 +46,7 @@
 "올림푸스 펌웨어": "Olympus firmware",
 "모든 파일": "All files",
 "레시피 고르기": "Choose recipes",
+"레시피·라이트룸 프리셋": "Recipes and Lightroom presets",
 "레시피가 든 폴더 고르기": "Choose a folder of recipes",
-"사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN] [--camera em1mk2|em5mk2]   펌웨어 만들기\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환": "Usage:\n  olymging.py [--lang ko|en]                              open the window\n  olymging.py --firmware [official.BIN] [--camera em1mk2|em5mk2]   build the firmware\n  olymging.py --recipes files or folders ...              convert recipes",
-"바꿀 .NP3 파일이 없습니다.": "There are no .NP3 files to convert.",
-"니콘 레시피(.NP3, .NP2, .NCP)를 불러와 카메라용 레시피(.OMR)로 바꿉니다.": "Converts Nikon recipes (.NP3, .NP2, .NCP) to camera recipes (.OMR).",
-"니콘 레시피": "Nikon recipes"
+"사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN] [--camera em1mk2|em5mk2]   펌웨어 만들기\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환": "Usage:\n  olymging.py [--lang ko|en]                              open the window\n  olymging.py --firmware [official.BIN] [--camera em1mk2|em5mk2]   build the firmware\n  olymging.py --recipes files or folders ...              convert recipes"
 }

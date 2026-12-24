@@ -51,6 +51,10 @@ MIT-licensed projects; their licences are in color/third_party_licenses/:
 - ssssota/nikon-flexible-color-picture-control, Copyright (c) 2025 TOMIKAWA Sotaro
 - SweetSourFox/open-camera-color-studio, Copyright (c) 2026 Open Camera Color Studio Contributors
 - MJ-best/np3-lab, Copyright (c) 2026 Min Jun (MJ-best)
+The Lightroom preset reader and colour model (color/np3_studio/lr_preset.py, lr_model.py) adapt code from MIT-licensed projects:
+- HenriVSL/Photo-Editor, Copyright (c) 2026 Henri Lavikainen
+- alfanick/mini-film (table text encoding), Copyright (c) 2026 Amadeus Juskowiak
+"Adobe" and "Lightroom" are trademarks of Adobe; not affiliated.
 "Nikon" and "Picture Control" are trademarks of Nikon Corporation; not affiliated.
 
 E-M5 Mark II (firmware 4.1) support

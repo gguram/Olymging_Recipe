@@ -1,4 +1,4 @@
-"""OMR: the E-M1 II recipe file (EM1II_COLOR_RECIPE_PLAN.md 4), NP3 <-> OMR.
+"""OMR: the E-M1 II recipe file (EM1II_COLOR_RECIPE_PLAN.md 4), NP3 <-> OMR and Lightroom preset -> OMR (PLAN_LIGHTROOM.md).
 
 512-byte record, little-endian, then chunks [tag 4][length u32][data] that the camera never reads:
   0 'OMR1' | 4 format 1, model 125, flags (bit 0 bridge, bit 1 original NP3 inside), base picture mode (2 Natural) | 8 CRC32 of bytes 0..7 and 12..511
@@ -7,7 +7,7 @@
  88 R, G, B curve 65 x u16 (0..4095)
  478 black and white (SHARED.md): bit 0 on, 1..2 kind (tone / colour mix / mix + tint), 3 tint in the R/G/B curves | 480 3 x i16 R/G/B weights, sum 1024
  486 8 x i8 per-colour brightness | 494 Cb, Cr | 496 split tone (hue/2, sat, hue/2, sat, balance) | 501 reserved.  All 0 = colour recipe
-Command line:  python omr.py FILE.NP3 [...] [-o DIR] [--no-bridge]     python omr.py FILE.OMR [...]  -> NP3
+Command line:  python omr.py FILE.NP3|.xmp|.lrtemplate [...] [-o DIR] [--no-bridge]     python omr.py FILE.OMR [...]  -> NP3
 """
 import copy, glob, json, os, struct, sys, zlib
 import numpy as np
@@ -17,6 +17,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import omr_fit as F                                                       # noqa: E402
 import nikon_model as NM                                                  # noqa: E402
+import lr_preset as LP                                                    # noqa: E402
+import lr_model as LM                                                     # noqa: E402
 import np3 as NP                                                          # noqa: E402
 from colorlib import srgb_to_lab, delta_e2000, delta_e_srgb               # noqa: E402
 MODEL, FORMAT, SIZE = 125, 1, 512
@@ -101,6 +103,11 @@ def nikon_mono(n):
     return q, [n.color_blender[k][2] for k in NP.BLENDER_NAMES], [s[0], s[1], h[0], h[1], n.balance]
 
 
+def lightroom_mono(p):
+    """same for a Lightroom preset."""
+    return (dict(p, gray=[0] * 8), p["gray"], [p["grade"][0][0], p["grade"][0][1], p["grade"][2][0], p["grade"][2][1], p["balance"]]) if p["mono"] else None
+
+
 def mono_meta(r):
     return dict(mono=dict(kind=r["mono"]["kind"], mix=r["mono"]["mix"], vivid=r["mono"]["vivid"])) if r.get("mono") else {}
 
@@ -113,6 +120,50 @@ def from_np3(raw, name=None, bridge=True):
         r = F.fit_mono(r, F.target(n, B), F.target(m[0], B), px[::2], px[1::2], *m[1:])
     r["U"] = F.uncertainty(n, px[1:8000:2], B); r["bridge"] = B.id if B else 0; r["np3"] = bytes(raw); r["name"] = ascii_name(name or n.name or "RECIPE")
     r["meta"] = dict(grade=r["grade"], mean=round(r["mean"], 2), p95=round(r["p95"], 2), U=round(r["U"], 2), low_confidence=r["U"] > 2, notes=r["notes"], guards={k: [round(a, 2), round(b, 2), o] for k, (a, b, o) in r["guards"].items()}, **mono_meta(r)); return r
+
+
+_RO = ("g kk n d tt r m b pp s ss  j jj ch k t p h".split(" "), "a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i".split(), " k k k n n n t l l l l l l l l m p p t t ng t t k t p t".split(" "))
+
+
+def roman(s):
+    """Hangul -> Latin letters, so that the camera (ASCII only) shows a readable name"""
+    o = ""
+    for c in s:
+        k = ord(c) - 0xAC00; o += _RO[0][k // 588] + _RO[1][k % 588 // 28] + _RO[2][k % 28] if 0 <= k < 11172 else c
+    return o
+
+
+def from_lightroom(raw, name=None):
+    """Lightroom preset bytes -> OMR dict.  Target: the preset's own effect on the camera's Natural colour (no Nikon bridge)."""
+    p = LP.parse(raw, name or ""); px = natural_pixels(); T = lambda x: LM.render(p, x); r = F.fit(T, px[::2], px[1::2]); h = px[1:8000:2]; b = T(h); m = lightroom_mono(p)
+    if m:
+        r = F.fit_mono(r, T, lambda x: LM.render(m[0], x), px[::2], px[1::2], *m[1:])
+    r["U"] = float(max(delta_e_srgb(b, LM.render(p, h, a)).mean() for a in LM.alternatives())); r["bridge"] = 0; r["np3"] = None; r["lr"] = bytes(raw); r["preset"] = p; r["name"] = ascii_name(roman(name or p["name"] or "PRESET"))
+    r["meta"] = dict(source="lightroom", calibrated=LM.CALIBRATED, grade=r["grade"], mean=round(r["mean"], 2), p95=round(r["p95"], 2), U=round(r["U"], 2), low_confidence=r["U"] > 2, notes=r["notes"], advice=p["advice"], omitted=p["omitted"], warn=p["warn"],
+                     guards={k: [round(a, 2), round(b, 2), bool(o)] for k, (a, b, o) in r["guards"].items()}, **mono_meta(r)); return r
+
+
+NIKON_EXT, LR_EXT = (".np3", ".np2", ".ncp"), LP.EXT
+
+
+def is_lightroom(raw):
+    return raw[:4] not in (b"OMR1", b"NCP\0") and (b"camera-raw-settings" in raw or raw.lstrip(b"\xef\xbb\xbf \r\n\t")[:1] == b"<" or raw.lstrip(b"\xef\xbb\xbf \r\n\t")[:3] in (b"s =", b"s={"))
+
+
+def card_name(stem, raw, used=()):
+    return file_name(roman(stem) if is_lightroom(raw) else stem, used)
+
+
+def from_file(raw, name=None, bridge=True):
+    return from_lightroom(raw, name) if is_lightroom(raw) else from_np3(raw, bridge=bridge)
+
+
+def target_of(raw, bridge=True):
+    """rgb -> wanted rgb, for previews"""
+    if is_lightroom(raw):
+        p = LP.parse(raw); f = lambda x: LM.render(p, x); m = lightroom_mono(p); return F.mono_target(f, lambda x: LM.render(m[0], x))[0] if m else f
+    n = NP.parse_ncp(raw) if NP.is_ncp0100(raw) else NP.parse(raw); B = F.load_bridge() if bridge else None; m = nikon_mono(n); f = F.target(n, B)
+    return F.mono_target(f, F.target(m[0], B))[0] if m else f
 
 
 def to_np3(r):
@@ -164,7 +215,11 @@ def report(r):
     m = r["meta"]; t = [T("%s  등급 %s  평균 ΔE %.2f  p95 %.2f") % (r["name"], r["grade"], m["mean"], m["p95"])]
     if r.get("mono"):
         t.append(T("흑백 (%s), R/G/B 비율 %d/%d/%d") % ((T(("톤만", "색별 밝기", "색별 밝기와 색조")[r["mono"]["kind"]]),) + tuple(r["mono"]["mix"])))
-    if m["low_confidence"]:
+    if m.get("source") == "lightroom":
+        t += ["%s: %s" % (k, ", ".join(TM(x) for x in m[q])) for k, q in ((T("카메라에서 직접 설정"), "advice"), (T("반영 못 함"), "omitted"), (T("주의"), "warn")) if m[q]]
+        if m["low_confidence"]:
+            t.append(T("신뢰도 낮음: 효과가 강해 라이트룸과 차이가 클 수 있음 (U %.1f)") % m["U"])
+    elif m["low_confidence"]:
         t.append(T("신뢰도 낮음: 니콘 계산식 가정에 민감한 레시피 (U %.1f)") % m["U"])
     t += [T("주의") + ": " + TM(k) for k, (_, _, o) in m["guards"].items() if not o] + [TM(x) for x in m["notes"]]; return "\n  ".join(t)
 
@@ -179,7 +234,7 @@ def main(a):
         if raw[:4] == b"OMR1":
             r = unpack(raw); b, e = to_np3(r); q = os.path.join(d, stem + ".NP3"); print(q, "원본 그대로" if r["np3"] else "역변환, 잔차 ΔE %.2f" % e)
         else:
-            r = from_np3(raw, bridge=bridge); k = file_name(stem, used); used.add(k); b = pack(r); q = os.path.join(d, k + ".OMR"); print(q, "\n " + report(r))
+            r = from_file(raw, stem, bridge); k = card_name(stem, raw, used); used.add(k); b = pack(r); q = os.path.join(d, k + ".OMR"); print(q, "\n " + report(r))
         open(q, "wb").write(b)
 
 

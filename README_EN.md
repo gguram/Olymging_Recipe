@@ -2,9 +2,9 @@
 
 [한국어](README.md) | **English**
 
-An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes used like film simulations), **film grain** and **star ratings**.
+An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
 
-No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes into camera recipes. Runs on Windows, macOS and Linux.
+No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
 | Camera | Official firmware | Official file |
 |---|---|---|
@@ -21,7 +21,7 @@ The tool reads the official file, detects the camera and adds the matching featu
 ## Features
 
 ### Color recipes
-Converts Nikon Picture Control recipes (.NP3) into camera recipes (.OMR) that you pick straight from the Picture Mode list. Load recipes from the card, then set the slot order and the mix amount. Black-and-white recipes come out as true black and white.
+Converts Nikon Picture Control recipes (.NP3) and Lightroom presets (.xmp, .lrtemplate) into camera recipes (.OMR) that you pick straight from the Picture Mode list. Load recipes from the card, then set the slot order and the mix amount. Black-and-white recipes come out as true black and white.
 
 ![Recipe list](docs/img/en/1_recipe_list.png)
 
@@ -59,7 +59,8 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 6. Afterwards, delete only the `.BIN` inside `DCOLYMP` on the card.
 
 ## Adding recipes
-1. On the **Recipes tab**, load NP3 files and click **Convert**.
+1. On the **Recipes tab**, load Nikon recipes (.NP3) or Lightroom presets (.xmp, .lrtemplate) and click **Convert**.
+   - Lightroom presets carry over tone and color only, so the result is close to Lightroom but not identical. The tool suggests exposure, white balance and grain values to set on the camera yourself. Masks, Clarity, Texture, Dehaze and Vignetting are left out.
 2. Put the resulting `.OMR` files in the card's `EM1MOD` folder.
 3. On the camera, place them in slots with **Manage recipes** (below).
 
