@@ -23,12 +23,12 @@ The tool reads the official file, detects the camera and adds the matching featu
 ### Color recipes
 Converts Nikon Picture Control recipes (.NP3) into camera recipes (.OMR) that you pick straight from the Picture Mode list. Load recipes from the card, then set the slot order and the mix amount. Black-and-white recipes come out as true black and white.
 
-![Recipe list](docs/img/1_recipe_list.png)
+![Recipe list](docs/img/en/1_recipe_list.png)
 
 ### Film grain
 Round grain modeled on negative film, coarser in the shadows and finer in the highlights. Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel. Color grain is Off, Low, Medium or High in Picture Mode > Grain (off by default, never added to black-and-white recipes). Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode. With RAW+JPG, the preview inside the RAW file has no grain.
 
-![Grain icon on the shooting info screen](docs/img/4_grain_info.png)
+![Grain icon on the shooting info screen](docs/img/en/4_grain_info.png)
 
 ### Star ratings
 Rate images in playback with the front buttons (Fn1/Fn2). Set how many stars each button gives in **Playback Menu > Rating buttons** (in place of the stock Print Order row); the row is grayed out with no card or no pictures. Lightroom and Windows Explorer read the rating (XMP inside JPGs, a .XMP sidecar for ORFs).
@@ -36,7 +36,7 @@ Rate images in playback with the front buttons (Fn1/Fn2). Set how many stars eac
 ## Using the Super Control Panel
 Press **OK** on the shooting screen to open the Super Control Panel. Move between cells with the **rear dial** (or the arrow pad).
 
-![Super Control Panel areas](docs/img/3_scp_areas.png)
+![Super Control Panel areas](docs/img/en/3_scp_areas.png)
 
 | Area | Front dial | OK |
 |---|---|---|
@@ -70,15 +70,15 @@ The sources of the 5 bundled recipes are listed in `recipes/README.md`.
 ## Managing recipes
 **Menu > Shooting Menu 1 > Manage recipes** (right below Picture Mode)
 
-![Manage recipes menu](docs/img/5_mgr_menu.png)
+![Manage recipes menu](docs/img/en/5_mgr_menu.png)
 
 16 slots are shown. Blue boxes are filled slots (name and mix amount); orange boxes are empty slots. Empty slots are hidden from the Picture Mode list and the dial.
 
-![Slot list](docs/img/6_mgr_slots.png)
+![Slot list](docs/img/en/6_mgr_slots.png)
 
 Select a slot and press **OK** to open its menu.
 
-![Slot menu](docs/img/7_mgr_slot_menu.png)
+![Slot menu](docs/img/en/7_mgr_slot_menu.png)
 
 | | Menu | What it does |
 |---|---|---|
@@ -89,11 +89,11 @@ Select a slot and press **OK** to open its menu.
 
 ③ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
 
-![Import from card](docs/img/8_mgr_import.png)
+![Import from card](docs/img/en/8_mgr_import.png)
 
 ① Mix:
 
-![Mix](docs/img/9_mgr_mix.png)
+![Mix](docs/img/en/9_mgr_mix.png)
 
 **MENU** goes back. Slots are stored in the camera and stay after the card is removed.
 
