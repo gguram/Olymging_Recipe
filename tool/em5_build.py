@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E-M5 Mark II (4.1) builder: official OLY_E_118_4100_0000_0000.BIN + a release edits.json -> card update file.
+"""Builder for the E-M5 Mark II generation: an official OLY_E_*.BIN + a release edits.json -> card update file.
 
 Standard library only. Never talks to a camera. Same container steps as the developer build (em5_port/build.py):
 block 0 = 16-byte lanes permuted and inverted; edits go into decoded block 0 at (addr - base); the block's
@@ -17,7 +17,6 @@ from pathlib import Path
 
 P = [1, 3, 0, 2, 6, 4, 7, 5, 11, 10, 9, 8, 13, 14, 12, 15]
 INV = bytes(range(255, -1, -1))                       # x ^ 0xFF
-CARD_NAME = 'E1189999.BIN'
 
 
 class Refuse(Exception):
@@ -77,8 +76,8 @@ def build(rel: Path, stock: bytes, out: Path, log=print):
     sums = read_sums(rel / 'SHA256SUMS')
     if sha(stock) != spec['stock_sha256']:
         raise Refuse(f'stock firmware SHA-256 is {sha(stock)}\nexpected {spec["stock_sha256"]}\n'
-                     'This is not the official E-M5 Mark II 4.1 file. Nothing written.')
-    log(f'Stock firmware for Olympus OM-D E-M5 Mark II OK. Applying {len(spec["edits"])} edits ...')
+                     f'This is not the official {spec["camera"]} {spec["firmware"]} file. Nothing written.')
+    log(f'Stock firmware for Olympus OM-D {spec["camera"]} OK. Applying {len(spec["edits"])} edits ...')
     base = int(spec['base'], 16)
     blocks = parse(stock)
     pos, hdr, body, ftr = blocks[0]
@@ -102,10 +101,11 @@ def build(rel: Path, stock: bytes, out: Path, log=print):
     pkg = stock[:pos] + hdr + enc(d) + footer(hdr, d, ftr) + stock[pos + 64 + len(body):]
     if len(pkg) != len(stock):
         raise Refuse('size changed')
-    files = {f'DCOLYMP/{CARD_NAME}': pkg, f'restore/{CARD_NAME}': stock}
+    card_name = spec['model'] + '9999.BIN'
+    files = {f'DCOLYMP/{card_name}': pkg, f'restore/{card_name}': stock}
     for k, v in files.items():
-        if sums.get(k) and sha(v) != sums[k]:
-            raise Refuse(f'{k}: built hash {sha(v)} != release {sums[k]}. Nothing written.')
+        if sha(v) != sums.get(k):
+            raise Refuse(f'{k}: built hash {sha(v)} != release {sums.get(k)}. Nothing written.')
     card = rel / 'card'
     if card.is_dir():
         for f in sorted(card.rglob('*')):

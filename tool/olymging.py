@@ -42,7 +42,12 @@ CATALOG = 'https://fw01.om-digitalsolutions.net/ww_inform/fcache.do'
 def cameras() -> dict:
     """기종별 설정 (tool/releases.json). enabled가 false인 기종은 도구에서 숨김."""
     d = json.loads((TOOL / 'releases.json').read_text(encoding='utf-8'))
-    return {k: v for k, v in d.items() if not k.startswith('_') and v.get('enabled', True)}
+    return {k: {**v, 'id': k} for k, v in d.items() if not k.startswith('_') and v.get('enabled', True)}
+
+
+def listed(cams):
+    """화면과 안내에 이름을 보이는 기종. listed가 false면 공식 파일을 넣었을 때만 알아봄."""
+    return {k: v for k, v in cams.items() if v.get('listed', True)}
 
 
 def new_out() -> Path:
@@ -64,6 +69,9 @@ def save_lang(code):
 
 
 # ---------------------------------------------------------------- 펌웨어
+UNTESTED = '주의: {name}용은 실제 카메라에서 확인하지 못한 시험판입니다. 설치 후 카메라가 켜지지 않을 수도 있습니다.'
+
+
 def detect(path: Path):
     """공식 파일 -> (기종 id, 설정). 크기와 SHA-256이 releases.json의 공식 파일과 같아야 함."""
     size = path.stat().st_size
@@ -149,7 +157,7 @@ def _build_em5(cam, stock, out, log) -> bool:
     import em5_build
     try:
         data = Path(stock).read_bytes() if stock else fetch_stock(cam, log)
-        em5_build.build(TOOL / 'releases' / 'em5mk2' / cam['release'], data, out, log=lambda s: log('  ' + s))
+        em5_build.build(TOOL / 'releases' / cam['id'] / cam['release'], data, out, log=lambda s: log('  ' + s))
         return True
     except (em5_build.Refuse, OSError, RuntimeError, ET.ParseError) as e:
         log('  ' + str(e))
@@ -162,7 +170,7 @@ def build_firmware(stock, log, cam_id=None) -> Path | None:
         cam_id, cam = detect(Path(stock))
         if not cam:
             log(T('공식 펌웨어 파일이 아닙니다: {path}', path=stock))
-            log(T('지원 파일: ') + ', '.join(f'{c["name"]} {c["firmware"]} ({c["stock_name"]})' for c in cams.values()))
+            log(T('지원 파일: ') + ', '.join(f'{c["name"]} {c["firmware"]} ({c["stock_name"]})' for c in listed(cams).values()))
             return None
     else:
         cam = cams.get(cam_id)
@@ -171,6 +179,8 @@ def build_firmware(stock, log, cam_id=None) -> Path | None:
             return None
     out = new_out()
     log(T('{app}: {name} {fw} 공식 펌웨어에 기능을 더합니다 (빌드 {build}).', app=APP, name=cam['name'], fw=cam['firmware'], build=cam['label']))
+    if cam.get('untested'):
+        log(T(UNTESTED, name=cam['name']))
     log(T('공식 펌웨어 파일: {path}', path=stock) if stock else
         T('공식 파일을 고르지 않아 OM Digital Solutions 서버에서 공식 {fw} 파일을 직접 받습니다.', fw=cam['firmware']))
     ok = (_build_em1 if cam['builder'] == 'caduceus' else _build_em5)(cam, stock, out, log)
@@ -191,6 +201,8 @@ def build_firmware(stock, log, cam_id=None) -> Path | None:
     log(T('  {path}   수정된 펌웨어         -> SD 카드 맨 위로', path=f'DCOLYMP\\{card}'))
     log(T('  {path}                기본 레시피 {n}개 -> SD 카드 맨 위로', path='EM1MOD\\', n=n))
     log(T('  {path}   순정 되돌리기용       -> 컴퓨터에 보관 (카드에 넣지 않음)', path=f'restore\\{card}'))
+    if cam.get('untested'):
+        log('\n' + T(UNTESTED, name=cam['name']))
     return out
 
 
@@ -273,7 +285,7 @@ def gui():
     import tkinter as tk
 
     root = tk.Tk()
-    root.title(f'{APP} - ' + ', '.join(c['name'] for c in cameras().values()))
+    root.title(f'{APP} - ' + ', '.join(c['name'] for c in listed(cameras()).values()))
     root.geometry('760x560')
     root.minsize(620, 460)
     keep = dict(stock=str(find_stock() or ''), cam=next(iter(cameras())), files=[], fw={}, rc={}, logs={}, tab=0)
@@ -347,7 +359,7 @@ def build_window(root, keep):
     fw = ttk.Frame(nb, padding=12)
     nb.add(fw, text=T('  펌웨어  '))
     ttk.Label(fw, text=T('공식 펌웨어 파일을 불러오면 기종을 알아내 그 기종용 업데이트 파일을 만듭니다.')).pack(anchor='w')
-    ttk.Label(fw, text=T('지원: ') + ', '.join(f'{c["name"]} {c["firmware"]}' for c in cams.values()),
+    ttk.Label(fw, text=T('지원: ') + ', '.join(f'{c["name"]} {c["firmware"]}' for c in listed(cams).values()),
               foreground='#666').pack(anchor='w', pady=(2, 8))
     row = ttk.Frame(fw)
     row.pack(fill='x')
@@ -368,7 +380,7 @@ def build_window(root, keep):
     cam_sel = tk.StringVar(value=keep['cam'])
     cam_sel.trace_add('write', lambda *_: keep.update(cam=cam_sel.get()))
     ttk.Label(dl, text=T('파일 없이 서버에서 받기:')).pack(side='left')
-    for k, c in cams.items():
+    for k, c in listed(cams).items():
         ttk.Radiobutton(dl, text=f'{c["name"]} {c["firmware"]}', value=k, variable=cam_sel).pack(side='left', padx=4)
 
     def on_path(*_):
@@ -384,7 +396,8 @@ def build_window(root, keep):
             info.set(T('파일을 찾을 수 없습니다.'))
             return
         k, c = detect(p)
-        info.set(T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label']) if c else
+        info.set((T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label']) +
+                  ('\n' + T(UNTESTED, name=c['name']) if c.get('untested') else '')) if c else
                  T('지원하는 공식 펌웨어 파일이 아닙니다.'))
     st.trace_add('write', on_path)
     brow = ttk.Frame(fw)

@@ -31,5 +31,23 @@
    "OLYE118000000000",
    "00004000"
   ]
+ },
+ "em10mk2": {
+  "enabled": true,
+  "listed": false,
+  "untested": true,
+  "name": "OM-D E-M10 Mark II",
+  "firmware": "1.4",
+  "label": "v1d",
+  "builder": "em5",
+  "release": "np3-v1",
+  "stock_name": "OLY_E_120_1400_0000_0000.BIN",
+  "stock_size": 69599232,
+  "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
+  "card_name": "E1209999.BIN",
+  "catalog": [
+   "OLYE120000000000",
+   "00001000"
+  ]
  }
 }
