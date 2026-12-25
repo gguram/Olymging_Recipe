@@ -39,6 +39,7 @@ Each recipe can use one of three ways of making the picture. Pick a recipe in **
 
 - The times were measured with one Lightroom preset recipe on a real E-M1 Mark II and do not include grain. After a Heavy or Super Heavy shot, the time shows in that recipe's "Recipe mode" row.
 - Live view, movies and the preview inside RAW files use Light colors.
+- If a Lightroom preset uses a separate profile, Heavy includes that profile's colors only when the profile is in Lightroom on the PC doing the conversion.
 - Super Heavy adds only the effects written in the original preset. Recipes without effect values, and Nikon recipes (.NP3), give the same picture in Super Heavy as in Heavy.
 - Super Heavy uses the preset's grain (the menu shows the file's strength and size, the Super Control Panel shows "File"). With no grain in the preset, the picture is saved without grain.
 - Lowering the mix (%) weakens the effects by the same amount.
