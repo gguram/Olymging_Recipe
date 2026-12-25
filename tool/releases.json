@@ -34,7 +34,7 @@
  },
  "em10mk2": {
   "enabled": true,
-  "listed": false,
+  "listed": true,
   "untested": true,
   "name": "OM-D E-M10 Mark II",
   "firmware": "1.4",

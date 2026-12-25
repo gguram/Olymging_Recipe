@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English**
 
-An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
+An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** (test support: **E-M10 Mark II**) that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
 
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
@@ -10,8 +10,11 @@ No firmware is distributed: the tool patches the official Olympus firmware on yo
 |---|---|---|
 | OM-D E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` |
 | OM-D E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` |
+| OM-D E-M10 Mark II (test support) | 1.4 | `OLY_E_120_1400_0000_0000.BIN` |
 
-The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii). Screenshots show the camera in Korean; English menu names are given in the text.
+The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the E-M5 Mark II and E-M10 Mark II.
+
+**Test support (E-M10 Mark II)**: a user has reported that it works on a real camera, but the current build (v1g) has not been checked on a real camera yet. There is a report that exposure changes do not show in the EVF while a recipe is selected; the cause is still being looked into.
 
 > [!WARNING]
 > **You install and use this entirely at your own risk (damage, bricking, data loss, loss of warranty and so on).**
@@ -71,6 +74,11 @@ The sources of the 5 bundled recipes are listed in `recipes/README.md`.
 ## Managing recipes
 **Menu > Shooting Menu 1 > Manage recipes** (right below Picture Mode)
 
+| Camera | Where Manage recipes is |
+|---|---|
+| E-M1 Mark II | Menu > Shooting Menu 1 > Manage recipes |
+| E-M5 Mark II, E-M10 Mark II | Menu > Shooting Menu 1 > inside the Picture Mode list, the Manage recipes row below the stock modes (e-Portrait and others) and the recipes |
+
 ![Manage recipes menu](docs/img/en/5_mgr_menu.png)
 
 16 slots are shown. Blue boxes are filled slots (name and mix amount); orange boxes are empty slots. Empty slots are hidden from the Picture Mode list and the dial.
@@ -104,7 +112,14 @@ Select a slot and press **OK** to open its menu.
 - **Grain**: set in the color space (sRGB) cell of the Super Control Panel: dial for strength, OK for size (S, M, L). Change the color space in the Custom Menu.
 - **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO. It is hidden in movie mode, while recording, and on the screen with all info turned off.
 - **Star ratings**: in playback (single image), the button beside the lens. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
-- The card folder name (`EM1MOD`) and recipe files (.OMR) are the same on both cameras.
+- The card folder name (`EM1MOD`) and recipe files (.OMR) are the same on all cameras.
+
+### E-M10 Mark II (test support)
+- **Choosing recipes**: from the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode, below e-Portrait), or from the icon row that opens when you press OK on the Picture Mode cell of the Super Control Panel. Recipes have a film-cartridge icon.
+- **Managing recipes**: the Manage recipes row in the Picture Mode list.
+- **Grain**: set strength, size and color grain in the Grain row of the Picture Mode list. The Super Control Panel also has a GRAIN cell.
+- **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO.
+- **Star ratings**: in playback, the Fn3 button. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
 
 ## Restoring stock firmware
 Put the `.BIN` from the output folder's `restore` into `DCOLYMP/` on the card and update as in installation step 5.
