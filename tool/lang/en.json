@@ -49,5 +49,7 @@
 "레시피 고르기": "Choose recipes",
 "레시피·라이트룸 프리셋": "Recipes and Lightroom presets",
 "레시피가 든 폴더 고르기": "Choose a folder of recipes",
-"사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN] [--camera em1mk2|em5mk2]   펌웨어 만들기\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환": "Usage:\n  olymging.py [--lang ko|en]                              open the window\n  olymging.py --firmware [official.BIN] [--camera em1mk2|em5mk2]   build the firmware\n  olymging.py --recipes files or folders ...              convert recipes"
+"사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN] [--camera em1mk2|em5mk2]   펌웨어 만들기\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환": "Usage:\n  olymging.py [--lang ko|en]                              open the window\n  olymging.py --firmware [official.BIN] [--camera em1mk2|em5mk2]   build the firmware\n  olymging.py --recipes files or folders ...              convert recipes",
+"레시피 모드: Light, Heavy, Super Heavy": "Recipe modes: Light, Heavy, Super Heavy",
+"레시피 모드: Light만": "Recipe modes: Light only"
 }

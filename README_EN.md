@@ -28,8 +28,35 @@ Converts Nikon Picture Control recipes (.NP3) and Lightroom presets (.xmp, .lrte
 
 ![Recipe list](docs/img/en/1_recipe_list.png)
 
+### Recipe modes: Light, Heavy, Super Heavy (E-M1 Mark II)
+Each recipe can use one of three ways of making the picture. Pick a recipe in **Manage recipes** and set it in the "Recipe mode" row (Light by default).
+
+| Mode | What it does | Recipe time |
+|---|---|---|
+| Light | Matches the recipe's colors with the camera's own color controls (tone curve, saturation, hue, saturation and brightness per color). The same colors as the live view. | none |
+| Heavy | Applies a color table made from the original preset to every pixel of the picture the camera develops in Natural. Colors are closer to the original. | about 4 s |
+| Super Heavy | Heavy's colors plus the original preset's Clarity (local contrast), Texture, Dehaze, Vignetting and grain. | about 16 s |
+
+- The times were measured with one Lightroom preset recipe on a real E-M1 Mark II and do not include grain. After a Heavy or Super Heavy shot, the time shows in that recipe's "Recipe mode" row.
+- Live view, movies and the preview inside RAW files use Light colors.
+- Super Heavy adds only the effects written in the original preset. Recipes without effect values, and Nikon recipes (.NP3), give the same picture in Super Heavy as in Heavy.
+- Super Heavy uses the preset's grain (the menu shows the file's strength and size, the Super Control Panel shows "File"). With no grain in the preset, the picture is saved without grain.
+- Lowering the mix (%) weakens the effects by the same amount.
+- Heavy and Super Heavy work only with OMR files made by this tool, which reports "Recipe modes: Light, Heavy, Super Heavy" after converting. OMR files made with older versions of the tool, .NP3 files imported directly on the camera, and the camera's built-in recipes (Provia and others) are Light only.
+- The values Heavy needs are stored in the camera when you import a recipe, but whether they stay after turning the camera off and on has not been confirmed on a real camera yet. Until then, keep the OMR files you use on the card.
+- The color table is made when you first half-press the shutter after turning the camera on (about 0.5 s). Pictures developed before that are saved in Light.
+- E4 to E9 in the "Recipe mode" row mean the picture could not be made in Heavy and was saved in Light (E9: Heavy colors without the effects).
+- The E-M5 Mark II and E-M10 Mark II are Light only. They read the new OMR files as before.
+
+### Lightroom settings beside RAW files (E-M1 Mark II)
+With a recipe on, shooting RAW or RAW+JPG also saves `PC250001.XMP` beside `PC250001.ORF`, so Lightroom opens the picture with the same recipe. The RAW file itself is not changed.
+- Recipes made from Lightroom presets (.xmp) use the original settings, with white balance as shot and exposure up to 0.5 EV. Presets that need a separate profile match only if that profile is installed in Lightroom.
+- Nikon recipes are approximated with curves and the color mixer on Lightroom's "Camera Natural" profile.
+- Recipes made from .lrtemplate presets get no XMP.
+- Star ratings go into the same XMP. XMP files made by other programs are left alone.
+
 ### Film grain
-Round grain modeled on negative film, coarser in the shadows and finer in the highlights. Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel. Color grain is Off, Low, Medium or High in Picture Mode > Grain (off by default, never added to black-and-white recipes). Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode. With RAW+JPG, the preview inside the RAW file has no grain.
+Round grain modeled on negative film, coarser in the shadows and finer in the highlights. Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel; on the E-M1 Mark II each recipe keeps its own grain. Color grain is Off, Low, Medium or High in Picture Mode > Grain (off by default, never added to black-and-white recipes). Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode. With RAW+JPG, the preview inside the RAW file has no grain.
 
 ![Grain icon on the shooting info screen](docs/img/en/4_grain_info.png)
 
@@ -92,11 +119,15 @@ Select a slot and press **OK** to open its menu.
 | | Menu | What it does |
 |---|---|---|
 | ① | Mix | How strongly the recipe is applied, 100%–10% |
-| ② | Move to another slot | Pick the target slot and press OK; the two slots swap places |
-| ③ | Import from card | Pick from the recipes in the card's `EM1MOD` (split into pages of 14) to put in this slot (add or replace) |
-| ④ | Clear slot | Press OK twice to empty the slot (delete) |
+| ② | Recipe mode | Light, Heavy, Super Heavy ([Recipe modes](#recipe-modes-light-heavy-super-heavy-e-m1-mark-ii)) |
+| ③ | Grain | This recipe's grain strength, size and color grain |
+| ④ | Move to another slot | Pick the target slot and press OK; the two slots swap places (mode and grain go along) |
+| ⑤ | Import from card | Pick from the recipes in the card's `EM1MOD` (split into pages of 14) to put in this slot (add or replace). A newly imported recipe starts in Light with grain off |
+| ⑥ | Clear slot | Press OK twice to empty the slot (delete) |
 
-③ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
+In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode and Grain rows are on the E-M1 Mark II only.
+
+⑤ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
 
 ![Import from card](docs/img/en/8_mgr_import.png)
 

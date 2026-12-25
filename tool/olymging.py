@@ -269,8 +269,16 @@ def convert_recipes(np3s, log) -> Path | None:
             r = omr.from_file(raw, p.stem, True)
             k = omr.card_name(p.stem, raw, used)
             used.add(k)
-            (dest / (k + '.OMR')).write_bytes(omr.pack(r))
-            log(f'{i}/{len(np3s)}  {p.name} -> {k}.OMR\n    ' + omr.report(r))
+            data = omr.pack(r)
+            try:                   # Heavy, Super Heavy, RAW 옆 XMP에 쓰는 값까지 넣은 한 파일 (NP3 Studio와 같음)
+                import omr_card
+                data = omr_card.complete(data)[0]
+                heavy = any(t == b'HVP1' for t, _ in omr_card.parts(data))
+            except Exception:      # 넣지 못하면 Light용 파일 그대로
+                heavy = False
+            (dest / (k + '.OMR')).write_bytes(data)
+            log(f'{i}/{len(np3s)}  {p.name} -> {k}.OMR\n    ' + omr.report(r)
+                + '\n    ' + (T('레시피 모드: Light, Heavy, Super Heavy') if heavy else T('레시피 모드: Light만')))
             done += 1
         except Exception as e:     # 한 파일이 잘못돼도 나머지는 계속
             log(f'{i}/{len(np3s)}  ' + T('{file}: 바꾸지 못함 ({why})', file=p.name, why=TM(str(e))))
