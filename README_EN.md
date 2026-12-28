@@ -48,6 +48,18 @@ Round grain modeled on negative film, coarser in the shadows and finer in the hi
 ### Star ratings
 Rate images in playback with the front buttons (Fn1/Fn2). Set how many stars each button gives in **Playback Menu > Rating buttons** (in place of the stock Print Order row); the row is grayed out with no card or no pictures. Lightroom and Windows Explorer read the rating (XMP inside JPGs, a .XMP sidecar for ORFs).
 
+### Hybrid shutter (E-M1 Mark II)
+For single shots, the shutter type follows the shutter speed. Turn it on in **Shooting Menu 2 > Anti-Shock/Silent > Hybrid Shutter** (Off by default). Works in P, A, S and M.
+
+| Shutter speed | Shutter |
+|---|---|
+| up to 1/320 s | electronic first curtain (less shutter shock) |
+| faster than 1/320 s to 1/8000 s | mechanical |
+| faster than 1/8000 s to 1/32000 s | electronic |
+
+- Works in single, anti-shock single and self-timer, without changing the drive mode. Sequential, silent, flash, High Res Shot, Pro Capture, HDR, bracketing and bulb work as stock.
+- Above 1/8000 s, as with the stock silent shutter, fast subjects can look skewed and LED lighting can show banding.
+
 ## Using the Super Control Panel
 Press **OK** on the shooting screen to open the Super Control Panel. Move between cells with the **rear dial** (or the arrow pad).
 
