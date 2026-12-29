@@ -157,6 +157,8 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 - **After the first install**: with every feature off, check power, shooting, playback and movies. Then turn on recipes, grain and star ratings one at a time.
 
 ### E-M5 Mark III (test support)
+**Taken down for the moment while it is reviewed again.** The tool does not accept this camera's file until that is done.
+
 Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, Super Heavy), Manage recipes, grain per recipe, star ratings and the hybrid shutter. The differences:
 - **Star ratings**: there is one front button. Each short press changes the stars, and so does turning a dial while holding it. The "Rating button" row in the Playback Menu turns it off.
 - **Sequential shooting**: with grain or Heavy on, fewer frames fit in one burst, for the same reason as with the stock Art Filters.
