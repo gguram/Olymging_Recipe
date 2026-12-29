@@ -70,6 +70,12 @@ def save_lang(code):
 
 # ---------------------------------------------------------------- 펌웨어
 UNTESTED = '주의: {name} 지원은 시험 단계입니다. 이 판은 아직 실제 카메라에서 확인하지 않았으니, 설치 후 문제가 생기면 restore 폴더의 순정 파일로 되돌리세요.'
+NEVER_RUN = '주의: {name}용은 실제 카메라에서 한 번도 실행한 적이 없는 시험판입니다. 설치 후 카메라가 켜지지 않을 수도 있습니다. 그 위험을 받아들일 수 있을 때만 설치하세요.'
+
+
+def caution(cam):
+    """시험 지원 기종의 주의 문구. never_run이면 실제 카메라에서 돌려 본 적이 없는 판."""
+    return T(NEVER_RUN if cam.get('never_run') else UNTESTED, name=cam['name'])
 
 
 def detect(path: Path):
@@ -180,7 +186,7 @@ def build_firmware(stock, log, cam_id=None) -> Path | None:
     out = new_out()
     log(T('{app}: {name} {fw} 공식 펌웨어에 기능을 더합니다 (빌드 {build}).', app=APP, name=cam['name'], fw=cam['firmware'], build=cam['label']))
     if cam.get('untested'):
-        log(T(UNTESTED, name=cam['name']))
+        log(caution(cam))
     log(T('공식 펌웨어 파일: {path}', path=stock) if stock else
         T('공식 파일을 고르지 않아 OM Digital Solutions 서버에서 공식 {fw} 파일을 직접 받습니다.', fw=cam['firmware']))
     ok = (_build_em1 if cam['builder'] == 'caduceus' else _build_em5)(cam, stock, out, log)
@@ -202,7 +208,7 @@ def build_firmware(stock, log, cam_id=None) -> Path | None:
     log(T('  {path}                기본 레시피 {n}개 -> SD 카드 맨 위로', path='EM1MOD\\', n=n))
     log(T('  {path}   순정 되돌리기용       -> 컴퓨터에 보관 (카드에 넣지 않음)', path=f'restore\\{card}'))
     if cam.get('untested'):
-        log('\n' + T(UNTESTED, name=cam['name']))
+        log('\n' + caution(cam))
     return out
 
 
@@ -405,7 +411,7 @@ def build_window(root, keep):
             return
         k, c = detect(p)
         info.set((T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label']) +
-                  ('\n' + T(UNTESTED, name=c['name']) if c.get('untested') else '')) if c else
+                  ('\n' + caution(c) if c.get('untested') else '')) if c else
                  T('지원하는 공식 펌웨어 파일이 아닙니다.'))
     st.trace_add('write', on_path)
     brow = ttk.Frame(fw)

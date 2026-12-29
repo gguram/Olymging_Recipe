@@ -48,7 +48,8 @@
   "catalog": [
    "OLYE137000000000",
    "00001000"
-  ]
+  ],
+  "never_run": true
  },
  "em10mk2": {
   "enabled": true,
@@ -65,6 +66,25 @@
   "card_name": "E1209999.BIN",
   "catalog": [
    "OLYE120000000000",
+   "00001000"
+  ]
+ },
+ "em1mk1": {
+  "enabled": true,
+  "listed": true,
+  "untested": true,
+  "never_run": true,
+  "name": "OM-D E-M1 Mark I",
+  "firmware": "4.6",
+  "label": "t1",
+  "builder": "em5",
+  "release": "np3-t1",
+  "stock_name": "OLY_E_109_4600_0000_0000.BIN",
+  "stock_size": 69206016,
+  "stock_sha256": "0fa4b14cb6361eddfbe6f9e94b4f5e3ded428a522fda79d2ce747bab34b21339",
+  "card_name": "E1099999.BIN",
+  "catalog": [
+   "OLYE109000000000",
    "00001000"
   ]
  }
