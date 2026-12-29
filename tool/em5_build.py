@@ -77,7 +77,7 @@ def build(rel: Path, stock: bytes, out: Path, log=print):
     if sha(stock) != spec['stock_sha256']:
         raise Refuse(f'stock firmware SHA-256 is {sha(stock)}\nexpected {spec["stock_sha256"]}\n'
                      f'This is not the official {spec["camera"]} {spec["firmware"]} file. Nothing written.')
-    log(f'Stock firmware for Olympus OM-D {spec["camera"]} OK. Applying {len(spec["edits"])} edits ...')
+    log(f'Stock firmware for Olympus {spec["camera"]} OK. Applying {len(spec["edits"])} edits ...')
     base = int(spec['base'], 16)
     blocks = parse(stock)
     pos, hdr, body, ftr = blocks[0]

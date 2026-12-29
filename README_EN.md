@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English**
 
-An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** (test support: **E-M1 Mark I**, **E-M5 Mark I**, **E-M5 Mark III**, **E-M10 Mark II**) that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
+An unofficial custom firmware tool for the **Olympus E-M1 Mark II** and **E-M5 Mark II** (test support: **E-M1 Mark I**, **E-M5 Mark I**, **E-M5 Mark III**, **E-M10 Mark II**) that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
 
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
@@ -12,21 +12,21 @@ The tool adds features only to the stock firmware versions below. Update the cam
 
 | Support | Camera | Stock firmware | Official file | Real-camera test |
 |---|---|:-:|---|---|
-| Full | OM-D E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` | ✅ Done |
-| Full | OM-D E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` | ✅ Done |
-| Test | OM-D E-M10 Mark II | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ Earlier build only (current v1g not checked) |
-| Test | OM-D E-M5 Mark III | 1.7 | `OLY_E_137_1700_0000_0000.BIN` | ❌ Not done (emulator only) |
-| Test | OM-D E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (emulator only) |
-| Test | OM-D E-M5 Mark I | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ Not done (emulator only) |
+| Full | E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` | ✅ Done |
+| Full | E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` | ✅ Done |
+| Test | E-M10 Mark II | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ Earlier build only (current v1g not checked) |
+| Test | E-M5 Mark III | 1.7 | `OLY_E_137_1700_0000_0000.BIN` | ❌ Not done (emulator only) |
+| Test | E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (emulator only) |
+| Test | E-M5 Mark I | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ Not done (emulator only) |
 
 | Camera | Recipes | Heavy · Super Heavy | Grain | Ratings | Hybrid shutter |
 |---|:-:|:-:|:-:|:-:|:-:|
-| OM-D E-M1 Mark II | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OM-D E-M5 Mark II | ✓ | – | ✓ | ✓ | – |
-| OM-D E-M10 Mark II | ✓ | – | ✓ | ✓ | – |
-| OM-D E-M5 Mark III | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OM-D E-M1 Mark I | ✓ | – | ✓ | ✓ | – |
-| OM-D E-M5 Mark I | ✓ | – | – | – | – |
+| E-M1 Mark II | ✓ | ✓ | ✓ | ✓ | ✓ |
+| E-M5 Mark II | ✓ | – | ✓ | ✓ | – |
+| E-M10 Mark II | ✓ | – | ✓ | ✓ | – |
+| E-M5 Mark III | ✓ | ✓ | ✓ | ✓ | ✓ |
+| E-M1 Mark I | ✓ | – | ✓ | ✓ | – |
+| E-M5 Mark I | ✓ | – | – | – | – |
 
 The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the other cameras.
 

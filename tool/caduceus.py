@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Caduceus user-side builder for Olympus / OM System firmware patches.
 
-Supports multiple camera bodies (PEN E-P7, OM-D E-M1 Mark II, etc.).
+Supports multiple camera bodies (PEN E-P7, E-M1 Mark II, etc.).
 We do not redistribute OM Digital Solutions firmware, and this script never
 downloads it. It reads the official update file you supply, checks its SHA-256,
 applies a release's edit list (releases/.../edits.json) and writes the update
@@ -40,7 +40,7 @@ RELEASES = ROOT / 'releases'
 @dataclass(frozen=True)
 class Camera:
     id: str                         # 'ep7', 'em1mk2'
-    name: str                       # 'Olympus PEN E-P7', 'Olympus OM-D E-M1 Mark II'
+    name: str                       # 'Olympus PEN E-P7', 'Olympus E-M1 Mark II'
     model_id: str                   # '1420', '1250'
     model_code: int                 # 0x1420, 0x1250
     version: str                    # '1.1', '3.70'
@@ -84,7 +84,7 @@ CAMERAS: Dict[str, Camera] = {
     ),
     'em1mk2': Camera(
         id='em1mk2',
-        name='Olympus OM-D E-M1 Mark II',
+        name='Olympus E-M1 Mark II',
         model_id='1250',
         model_code=0x1250,
         version='3.70',
@@ -101,7 +101,7 @@ CAMERAS: Dict[str, Camera] = {
     ),
     'em5mk3': Camera(
         id='em5mk3',
-        name='Olympus OM-D E-M5 Mark III',
+        name='Olympus E-M5 Mark III',
         model_id='1370',
         model_code=0x1370,
         version='1.7',
@@ -118,7 +118,7 @@ CAMERAS: Dict[str, Camera] = {
     ),
     'em10iv': Camera(
         id='em10iv',
-        name='Olympus OM-D E-M10 Mark IV',
+        name='Olympus E-M10 Mark IV',
         model_id='1400',
         model_code=0x1400,
         version='1.1',
