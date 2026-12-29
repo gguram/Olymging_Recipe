@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English**
 
-An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** (test support: **E-M1 Mark I**, **E-M5 Mark III**, **E-M10 Mark II**) that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
+An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** (test support: **E-M1 Mark I**, **E-M5 Mark I**, **E-M5 Mark III**, **E-M10 Mark II**) that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
 
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
@@ -13,8 +13,9 @@ No firmware is distributed: the tool patches the official Olympus firmware on yo
 | OM-D E-M10 Mark II | 1.4 | Test | ✓ | – | ✓ | ✓ | – | ⚠️ Earlier build only (current v1g not checked) |
 | OM-D E-M5 Mark III | 1.7 | Test | ✓ | ✓ | ✓ | ✓ | ✓ | ❌ Not done (emulator only) |
 | OM-D E-M1 Mark I | 4.6 | Test | ✓ | – | ✓ | ✓ | – | ❌ Not done (emulator only) |
+| OM-D E-M5 Mark I | 2.3 | Test | ✓ | – | – | – | – | ❌ Not done (emulator only) |
 
-Official files: E-M1 II `OLY_E_125_3700_0000_0000.BIN`, E-M5 II `OLY_E_118_4100_0000_0000.BIN`, E-M10 II `OLY_E_120_1400_0000_0000.BIN`, E-M5 III `OLY_E_137_1700_0000_0000.BIN`, E-M1 I `OLY_E_109_4600_0000_0000.BIN`
+Official files: E-M1 II `OLY_E_125_3700_0000_0000.BIN`, E-M5 II `OLY_E_118_4100_0000_0000.BIN`, E-M10 II `OLY_E_120_1400_0000_0000.BIN`, E-M5 III `OLY_E_137_1700_0000_0000.BIN`, E-M1 I `OLY_E_109_4600_0000_0000.BIN`, E-M5 I `OLY_E_097_2300_0000_0000.BIN`
 
 The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the other cameras.
 
@@ -126,7 +127,7 @@ Select a slot and press **OK** to open its menu.
 | ⑤ | Import from card | Pick from the recipes in the card's `EM1MOD` (split into pages of 14) to put in this slot (add or replace). A newly imported recipe starts in Light with grain off |
 | ⑥ | Clear slot | Press OK twice to empty the slot (delete) |
 
-In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode row is on the E-M1 Mark II and E-M5 Mark III only; the Grain row is on those two and the E-M1 Mark I.
+In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode row is on the E-M1 Mark II and E-M5 Mark III only; the Grain row is on those two and the E-M1 Mark I. The E-M5 Mark I has no Manage recipes; it [loads them from the card in one go](#e-m5-mark-i-test-support).
 
 ⑤ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
 
@@ -157,6 +158,17 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 - **Date**: if the clock has been reset, the stock date setting screen opens when you turn the camera on.
 - **Not checked**: real shooting and saving, picture colors, processing times, waking from sleep, the update itself and going back to stock.
 - **After the first install**: with every feature off, check power, shooting, playback and movies. Then turn on recipes, grain and star ratings one at a time.
+
+### E-M5 Mark I (test support)
+This is the first E-M5, from 2012. It has color recipes only: no grain, star ratings, Heavy, Super Heavy, hybrid shutter or Manage recipes.
+- **Adding recipes**: put `.OMR` files in the card's `EM1MOD` folder, then press OK on "Load Recipes" at the bottom of the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode). Up to 20 are stored, sorted by name, and they replace all recipes loaded before. If the folder has none, "No Recipe Files" shows and the stored recipes stay.
+- **More than 20 files**: only the first 20 the camera finds in the folder are loaded, so keep just the ones you want there.
+- **Choosing recipes**: they are in the same list, below the stock picture modes. The chosen recipe stays after the camera is turned off, and its name shows in the Picture Mode cell of the Super Control Panel.
+- **Turning a recipe off**: choose any stock picture mode in the list or in the Super Control Panel. If the Picture Mode is Natural after a camera reset or after recalling a Myset, the recipe can still be on, so check the name.
+- **Shooting screen and photo**: tone and black and white show on the shooting screen too, but the hue, saturation and brightness changes for individual colors appear only in the photo.
+- **Menu language**: the added menus are in Korean when the camera is set to Korean, and in English for every other language.
+- **Not checked**: real shooting and saving, picture colors, movies, processing times, waking from sleep, the update itself and going back to stock.
+- **After the first install**: check power, shooting, playback and movies before loading any recipes.
 
 ### E-M5 Mark III (test support)
 Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, Super Heavy), Manage recipes, grain per recipe, star ratings and the hybrid shutter. The differences:

@@ -87,5 +87,24 @@
    "OLYE109000000000",
    "00001000"
   ]
+ },
+ "em5mk1": {
+  "enabled": true,
+  "listed": true,
+  "untested": true,
+  "never_run": true,
+  "name": "OM-D E-M5 Mark I",
+  "firmware": "2.3",
+  "label": "t1",
+  "builder": "em5",
+  "release": "np3-t1",
+  "stock_name": "OLY_E_097_2300_0000_0000.BIN",
+  "stock_size": 46596096,
+  "stock_sha256": "cb158dbdd8092856e8060354b008369f7d33dff32a1204e966ef0d5bce85e535",
+  "card_name": "E0979999.BIN",
+  "catalog": [
+   "OLYE097000000000",
+   "00001000"
+  ]
  }
 }
