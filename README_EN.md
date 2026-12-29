@@ -97,7 +97,7 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 1. Download with **Code > Download ZIP** and unzip.
 2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`). The tool opens in your computer's language; switch between English and Korean at the top right.
 3. **Firmware tab**: load the official firmware file for your camera; the detected camera is shown. Click **Build firmware**. You need to supply the official file yourself; the tool does not download it.
-4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer.
+4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer; you need it to [restore stock firmware](#restoring-stock-firmware).
 5. Put the card in the camera while it is off, then **hold the OK button and turn the camera on.** Do not turn it off or remove the card until the update finishes.
 6. Afterwards, delete only the `.BIN` inside `DCOLYMP` on the card.
 
@@ -198,7 +198,14 @@ Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, S
 - **Star ratings**: in playback, the Fn3 button. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
 
 ## Restoring stock firmware
-Put the `.BIN` from the output folder's `restore` into `DCOLYMP/` on the card and update as in installation step 5.
+Restoring removes every added feature (recipes, grain, ratings and so on) and puts the camera back on the stock firmware listed in [supported cameras](#supported-cameras).
+
+1. Take the `.BIN` inside the `restore` folder of the output folder made when you built the firmware (for example `E1259999.BIN` on the E-M1 Mark II). If you lost that folder, build the firmware again from the same official file and `restore` is made again.
+2. Put that `.BIN` in the `DCOLYMP` folder at the root of the SD card. Create the folder if it is missing, and replace the modified firmware of the same name if it is still there. Keep only this one file in `DCOLYMP`.
+3. Fully charge the battery, put the card in the camera while it is off, then **hold the OK button and turn the camera on.** Do not turn it off or remove the card until the update finishes.
+4. Afterwards, delete the `.BIN` inside `DCOLYMP` on the card. The stock firmware does not use the `EM1MOD` folder, so you can delete it too.
+
+On the E-M1 Mark I, E-M5 Mark I and E-M5 Mark III, restoring has not been checked on a real camera either.
 
 ## License
 Apache License 2.0. Based on [Caduceus](https://github.com/cakelesscoder/caduceus-ep7) and its [E-M1 Mark II port](https://github.com/emudojo/caduceus). Sources and third-party licenses: `tool/NOTICE`.
