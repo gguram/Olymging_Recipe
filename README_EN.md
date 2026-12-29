@@ -45,7 +45,7 @@ Choose per recipe in **Manage recipes > Recipe mode** (Light by default).
 - Live view and movies use Light colors.
 
 ### Film grain
-Round grain modeled on negative film, coarser in the shadows and finer in the highlights. Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel; on the E-M1 Mark II and E-M5 Mark III each recipe keeps its own grain. Color grain is Off, Low, Medium or High in Picture Mode > Grain (off by default, never added to black-and-white recipes). Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode. With RAW+JPG, the preview inside the RAW file has no grain.
+Round grain modeled on negative film, coarser in the shadows and finer in the highlights. Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel; on the E-M1 Mark II, E-M5 Mark III and E-M1 Mark I each recipe keeps its own grain. Color grain is Off, Low, Medium or High in Picture Mode > Grain (off by default, never added to black-and-white recipes). Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode. With RAW+JPG, the preview inside the RAW file has no grain.
 
 ![Grain icon on the shooting info screen](docs/img/en/4_grain_info.png)
 
@@ -126,7 +126,7 @@ Select a slot and press **OK** to open its menu.
 | ⑤ | Import from card | Pick from the recipes in the card's `EM1MOD` (split into pages of 14) to put in this slot (add or replace). A newly imported recipe starts in Light with grain off |
 | ⑥ | Clear slot | Press OK twice to empty the slot (delete) |
 
-In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode and Grain rows are on the E-M1 Mark II and E-M5 Mark III only.
+In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode row is on the E-M1 Mark II and E-M5 Mark III only; the Grain row is on those two and the E-M1 Mark I.
 
 ⑤ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
 
@@ -149,7 +149,9 @@ In the slot list, H after a name means Heavy and SH means Super Heavy. The Recip
 ### E-M1 Mark I (test support)
 This is the first E-M1, from 2013. Features and menus are nearly the same as on the E-M5 Mark II. There is no Heavy, Super Heavy or hybrid shutter.
 - **Choosing and managing recipes**: use the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode) or the Picture Mode cell of the Super Control Panel. The Manage recipes row is in the Picture Mode list, and there are 21 slots.
-- **Grain**: set strength, size and color grain in the Grain row of the Picture Mode list. The color space (sRGB) cell of the Super Control Panel also sets it: dial for strength, OK for size. Change the color space in the Custom Menu.
+- **Grain**: each recipe keeps its own. A change in the Grain row of the Picture Mode list, or in the color space (sRGB) cell of the Super Control Panel (dial for strength, OK for size), is saved to the recipe that is on, or to the normal picture modes when no recipe is on. For a recipe that is not on, open its slot in Manage recipes and use the Grain row. Change the color space in the Custom Menu.
+- **Myset**: recalling a Myset that has a recipe turns on the grain saved with that recipe.
+- **Updating from test build t1**: your recipes stay, and the grain you were using carries over to all of them.
 - **Star ratings**: in playback (single image), a front button beside the lens. Which of the two front buttons it is has not been confirmed on a real camera. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
 - **XMP beside RAW**: when you shoot RAW with a recipe that carries Lightroom settings, an `.XMP` with the same name is saved next to it, so Lightroom opens the RAW with the recipe's look.
 - **Date**: if the clock has been reset, the stock date setting screen opens when you turn the camera on.
