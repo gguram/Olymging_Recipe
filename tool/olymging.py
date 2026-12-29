@@ -185,9 +185,12 @@ def build_firmware(stock, log) -> Path | None:
     card = cam['card_name']
     log(T('\n완료했습니다. 결과 폴더:'))
     log(f'  {out}')
-    log(T('  {path}   수정된 펌웨어         -> SD 카드 맨 위로', path=f'DCOLYMP\\{card}'))
-    log(T('  {path}                기본 레시피 {n}개 -> SD 카드 맨 위로', path='EM1MOD\\', n=n))
-    log(T('  {path}   순정 되돌리기용       -> 컴퓨터에 보관 (카드에 넣지 않음)', path=f'restore\\{card}'))
+    log(T('\n다음 순서:'))
+    log(T('  1. DCOLYMP(수정된 펌웨어)와 EM1MOD(기본 레시피 {n}개) 폴더를 SD 카드 맨 위에 복사합니다.', n=n))
+    log(T('  2. 배터리를 완충하고, 전원을 끈 카메라에 카드를 넣은 뒤 OK 버튼을 누른 채 전원을 켭니다.'))
+    log(T('     끝날 때까지 전원을 끄거나 카드를 빼지 마세요.'))
+    log(T('  3. 끝나면 카드의 DCOLYMP 안 {card}을 지웁니다.', card=card))
+    log(T('  restore 폴더는 순정으로 되돌릴 때 쓰니 컴퓨터에 보관합니다 (카드에 넣지 않음).'))
     if cam.get('untested'):
         log('\n' + caution(cam))
     return out
@@ -369,21 +372,31 @@ def build_window(root, keep):
             st.set(p)
     ttk.Button(row, text=T('불러오기'), command=pick_stock).pack(side='left')
     info = tk.StringVar()
-    ttk.Label(fw, textvariable=info).pack(anchor='w', pady=(6, 0))
+    info_lb = ttk.Label(fw, textvariable=info, wraplength=700, justify='left')
+    info_lb.pack(anchor='w', pady=(6, 0))
+
     def on_path(*_):
+        # 상태 줄: 할 일(회색), 알아낸 기종(초록), 시험 지원 주의(주황), 잘못된 파일(빨강). 맞는 파일일 때만 만들기 버튼이 켜짐.
         s = st.get().strip()
         keep['stock'] = s
+        c = None
         if not s:
-            info.set('')
-            return
-        p = Path(s)
-        if not p.is_file():
-            info.set(T('파일을 찾을 수 없습니다.'))
-            return
-        k, c = detect(p)
-        info.set((T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label']) +
-                  ('\n' + caution(c) if c.get('untested') else '')) if c else
-                 T('지원하는 공식 펌웨어 파일이 아닙니다.'))
+            text, color = T('공식 펌웨어 파일을 불러와 주세요. 이 도구는 펌웨어를 내려받지 않습니다.'), '#666'
+        elif not Path(s).is_file():
+            text, color = T('파일을 찾을 수 없습니다.'), '#a33'
+        else:
+            k, c = detect(Path(s))
+            if c:
+                text = T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label'])
+                color = '#a60' if c.get('untested') else '#170'
+                if c.get('untested'):
+                    text += '\n' + caution(c)
+            else:
+                text, color = T('지원하는 공식 펌웨어 파일이 아닙니다. 위 목록의 기종과 버전인지 확인해 주세요.'), '#a33'
+        info.set(text)
+        info_lb.configure(foreground=color)
+        if not busy:
+            fw_go.configure(state='normal' if c else 'disabled')
     st.trace_add('write', on_path)
     brow = ttk.Frame(fw)
     brow.pack(fill='x', pady=8)
@@ -407,6 +420,7 @@ def build_window(root, keep):
         def done(res):
             fw_res['out'] = res
             fw_open.configure(state='normal' if res else 'disabled')
+            on_path()
         worker([fw_go], lambda: build_firmware(Path(s) if s else None, fw_log), done)
     fw_go.configure(command=fw_run)
     fw_open.configure(command=lambda: open_dir(fw_res.get('out')))
@@ -428,6 +442,8 @@ def build_window(root, keep):
         for p in files:
             lb.insert('end', p.name)
         rc_go.configure(text=T('변환하기 ({n}개)', n=len(files)))
+        if not busy:
+            rc_go.configure(state='normal' if files else 'disabled')
 
     def add(paths):
         for p in collect_np3(paths):
@@ -465,6 +481,7 @@ def build_window(root, keep):
         def done(res):
             rc_res['out'] = res
             rc_open.configure(state='normal' if res else 'disabled')
+            refresh()
         worker([rc_go], lambda: convert_recipes(todo, rc_log), done)
     rc_go.configure(command=rc_run)
     rc_open.configure(command=lambda: open_dir(rc_res.get('out')))

@@ -2,6 +2,8 @@
 
 [한국어](README.md) | **English**
 
+[Supported cameras](#supported-cameras) · [Features](#features) · [Installation](#installation) · [Adding recipes](#adding-recipes) · [Managing recipes](#managing-recipes) · [Other cameras](#differences-on-other-cameras) · [Restoring stock firmware](#restoring-stock-firmware)
+
 An unofficial custom firmware tool for the **Olympus E-M1 Mark II** and **E-M5 Mark II** (test support: **E-M1 Mark I**, **E-M5 Mark I**, **E-M5 Mark III**, **E-M10 Mark II**) that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
 
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
@@ -28,7 +30,7 @@ The tool adds features only to the stock firmware versions below. Update the cam
 | E-M1 Mark I | ✓ | – | ✓ | ✓ | – |
 | E-M5 Mark I | ✓ | – | – | – | – |
 
-The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the other cameras.
+The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on other cameras](#differences-on-other-cameras) for the rest.
 
 **Cameras without a real-camera test**: install only if you can accept the risk of a camera that no longer starts. On the E-M10 Mark II there is a report that exposure changes do not show in the EVF while a recipe is selected; the cause is still being looked into.
 
@@ -94,12 +96,15 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 - [Python 3.10 or later](https://www.python.org/downloads/) (on Windows, tick "Add python.exe to PATH" during setup)
 
 ## Installation
-1. Download with **Code > Download ZIP** and unzip.
+1. [Download the ZIP](https://github.com/gguram/Olymging_Recipe/archive/refs/heads/main.zip) and unzip it (same as **Code > Download ZIP** on this page).
 2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`). The tool opens in your computer's language; switch between English and Korean at the top right.
-3. **Firmware tab**: load the official firmware file for your camera; the detected camera is shown. Click **Build firmware**. You need to supply the official file yourself; the tool does not download it.
+3. **Firmware tab**: click **Browse** and pick the official firmware file for your camera; the detected camera is shown in green. Click **Build firmware**, then **Open output folder** when it finishes. You need to supply the official file yourself; the tool does not download it.
+
+   ![Firmware tab of the tool](docs/img/en/0_tool.png)
 4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer; you need it to [restore stock firmware](#restoring-stock-firmware).
-5. Put the card in the camera while it is off, then **hold the OK button and turn the camera on.** Do not turn it off or remove the card until the update finishes.
+5. Fully charge the battery, put the card in the camera while it is off, then **hold the OK button and turn the camera on.** Do not turn it off or remove the card until the update finishes.
 6. Afterwards, delete only the `.BIN` inside `DCOLYMP` on the card.
+7. If the menu shows [Manage recipes](#managing-recipes), the firmware is installed (on the E-M5 Mark I, look for Load Recipes in the Picture Mode list).
 
 ## Adding recipes
 1. On the **Recipes tab**, load Nikon recipes (.NP3) or Lightroom presets (.xmp, .lrtemplate) and click **Convert**.
@@ -112,11 +117,9 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 The sources of the 5 bundled recipes are listed in `recipes/README.md`.
 
 ## Managing recipes
-**Menu > Shooting Menu 1 > Manage recipes** (right below Picture Mode)
-
 | Camera | Where Manage recipes is |
 |---|---|
-| E-M1 Mark II, E-M5 Mark III | Menu > Shooting Menu 1 > Manage recipes |
+| E-M1 Mark II, E-M5 Mark III | Menu > Shooting Menu 1 > Manage recipes (right below Picture Mode) |
 | E-M1 Mark I, E-M5 Mark II, E-M10 Mark II | Menu > Shooting Menu 1 > inside the Picture Mode list, the Manage recipes row below the stock modes (e-Portrait and others) and the recipes |
 
 ![Manage recipes menu](docs/img/en/5_mgr_menu.png)
@@ -150,7 +153,10 @@ In the slot list, H after a name means Heavy and SH means Super Heavy. The Recip
 
 **MENU** goes back. Slots are stored in the camera and stay after the card is removed.
 
-## Differences on the E-M5 Mark II
+## Differences on other cameras
+Everything above describes the E-M1 Mark II. Other cameras differ only as listed here.
+
+### E-M5 Mark II
 - **Choosing recipes**: from the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode, below Underwater), or from the icon row that opens when you press OK on the Picture Mode cell of the Super Control Panel. Recipes have a film-cartridge icon.
 - **Managing recipes**: the Manage recipes row in the Picture Mode list. There are 21 slots, and the import list is split into pages of 30.
 - **Grain**: set in the color space (sRGB) cell of the Super Control Panel: dial for strength, OK for size (S, M, L). Change the color space in the Custom Menu.
