@@ -45,7 +45,7 @@ Choose per recipe in **Manage recipes > Recipe mode** (Light by default).
 - Live view and movies use Light colors.
 
 ### Film grain
-Round grain modeled on negative film, coarser in the shadows and finer in the highlights. Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel; on the E-M1 Mark II each recipe keeps its own grain. Color grain is Off, Low, Medium or High in Picture Mode > Grain (off by default, never added to black-and-white recipes). Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode. With RAW+JPG, the preview inside the RAW file has no grain.
+Round grain modeled on negative film, coarser in the shadows and finer in the highlights. Strength Off/1–6, size S/M/L, set in the filter cell of the Super Control Panel; on the E-M1 Mark II and E-M5 Mark III each recipe keeps its own grain. Color grain is Off, Low, Medium or High in Picture Mode > Grain (off by default, never added to black-and-white recipes). Applied to still JPEGs only, never to movies. With grain on, a grain icon shows on the shooting info screen (monitor and viewfinder); it is not shown in movie mode. With RAW+JPG, the preview inside the RAW file has no grain.
 
 ![Grain icon on the shooting info screen](docs/img/en/4_grain_info.png)
 
@@ -157,12 +157,11 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 - **After the first install**: with every feature off, check power, shooting, playback and movies. Then turn on recipes, grain and star ratings one at a time.
 
 ### E-M5 Mark III (test support)
-**Taken down for the moment while it is reviewed again.** The tool does not accept this camera's file until that is done.
-
 Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, Super Heavy), Manage recipes, grain per recipe, star ratings and the hybrid shutter. The differences:
 - **Star ratings**: there is one front button. Each short press changes the stars, and so does turning a dial while holding it. The "Rating button" row in the Playback Menu turns it off.
 - **Sequential shooting**: with grain or Heavy on, fewer frames fit in one burst, for the same reason as with the stock Art Filters.
 - **Restart record**: if the camera has restarted by itself, the next picture you take leaves `EM1LOG.BIN` (2 KB) in the card's `EM1MOD` folder. When reporting a problem, please attach it and say what you were doing. It is a record of the camera's internal state and holds no pictures.
+- **Menu language**: the added menus are in Korean when the camera is set to Korean, and in English for every other language.
 - **Not checked**: real shooting and saving, processing times, waking from sleep, the update itself and going back to stock.
 - **After the first install**: with every feature off, check power, shooting, playback and movies. Then turn on recipe Light, grain, Heavy and the hybrid shutter one at a time.
 

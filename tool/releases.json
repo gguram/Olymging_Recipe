@@ -33,7 +33,7 @@
   ]
  },
  "em5mk3": {
-  "enabled": false,
+  "enabled": true,
   "listed": true,
   "untested": true,
   "name": "OM-D E-M5 Mark III",
