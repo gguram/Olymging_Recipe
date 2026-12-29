@@ -6,21 +6,19 @@ An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E
 
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
-| Camera | Official firmware | Official file |
-|---|---|---|
-| OM-D E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` |
-| OM-D E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` |
-| OM-D E-M1 Mark I (test support) | 4.6 | `OLY_E_109_4600_0000_0000.BIN` |
-| OM-D E-M5 Mark III (test support) | 1.7 | `OLY_E_137_1700_0000_0000.BIN` |
-| OM-D E-M10 Mark II (test support) | 1.4 | `OLY_E_120_1400_0000_0000.BIN` |
+| Camera | Official firmware | Support | Recipes | Heavy · Super Heavy | Grain | Ratings | Hybrid shutter | Real-camera test |
+|---|---|---|:-:|:-:|:-:|:-:|:-:|---|
+| OM-D E-M1 Mark II | 3.7 | Full | ✓ | ✓ | ✓ | ✓ | ✓ | ✅ Done |
+| OM-D E-M5 Mark II | 4.1 | Full | ✓ | – | ✓ | ✓ | – | ✅ Done |
+| OM-D E-M10 Mark II | 1.4 | Test | ✓ | – | ✓ | ✓ | – | ⚠️ Earlier build only (current v1g not checked) |
+| OM-D E-M5 Mark III | 1.7 | Test | ✓ | ✓ | ✓ | ✓ | ✓ | ❌ Not done (emulator only) |
+| OM-D E-M1 Mark I | 4.6 | Test | ✓ | – | ✓ | ✓ | – | ❌ Not done (emulator only) |
 
-The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the E-M1 Mark I, E-M5 Mark II, E-M5 Mark III and E-M10 Mark II.
+Official files: E-M1 II `OLY_E_125_3700_0000_0000.BIN`, E-M5 II `OLY_E_118_4100_0000_0000.BIN`, E-M10 II `OLY_E_120_1400_0000_0000.BIN`, E-M5 III `OLY_E_137_1700_0000_0000.BIN`, E-M1 I `OLY_E_109_4600_0000_0000.BIN`
 
-**Test support (E-M1 Mark I)**: **this build has never run on a real camera.** The author does not own one, so it was checked in an emulator only. Install it only if you can accept the risk of a camera that no longer starts. See [E-M1 Mark I](#e-m1-mark-i-test-support).
+The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the other cameras.
 
-**Test support (E-M5 Mark III)**: **this build has never run on a real camera.** The author does not own one, so it was checked in an emulator only. Install it only if you can accept the risk of a camera that no longer starts. See [E-M5 Mark III](#e-m5-mark-iii-test-support).
-
-**Test support (E-M10 Mark II)**: a user has reported that it works on a real camera, but the current build (v1g) has not been checked on a real camera yet. There is a report that exposure changes do not show in the EVF while a recipe is selected; the cause is still being looked into.
+**Cameras without a real-camera test**: install only if you can accept the risk of a camera that no longer starts. On the E-M10 Mark II there is a report that exposure changes do not show in the EVF while a recipe is selected; the cause is still being looked into.
 
 > [!WARNING]
 > **You install and use this entirely at your own risk (damage, bricking, data loss, loss of warranty and so on).**
