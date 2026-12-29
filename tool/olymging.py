@@ -140,7 +140,7 @@ def _run(cmd, log) -> int:
 
 
 def _build_em1(cam, stock, out, log) -> bool:
-    cmd = [sys.executable, str(TOOL / 'caduceus.py'), 'build', '--camera', 'em1mk2',
+    cmd = [sys.executable, str(TOOL / 'caduceus.py'), 'build', '--camera', cam['id'],
            '--release', cam['release'], '--out', str(out)]
     if stock:
         cmd += ['--stock', str(stock)]

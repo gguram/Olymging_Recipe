@@ -27,7 +27,7 @@ def main(a):
     spec = json.loads((src / 'edits.json').read_text(encoding='utf-8'))
     if spec.get('stock_sha256') != cfg[cam]['stock_sha256']:
         sys.exit('edits.json의 공식 파일 해시가 releases.json과 다릅니다.')
-    keep = ('E1259999.BIN', 'restore-stock.pkg.bin', 'card/') if cam == 'em1mk2' else ('DCOLYMP/', 'restore/')
+    keep = (cfg[cam]['card_name'], 'restore-stock.pkg.bin', 'card/') if cfg[cam]['builder'] == 'caduceus' else ('DCOLYMP/', 'restore/')
     sums = [ln for ln in (src / 'SHA256SUMS').read_text().splitlines()
             if ln.strip() and ln.split(maxsplit=1)[1].lstrip('*').startswith(keep)]
     rel = TOOL / 'releases' / cam

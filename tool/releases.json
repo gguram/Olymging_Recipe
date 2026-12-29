@@ -32,6 +32,24 @@
    "00004000"
   ]
  },
+ "em5mk3": {
+  "enabled": true,
+  "listed": true,
+  "untested": true,
+  "name": "OM-D E-M5 Mark III",
+  "firmware": "1.7",
+  "label": "t4",
+  "builder": "caduceus",
+  "release": "np3-t4",
+  "stock_name": "OLY_E_137_1700_0000_0000.BIN",
+  "stock_size": 118620160,
+  "stock_sha256": "939260fc22b4217fce64274eb5a6707d307a499804d8a316b6b39019c4afded2",
+  "card_name": "E1379999.BIN",
+  "catalog": [
+   "OLYE137000000000",
+   "00001000"
+  ]
+ },
  "em10mk2": {
   "enabled": true,
   "listed": true,

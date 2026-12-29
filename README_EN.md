@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English**
 
-An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** (test support: **E-M10 Mark II**) that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
+An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E-M5 Mark II** (test support: **E-M5 Mark III**, **E-M10 Mark II**) that adds **in-camera color recipes** (Nikon Picture Control .NP3 recipes and Lightroom presets used like film simulations), **film grain** and **star ratings**.
 
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
@@ -10,9 +10,12 @@ No firmware is distributed: the tool patches the official Olympus firmware on yo
 |---|---|---|
 | OM-D E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` |
 | OM-D E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` |
+| OM-D E-M5 Mark III (test support) | 1.7 | `OLY_E_137_1700_0000_0000.BIN` |
 | OM-D E-M10 Mark II (test support) | 1.4 | `OLY_E_120_1400_0000_0000.BIN` |
 
-The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the E-M5 Mark II and E-M10 Mark II.
+The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the E-M5 Mark II, E-M5 Mark III and E-M10 Mark II.
+
+**Test support (E-M5 Mark III)**: **this build has never run on a real camera.** The author does not own one, so it was checked in an emulator only. Install it only if you can accept the risk of a camera that no longer starts. See [E-M5 Mark III](#e-m5-mark-iii-test-support).
 
 **Test support (E-M10 Mark II)**: a user has reported that it works on a real camera, but the current build (v1g) has not been checked on a real camera yet. There is a report that exposure changes do not show in the EVF while a recipe is selected; the cause is still being looked into.
 
@@ -100,7 +103,7 @@ The sources of the 5 bundled recipes are listed in `recipes/README.md`.
 
 | Camera | Where Manage recipes is |
 |---|---|
-| E-M1 Mark II | Menu > Shooting Menu 1 > Manage recipes |
+| E-M1 Mark II, E-M5 Mark III | Menu > Shooting Menu 1 > Manage recipes |
 | E-M5 Mark II, E-M10 Mark II | Menu > Shooting Menu 1 > inside the Picture Mode list, the Manage recipes row below the stock modes (e-Portrait and others) and the recipes |
 
 ![Manage recipes menu](docs/img/en/5_mgr_menu.png)
@@ -122,7 +125,7 @@ Select a slot and press **OK** to open its menu.
 | ⑤ | Import from card | Pick from the recipes in the card's `EM1MOD` (split into pages of 14) to put in this slot (add or replace). A newly imported recipe starts in Light with grain off |
 | ⑥ | Clear slot | Press OK twice to empty the slot (delete) |
 
-In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode and Grain rows are on the E-M1 Mark II only.
+In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode and Grain rows are on the E-M1 Mark II and E-M5 Mark III only.
 
 ⑤ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
 
@@ -141,6 +144,14 @@ In the slot list, H after a name means Heavy and SH means Super Heavy. The Recip
 - **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO. It is hidden in movie mode, while recording, and on the screen with all info turned off.
 - **Star ratings**: in playback (single image), the button beside the lens. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
 - The card folder name (`EM1MOD`) and recipe files (.OMR) are the same on all cameras.
+
+### E-M5 Mark III (test support)
+Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, Super Heavy), Manage recipes, grain per recipe, star ratings and the hybrid shutter. The differences:
+- **Star ratings**: there is one front button. Each short press changes the stars, and so does turning a dial while holding it. The "Rating button" row in the Playback Menu turns it off.
+- **Sequential shooting**: with grain or Heavy on, fewer frames fit in one burst, for the same reason as with the stock Art Filters.
+- **Restart record**: if the camera has restarted by itself, the next picture you take leaves `EM1LOG.BIN` (2 KB) in the card's `EM1MOD` folder. When reporting a problem, please attach it and say what you were doing. It is a record of the camera's internal state and holds no pictures.
+- **Not checked**: real shooting and saving, processing times, waking from sleep, the update itself and going back to stock.
+- **After the first install**: with every feature off, check power, shooting, playback and movies. Then turn on recipe Light, grain, Heavy and the hybrid shutter one at a time.
 
 ### E-M10 Mark II (test support)
 - **Choosing recipes**: from the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode, below e-Portrait), or from the icon row that opens when you press OK on the Picture Mode cell of the Super Control Panel. Recipes have a film-cartridge icon.
