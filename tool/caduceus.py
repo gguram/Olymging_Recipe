@@ -2,8 +2,8 @@
 """Caduceus user-side builder for Olympus / OM System firmware patches.
 
 Supports multiple camera bodies (PEN E-P7, OM-D E-M1 Mark II, etc.).
-We do not redistribute OM Digital Solutions firmware. This script downloads the
-stock update from OM's own server (or uses a local copy), checks its SHA-256,
+We do not redistribute OM Digital Solutions firmware, and this script never
+downloads it. It reads the official update file you supply, checks its SHA-256,
 applies a release's edit list (releases/.../edits.json) and writes the update
 files for your SD card. Every output hash must match the release's SHA256SUMS
 exactly, otherwise nothing is written.
@@ -13,7 +13,7 @@ exactly, otherwise nothing is written.
   python3 caduceus.py verify DIR
   python3 caduceus.py list [--camera CAM]
 
-Python 3.10+, standard library only. Never talks to a camera.
+Python 3.10+, standard library only. No network access. Never talks to a camera.
 
 Container format (scrambled "OE" blocks: byte inversion + 16-byte lane
 permutation, additive 32-bit checksum) as documented publicly by Altsoph and
@@ -29,16 +29,12 @@ import struct
 import subprocess
 import sys
 import tempfile
-import time
 from typing import Dict, List, Optional, Tuple
-import urllib.request
-import xml.etree.ElementTree as ET
 from array import array
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RELEASES = ROOT / 'releases'
-CATALOG = 'https://fw01.om-digitalsolutions.net/ww_inform/fcache.do'
 
 # ---------------------------------------------------------------- camera models
 @dataclass(frozen=True)
@@ -290,37 +286,11 @@ def apply_edits(spec, stock, camera: Optional[Camera] = None):
     return patched, restore
 
 
-# ---------------------------------------------------------------- download
-def fetch_stock(camera: Optional[Camera] = None):
-    cam = camera or DEFAULT_CAM
-    t = time.strftime('%Y%m%d%H%M%S', time.gmtime())
-    req = (f"<?xml version='1.0' encoding='utf-8'?><firmware_demand><revision>0001</revision>"
-           f"<mac_address>00-00-00-00-00-00</mac_address><time>{t}</time><language>ENU</language>"
-           f"<application>FWUT</application><type>0000</type><version>00005000</version><os>WIN</os>"
-           f"<country_code>0001</country_code><hardwares><firmup_mode>0</firmup_mode><hardware_info>"
-           f"<hard_code>{cam.catalog_hard_code}</hard_code><firmware_version>{cam.catalog_firmware_version}</firmware_version>"
-           f"<serial_no>000000000</serial_no></hardware_info></hardwares></firmware_demand>")
-    hdrs = {'User-Agent': 'Olympus', 'Content-Type': 'text/xml; Charset=UTF-8'}
-    print(f'Asking OM Digital Solutions for {cam.name} {cam.version} firmware ...')
-    try:
-        with urllib.request.urlopen(urllib.request.Request(CATALOG, req.encode(), hdrs), timeout=60) as r:
-            info = ET.fromstring(r.read()).find('.//firmware_info')
-        if info is None or info.findtext('model_id') != cam.model_id:
-            raise Refuse(f'OM server did not offer {cam.name} firmware {cam.version} (it may have moved). '
-                         f'Download {cam.stock_name} yourself and use --stock FILE.')
-        url = info.findtext('url')
-        print(f'Downloading {cam.stock_name} from {url.split("/")[2]}')
-        buf = bytearray()
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Olympus'}),
-                                    timeout=120) as r:
-            while chunk := r.read(1 << 20):
-                buf += chunk
-                print(f'\r  {len(buf) >> 20} / {cam.stock_size >> 20} MiB', end='', flush=True)
-        print()
-        return bytes(buf)
-    except (OSError, ET.ParseError) as e:
-        raise Refuse(f'download failed: {e}\nIf this keeps happening, download {cam.stock_name} '
-                     'another way and pass --stock FILE (see docs/INSTALL.md).')
+# ---------------------------------------------------------------- stock file
+def no_stock(cam):
+    """No network download: the official file must be supplied by the user."""
+    return Refuse(f'official {cam.name} {cam.version} file {cam.stock_name} not found. '
+                  'Put it next to this tool (or in Downloads) or pass --stock FILE. This tool does not download firmware.')
 
 
 # ---------------------------------------------------------------- releases
@@ -491,7 +461,7 @@ def cmd_build(a):
             print(f'Using local stock file for {cam.name}: {local_stock}')
             stock = local_stock.read_bytes()
         else:
-            stock = fetch_stock(cam)
+            raise no_stock(cam)
 
     # A release may name the exact stock file it was built and checked against ("stock_sha256" in edits.json),
     # e.g. np3-base (OM's public 3.7 download, 691a8a8e...). Without it the camera's pinned hash applies.
@@ -731,11 +701,7 @@ def cmd_easy(a):
     out = here / f'Caduceus-{cam.id}-{clean_rel}'
     stock = find_stock(cam)
     if stock is None:
-        data = fetch_stock(cam)
-        if sha(data) == cam.stock_sha:
-            (here / 'cache').mkdir(exist_ok=True)
-            (here / 'cache' / cam.stock_name).write_bytes(data)
-            stock = here / 'cache' / cam.stock_name
+        raise no_stock(cam)
     else:
         print(f'Using the OM file already on this computer: {stock}')
     cmd_build(argparse.Namespace(out=str(out), release=rel, camera=cam.id, stock=str(stock) if stock else None))
@@ -763,11 +729,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog='caduceus.py', description='Build Caduceus firmware files locally.')
     ap.add_argument('--camera', help='camera model (ep7, em1mk2, em10iv)')
     sub = ap.add_subparsers(dest='cmd')
-    b = sub.add_parser('build', help='download stock, apply a release, write card files')
+    b = sub.add_parser('build', help='apply a release to the official file, write card files')
     b.add_argument('--camera', help='camera model (ep7, em1mk2, em10iv)')
     b.add_argument('--release', required=True, help='release name (e.g. v0.29a or em1mk2/v0.1)')
     b.add_argument('--out', default='out', help='new or empty output directory (default: out)')
-    b.add_argument('--stock', help='use an already downloaded stock file instead of downloading')
+    b.add_argument('--stock', help='official firmware file (default: look next to the tool and in Downloads)')
     b.set_defaults(fn=cmd_build)
     v = sub.add_parser('verify', help='re-check a build directory')
     v.add_argument('dir')

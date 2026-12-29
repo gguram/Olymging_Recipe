@@ -6,16 +6,27 @@ An unofficial custom firmware tool for the **Olympus OM-D E-M1 Mark II** and **E
 
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
-| Camera | Official firmware | Support | Recipes | Heavy · Super Heavy | Grain | Ratings | Hybrid shutter | Real-camera test |
-|---|---|---|:-:|:-:|:-:|:-:|:-:|---|
-| OM-D E-M1 Mark II | 3.7 | Full | ✓ | ✓ | ✓ | ✓ | ✓ | ✅ Done |
-| OM-D E-M5 Mark II | 4.1 | Full | ✓ | – | ✓ | ✓ | – | ✅ Done |
-| OM-D E-M10 Mark II | 1.4 | Test | ✓ | – | ✓ | ✓ | – | ⚠️ Earlier build only (current v1g not checked) |
-| OM-D E-M5 Mark III | 1.7 | Test | ✓ | ✓ | ✓ | ✓ | ✓ | ❌ Not done (emulator only) |
-| OM-D E-M1 Mark I | 4.6 | Test | ✓ | – | ✓ | ✓ | – | ❌ Not done (emulator only) |
-| OM-D E-M5 Mark I | 2.3 | Test | ✓ | – | – | – | – | ❌ Not done (emulator only) |
+## Supported cameras
 
-Official files: E-M1 II `OLY_E_125_3700_0000_0000.BIN`, E-M5 II `OLY_E_118_4100_0000_0000.BIN`, E-M10 II `OLY_E_120_1400_0000_0000.BIN`, E-M5 III `OLY_E_137_1700_0000_0000.BIN`, E-M1 I `OLY_E_109_4600_0000_0000.BIN`, E-M5 I `OLY_E_097_2300_0000_0000.BIN`
+The tool adds features only to the stock firmware versions below. Update the camera to that version first and have the official firmware file for the same version. The tool does not download firmware, and it refuses any file whose size and SHA-256 do not match.
+
+| Support | Camera | Stock firmware | Official file | Real-camera test |
+|---|---|:-:|---|---|
+| Full | OM-D E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` | ✅ Done |
+| Full | OM-D E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` | ✅ Done |
+| Test | OM-D E-M10 Mark II | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ Earlier build only (current v1g not checked) |
+| Test | OM-D E-M5 Mark III | 1.7 | `OLY_E_137_1700_0000_0000.BIN` | ❌ Not done (emulator only) |
+| Test | OM-D E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (emulator only) |
+| Test | OM-D E-M5 Mark I | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ Not done (emulator only) |
+
+| Camera | Recipes | Heavy · Super Heavy | Grain | Ratings | Hybrid shutter |
+|---|:-:|:-:|:-:|:-:|:-:|
+| OM-D E-M1 Mark II | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OM-D E-M5 Mark II | ✓ | – | ✓ | ✓ | – |
+| OM-D E-M10 Mark II | ✓ | – | ✓ | ✓ | – |
+| OM-D E-M5 Mark III | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OM-D E-M1 Mark I | ✓ | – | ✓ | ✓ | – |
+| OM-D E-M5 Mark I | ✓ | – | – | – | – |
 
 The tool reads the official file, detects the camera and adds the matching features. Screens and steps below are for the E-M1 Mark II; see [Differences on the E-M5 Mark II](#differences-on-the-e-m5-mark-ii) for the other cameras.
 
@@ -79,13 +90,13 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 - In the Monotone picture mode, cell ② goes back to the stock monochrome filter cell.
 
 ## Requirements
-- A camera running the official firmware in the table above, a fully charged battery, an SD card
+- A camera running the stock firmware in the [supported cameras](#supported-cameras) table and the official firmware file for that version, a fully charged battery, an SD card
 - [Python 3.10 or later](https://www.python.org/downloads/) (on Windows, tick "Add python.exe to PATH" during setup)
 
 ## Installation
 1. Download with **Code > Download ZIP** and unzip.
 2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`). The tool opens in your computer's language; switch between English and Korean at the top right.
-3. **Firmware tab**: load the official firmware file for your camera; the detected camera is shown. Click **Build firmware**. Without the file, leave the field empty and pick your camera; the tool downloads it from the OM server.
+3. **Firmware tab**: load the official firmware file for your camera; the detected camera is shown. Click **Build firmware**. You need to supply the official file yourself; the tool does not download it.
 4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer.
 5. Put the card in the camera while it is off, then **hold the OK button and turn the camera on.** Do not turn it off or remove the card until the update finishes.
 6. Afterwards, delete only the `.BIN` inside `DCOLYMP` on the card.
