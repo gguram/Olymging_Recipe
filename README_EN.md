@@ -21,7 +21,7 @@ The tool adds features only to the stock firmware versions below. Update the cam
 | Test | E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (emulator only) |
 | Test | E-M5 Mark I | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ Not done (emulator only) |
 
-**Official file**: find and download it yourself. Hint: search the web for the file name in the table above, or for `Olympus firmware update SD card BIN`. The tool refuses a different or altered file.
+**Official file**: download the stock firmware file yourself and load it in the tool.
 
 | Camera | Recipes | Heavy · Super Heavy | Grain | Ratings | Hybrid shutter |
 |---|:-:|:-:|:-:|:-:|:-:|
