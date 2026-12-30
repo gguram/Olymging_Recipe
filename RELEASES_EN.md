@@ -42,4 +42,5 @@ Each cell is the firmware build in that version. ✅ confirmed on a real camera 
 
 ### g62-v9g (2026-12-24)
 - Monochrome recipes, new grain (S/M/L, color grain), rating button setting moved, Lightroom preset conversion.
+- E-M1 Mark II: since the first public build, the video recording time limit is removed (29 minutes to 9 hours) and the focus stacking lens limit is removed.
 - [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/g62-v9g)

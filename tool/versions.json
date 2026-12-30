@@ -80,8 +80,10 @@
         "em1mk2": {"label": "g62", "status": "ok"},
         "em5mk2": {"label": "v9g", "status": "ok"}
       },
-      "ko": ["흑백 레시피, 새 그레인(S/M/L, 색 입자), 별점 버튼 설정 이동, 라이트룸 프리셋 변환."],
-      "en": ["Monochrome recipes, new grain (S/M/L, color grain), rating button setting moved, Lightroom preset conversion."]
+      "ko": ["흑백 레시피, 새 그레인(S/M/L, 색 입자), 별점 버튼 설정 이동, 라이트룸 프리셋 변환.",
+        "E-M1 Mark II: 첫 공개판부터 동영상 녹화 시간 제한 해제(29분 → 9시간)와 포커스 스태킹 렌즈 제한 해제가 들어 있습니다."],
+      "en": ["Monochrome recipes, new grain (S/M/L, color grain), rating button setting moved, Lightroom preset conversion.",
+        "E-M1 Mark II: since the first public build, the video recording time limit is removed (29 minutes to 9 hours) and the focus stacking lens limit is removed."]
     }
   ]
 }

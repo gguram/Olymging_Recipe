@@ -84,6 +84,20 @@ For single shots, the shutter type follows the shutter speed. Turn it on in **Sh
 - Works in single, anti-shock single and self-timer, without changing the drive mode. Sequential, silent, flash, High Res Shot, Pro Capture, HDR, bracketing and bulb work as stock.
 - Above 1/8000 s, as with the stock silent shutter, fast subjects can look skewed and LED lighting can show banding.
 
+### Other features
+| Feature | E-M1 Mark II | E-M5 Mark III | Other cameras |
+|---|:-:|:-:|---|
+| Video recording time limit removed | ✓ | ✓ | – |
+| Focus stacking lens limit removed | ✓ | ✓ | – |
+| Recipe saved in custom modes | ✓ | ✓ | E-M10 Mark II test build v3 (Myset) |
+| XMP beside the RAW | – | ✓ | E-M1 Mark I, E-M10 Mark II test build v3 |
+
+- **Video recording time**: the limit for one clip (29 minutes on stock) is raised to 9 hours. The real length depends on card space, battery and heat.
+- **Focus stacking**: the supported-lens check of in-camera Focus Stacking is removed. It can be used with AF lenses that are not on the supported list, but the result is not guaranteed.
+- **Custom modes**: registering a custom mode (C1 to C3 on the E-M1 Mark II) while a recipe is on saves the recipe and its grain too. Recalling it turns them on.
+- **XMP beside the RAW**: shooting RAW with a recipe that carries Lightroom settings saves an `.XMP` of the same name beside it, so Lightroom opens the RAW with the recipe's look.
+- On the E-M5 Mark III these were checked in the emulator only.
+
 ## Using the Super Control Panel
 Press **OK** on the shooting screen to open the Super Control Panel. Move between cells with the **rear dial** (or the arrow pad).
 
@@ -194,7 +208,7 @@ This is the first E-M5, from 2012. It has color recipes only: no grain, star rat
 - **After the first install**: check power, shooting, playback and movies before loading any recipes.
 
 ### E-M5 Mark III (test support)
-Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, Super Heavy), Manage recipes, grain per recipe, star ratings and the hybrid shutter. The differences:
+Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, Super Heavy), Manage recipes, grain per recipe, star ratings, the hybrid shutter and the [other features](#other-features). The differences:
 - **Star ratings**: there is one front button. Each short press changes the stars, and so does turning a dial while holding it. The "Rating button" row in the Playback Menu turns it off.
 - **Sequential shooting**: with grain or Heavy on, fewer frames fit in one burst, for the same reason as with the stock Art Filters.
 - **Restart record**: if the camera has restarted by itself, the next picture you take leaves `EM1LOG.BIN` (2 KB) in the card's `EM1MOD` folder. When reporting a problem, please attach it and say what you were doing. It is a record of the camera's internal state and holds no pictures.
