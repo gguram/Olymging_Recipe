@@ -16,12 +16,14 @@
       "ko": [
         "E-M5 Mark I: 시험판을 1.1.0-beta.2로 바꿨습니다. 레시피 관리(적용량, 위치 변경, 하나씩 가져오기, 비우기), 내설정에 레시피 저장, RAW 옆 XMP를 더했고, 초기화하거나 내설정을 불러도 레시피가 켜진 채 남던 문제를 고쳤습니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.",
         "E-M5 Mark I에서 1.0.0-beta.1을 쓰던 경우, RAW 옆 XMP를 쓰려면 레시피를 카드에서 한 번 다시 불러와 주세요.",
-        "다른 기종의 펌웨어는 그대로입니다."
+        "다른 기종의 펌웨어는 그대로입니다.",
+        "알려진 문제: E-M1 Mark I 시험판 1.1.0-beta.3은 미드톤 화면에서 INFO를 누르면 창이 닫힙니다. 고치는 중입니다."
       ],
       "en": [
         "E-M5 Mark I: the test build is now 1.1.0-beta.2. It adds Manage recipes (mix, move, import one at a time, clear), recipes saved in Mysets and XMP beside the RAW, and fixes recipes staying on after a reset or a Myset recall. Checked in an emulator only; it has never run on a real camera.",
         "E-M5 Mark I: if you used 1.0.0-beta.1, load your recipes from the card once more to get the XMP beside the RAW.",
-        "The firmware for the other cameras is unchanged."
+        "The firmware for the other cameras is unchanged.",
+        "Known issue: in the E-M1 Mark I test build 1.1.0-beta.3, pressing INFO on the Midtone screen closes the window. A fix is in progress."
       ]
     },
     {

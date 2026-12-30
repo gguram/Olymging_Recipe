@@ -26,6 +26,7 @@ Each cell is that camera's firmware version in the release. ✅ confirmed on a r
 - E-M5 Mark I: the test build is now 1.1.0-beta.2. It adds Manage recipes (mix, move, import one at a time, clear), recipes saved in Mysets and XMP beside the RAW, and fixes recipes staying on after a reset or a Myset recall. Checked in an emulator only; it has never run on a real camera.
 - E-M5 Mark I: if you used 1.0.0-beta.1, load your recipes from the card once more to get the XMP beside the RAW.
 - The firmware for the other cameras is unchanged.
+- Known issue: in the E-M1 Mark I test build 1.1.0-beta.3, pressing INFO on the Midtone screen closes the window. A fix is in progress.
 - [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1)
 
 ### Tool 1.5.0 (2026-12-31)

@@ -36,6 +36,9 @@ The slot menu of Manage recipes (Amount, Move, Import from card, Clear) works as
 
 ## Midtone (test build 1.1.0-beta.3)
 
+> [!WARNING]
+> **Known issue:** in 1.1.0-beta.3, pressing INFO on the Midtone screen closes the window. A fix is in progress.
+
 In the tool, choose **Test build** under **Build** and pick 1.1.0-beta.3 from the list (`--test 1.1.0-beta.3` on the command line). 1.0.0-beta.1 does not have it.
 
 - In the Highlight & Shadow window, **INFO** opens the Midtone screen and INFO again goes back.
