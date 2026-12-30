@@ -33,7 +33,7 @@ import i18n                        # noqa: E402  (NP3 Studio와 같은 파일)
 from i18n import T, TM             # noqa: E402
 i18n.add_dir(str(TOOL / 'lang'))
 SETTINGS = ROOT / 'settings.json'
-APP = 'Olymging Recipe 1.1'
+APP = 'Olymging Recipe 1.2'
 
 
 def cameras() -> dict:
@@ -170,6 +170,7 @@ def build_firmware(stock, log, preview=False) -> Path | None:
         log(T('공식 펌웨어 파일이 아닙니다: {path}', path=stock))
         log(T('지원 파일: ') + ', '.join(f'{c["name"]} {c["firmware"]} ({c["stock_name"]})' for c in listed(cams).values()))
         log(T('펌웨어 버전이 다르면 받지 않습니다. 카메라와 파일을 위 버전으로 맞춰 주세요.'))
+        log(T('목록에 없는 기종이면 GitHub에서 최신 ZIP을 받아 주세요. 예전 ZIP에는 나중에 추가된 기종이 없습니다.'))
         return None
     if preview:
         if not cam.get('preview'):
@@ -408,7 +409,7 @@ def build_window(root, keep):
                 if c.get('untested'):
                     text += '\n' + caution(c)
             else:
-                text, color = T('지원하는 공식 펌웨어 파일이 아닙니다. 위 목록의 기종과 버전인지 확인해 주세요.'), '#a33'
+                text, color = T('지원하는 공식 펌웨어 파일이 아닙니다. 위 목록의 기종과 버전인지 확인해 주세요.') + '\n' + T('목록에 없는 기종이면 GitHub에서 최신 ZIP을 받아 주세요. 예전 ZIP에는 나중에 추가된 기종이 없습니다.'), '#a33'
         info.set(text)
         info_lb.configure(foreground=color)
         if has_pv:

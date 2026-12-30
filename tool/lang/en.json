@@ -23,6 +23,7 @@
 "변환하기 ({n}개)": "Convert ({n})",
 "비공식 도구입니다. 설치와 사용으로 생기는 문제는 사용자 본인 책임입니다 (README.md).": "Unofficial tool. You install and use it entirely at your own risk (see README_EN.md).",
 "Python 3.10 이상이 필요합니다.": "Python 3.10 or later is required.",
+"목록에 없는 기종이면 GitHub에서 최신 ZIP을 받아 주세요. 예전 ZIP에는 나중에 추가된 기종이 없습니다.": "If your camera is not listed, get the latest ZIP from GitHub: older ZIPs do not have the cameras added later.",
 "공식 펌웨어 파일이 아닙니다: {path}": "Not an official firmware file: {path}",
 "색 변환에 필요한 numpy를 설치합니다 (python -m pip install --user numpy) ...": "Installing numpy, which the color conversion needs (python -m pip install --user numpy) ...",
 "공식 펌웨어 파일 고르기": "Choose the official firmware file",

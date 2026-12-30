@@ -8,6 +8,10 @@ An unofficial custom firmware tool for the **Olympus E-M1 Mark II** and **E-M5 M
 
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
+> [!IMPORTANT]
+> **Whatever your camera, download only the [latest ZIP](https://github.com/gguram/Olymging_Recipe/archive/refs/heads/main.zip).** It covers every camera in the table below.
+> hs3, hv12, hv6 and g62-v9g under Releases are older snapshots; you do not need them. Cameras added later (E-M1 Mark I, E-M5 Mark I, E-M5 Mark III) are missing there, so the tool says "Not an official firmware file".
+
 ## Supported cameras
 
 The tool adds features only to the stock firmware versions below. Update the camera to that version first and have the official firmware file for the same version. The tool does not download firmware, and it refuses any file whose size and SHA-256 do not match.
