@@ -4,7 +4,7 @@
 
 | Stock firmware | Official file | Build | Real-camera test |
 |:-:|---|---|---|
-| 4.6 | `OLY_E_109_4600_0000_0000.BIN` | test builds t2, t3 | ❌ Not done (emulator only) |
+| 4.6 | `OLY_E_109_4600_0000_0000.BIN` | test builds t2, t4 | ❌ Not done (emulator only) |
 
 Downloading, installing, converting recipes and restoring stock firmware are covered in the [README](../../README_EN.md#installation).
 
@@ -15,7 +15,7 @@ Downloading, installing, converting recipes and restoring stock firmware are cov
 - Color recipes (Light), Manage recipes (21 slots)
 - Film grain (saved per recipe), star ratings
 - XMP beside the RAW
-- Midtone adjustment (test build t3 only)
+- Midtone adjustment (test build t4 only)
 
 Not included: Heavy, Super Heavy, the hybrid shutter, the video record limit removal and the focus stacking lens limit removal.
 
@@ -34,9 +34,9 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 
 The slot menu of Manage recipes (Amount, Move, Import from card, Clear) works as described under [Managing recipes for the E-M1 Mark II](E-M1_Mark_II.md#managing-recipes). The screens there are from the E-M1 Mark II. On this camera the slot menu also has a Grain row and has no Recipe mode row.
 
-## Midtone (test build t3)
+## Midtone (test build t4)
 
-In the tool, choose **Test build** under **Build** and pick t3 from the list (`--test t3` on the command line). t2 does not have it.
+In the tool, choose **Test build** under **Build** and pick t4 from the list (`--test t4` on the command line). t2 does not have it.
 
 - In the Highlight & Shadow window, **INFO** opens the Midtone screen and INFO again goes back.
 - Adjust from -7 to +7 with a dial or the up and down buttons. A long press of **OK** resets it to 0.

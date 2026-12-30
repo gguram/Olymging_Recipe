@@ -86,13 +86,6 @@
   "label": "t2",
   "builder": "em5",
   "release": "np3-t2",
-  "tests": [
-   {
-    "label": "t3",
-    "release": "np3-t3",
-    "note": "하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤 조절 화면이 열립니다."
-   }
-  ],
   "stock_name": "OLY_E_109_4600_0000_0000.BIN",
   "stock_size": 69206016,
   "stock_sha256": "0fa4b14cb6361eddfbe6f9e94b4f5e3ded428a522fda79d2ce747bab34b21339",
@@ -100,6 +93,13 @@
   "catalog": [
    "OLYE109000000000",
    "00001000"
+  ],
+  "tests": [
+   {
+    "label": "t4",
+    "release": "np3-t4",
+    "note": "하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤 조절 화면이 열립니다."
+   }
   ]
  },
  "em5mk1": {

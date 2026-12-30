@@ -22,7 +22,7 @@ The tool adds features only to the stock firmware versions below. Update the cam
 | Full | [E-M5 Mark II](docs/en/E-M5_Mark_II.md) | 4.1 | `OLY_E_118_4100_0000_0000.BIN` | ✅ Done |
 | Test | [E-M10 Mark II](docs/en/E-M10_Mark_II.md) | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ Earlier build only (test builds v1g and v3 both unchecked) |
 | Test | [E-M5 Mark III](docs/en/E-M5_Mark_III.md) | 1.7 | `OLY_E_137_1700_0000_0000.BIN` | ❌ Not done (emulator only) |
-| Test | [E-M1 Mark I](docs/en/E-M1_Mark_I.md) | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (test builds t2 and t3, emulator only) |
+| Test | [E-M1 Mark I](docs/en/E-M1_Mark_I.md) | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (test builds t2 and t4, emulator only) |
 | Test | [E-M5 Mark I](docs/en/E-M5_Mark_I.md) | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ Not done (emulator only) |
 
 **Official file**: download the stock firmware file yourself and load it in the tool.
@@ -45,7 +45,7 @@ Each camera gets a different set. Click a camera name for how to use it and the 
 | [E-M5 Mark II](docs/en/E-M5_Mark_II.md) | ✓ | – | ✓ | ✓ | – | – |
 | [E-M10 Mark II](docs/en/E-M10_Mark_II.md) | ✓ | – | ✓ | ✓ | Test build v3 only | Test build v3 only: recipes in Mysets, XMP beside the RAW |
 | [E-M5 Mark III](docs/en/E-M5_Mark_III.md) | ✓ | ✓ | ✓ | ✓ | ✓ | Video record limit removed, focus stacking lens limit removed, recipes in custom modes, XMP beside the RAW |
-| [E-M1 Mark I](docs/en/E-M1_Mark_I.md) | ✓ | – | ✓ | ✓ | – | XMP beside the RAW, Midtone adjustment (test build t3 only) |
+| [E-M1 Mark I](docs/en/E-M1_Mark_I.md) | ✓ | – | ✓ | ✓ | – | XMP beside the RAW, Midtone adjustment (test build t4 only) |
 | [E-M5 Mark I](docs/en/E-M5_Mark_I.md) | ✓ | – | – | – | – | – |
 
 - **Color recipes**: Nikon recipes (.NP3) and Lightroom presets (.xmp, .lrtemplate) are converted to camera recipes (.OMR) and chosen from the Picture Mode list or the Super Control Panel. Monochrome recipes shoot true black and white.

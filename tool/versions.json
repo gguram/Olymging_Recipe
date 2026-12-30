@@ -2,6 +2,29 @@
   "_note": "릴리스 기록 (새 것이 위). 맨 위가 지금 버전이고 도구 제목과 최신 릴리스 이름이 됩니다. 빌드나 도구가 바뀌면 맨 위에 새 버전을 더하고 python tool/make_notes.py 를 돌리세요. status: ok=실제 카메라에서 확인, test=시험 지원.",
   "versions": [
     {
+      "version": "1.4.1",
+      "tag": "v1.4.1",
+      "date": "2026-12-30",
+      "builds": {
+        "em1mk2": {"label": "hs3", "status": "ok"},
+        "em5mk2": {"label": "v9g", "status": "ok"},
+        "em10mk2": {"label": "v1g", "status": "test", "preview": "v3"},
+        "em5mk3": {"label": "t5", "status": "test"},
+        "em1mk1": {"label": "t2", "status": "test", "preview": "t4"},
+        "em5mk1": {"label": "t1", "status": "test"}
+      },
+      "ko": [
+        "E-M1 Mark I: 미드톤 시험판을 t3에서 t4로 바꿨습니다. 미드톤 화면의 이름표와 곡선을 순정 화면의 글자, 색, 굵기에 맞췄습니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.",
+        "README를 요약과 기종별 문서로 나눴습니다.",
+        "다른 판은 그대로입니다."
+      ],
+      "en": [
+        "E-M1 Mark I: the Midtone test build is now t4 instead of t3. The Midtone label and curve match the stock screen's font, color and line weight. Checked in an emulator only; it has never run on a real camera.",
+        "The README is split into a summary and one guide per camera.",
+        "The other builds are unchanged."
+      ]
+    },
+    {
       "version": "1.4",
       "tag": "v1.4",
       "date": "2026-12-30",
