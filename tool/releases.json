@@ -60,6 +60,10 @@
   "label": "v1g",
   "builder": "em5",
   "release": "np3-v1",
+  "preview": {
+   "label": "v3",
+   "release": "np3-v3"
+  },
   "stock_name": "OLY_E_120_1400_0000_0000.BIN",
   "stock_size": 69599232,
   "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",

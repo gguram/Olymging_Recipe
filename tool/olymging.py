@@ -7,6 +7,7 @@
 
   python olymging.py                                   창 열기
   python olymging.py --firmware 공식.BIN               펌웨어만 (명령줄, 기종 자동)
+  python olymging.py --firmware 공식.BIN --preview     따로 있는 새 시험판으로 (releases.json의 preview, 지금은 E-M10 Mark II)
   python olymging.py --recipes 파일.NP3 폴더 ...       레시피만 (명령줄)
   python olymging.py --lang en                         화면 언어 (ko, en. 창 오른쪽 위에서도 바꿈)
 
@@ -87,6 +88,11 @@ def detect(path: Path):
     return None, None
 
 
+def previewed(cam):
+    """새 시험판(preview)이 따로 있으면 그 판의 설정, 없으면 그대로."""
+    return {**cam, **cam['preview']} if cam.get('preview') else cam
+
+
 def find_stock():
     for k, v in cameras().items():
         for d in (ROOT, ROOT / 'input', TOOL, Path.home() / 'Downloads'):
@@ -152,7 +158,7 @@ def _build_em5(cam, stock, out, log) -> bool:
         return False
 
 
-def build_firmware(stock, log) -> Path | None:
+def build_firmware(stock, log, preview=False) -> Path | None:
     cams = cameras()
     if not stock:
         log(T('공식 펌웨어 파일을 불러와 주세요. 이 도구는 펌웨어를 내려받지 않습니다.'))
@@ -165,6 +171,11 @@ def build_firmware(stock, log) -> Path | None:
         log(T('지원 파일: ') + ', '.join(f'{c["name"]} {c["firmware"]} ({c["stock_name"]})' for c in listed(cams).values()))
         log(T('펌웨어 버전이 다르면 받지 않습니다. 카메라와 파일을 위 버전으로 맞춰 주세요.'))
         return None
+    if preview:
+        if not cam.get('preview'):
+            log(T('{name}에는 따로 고르는 시험판이 없습니다.', name=cam['name']))
+            return None
+        cam = previewed(cam)
     out = new_out()
     log(T('{app}: {name} {fw} 공식 펌웨어에 기능을 더합니다 (빌드 {build}).', app=APP, name=cam['name'], fw=cam['firmware'], build=cam['label']))
     if cam.get('untested'):
@@ -286,7 +297,7 @@ def gui():
     root.title(APP)
     root.geometry('760x560')
     root.minsize(620, 460)
-    keep = dict(stock=str(find_stock() or ''), files=[], fw={}, rc={}, logs={}, tab=0)
+    keep = dict(stock=str(find_stock() or ''), files=[], fw={}, rc={}, logs={}, tab=0, preview=False)
     build_window(root, keep)
     root.mainloop()
 
@@ -374,12 +385,14 @@ def build_window(root, keep):
     info = tk.StringVar()
     info_lb = ttk.Label(fw, textvariable=info, wraplength=700, justify='left')
     info_lb.pack(anchor='w', pady=(6, 0))
+    pv = tk.BooleanVar(value=keep['preview'])
+    pv_cb = ttk.Checkbutton(fw, variable=pv)            # 새 시험판이 따로 있는 기종에서만 보임
 
     def on_path(*_):
         # 상태 줄: 할 일(회색), 알아낸 기종(초록), 시험 지원 주의(주황), 잘못된 파일(빨강). 맞는 파일일 때만 만들기 버튼이 켜짐.
         s = st.get().strip()
         keep['stock'] = s
-        c = None
+        c = has_pv = None
         if not s:
             text, color = T('공식 펌웨어 파일을 불러와 주세요. 이 도구는 펌웨어를 내려받지 않습니다.'), '#666'
         elif not Path(s).is_file():
@@ -387,6 +400,9 @@ def build_window(root, keep):
         else:
             k, c = detect(Path(s))
             if c:
+                has_pv = c.get('preview')
+                if has_pv and pv.get():
+                    c = previewed(c)
                 text = T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label'])
                 color = '#a60' if c.get('untested') else '#170'
                 if c.get('untested'):
@@ -395,9 +411,17 @@ def build_window(root, keep):
                 text, color = T('지원하는 공식 펌웨어 파일이 아닙니다. 위 목록의 기종과 버전인지 확인해 주세요.'), '#a33'
         info.set(text)
         info_lb.configure(foreground=color)
+        if has_pv:
+            pv_cb.configure(text=T('새 시험판 {build}으로 만들기 (에뮬레이터만 확인, 새 기능은 README 참고)', build=has_pv['label']))
+            pv_cb.pack(anchor='w', pady=(6, 0), after=info_lb)
+        else:
+            pv.set(False)              # 다른 파일로 바꾸면 기본판으로
+            pv_cb.pack_forget()
+        keep['preview'] = pv.get()
         if not busy:
             fw_go.configure(state='normal' if c else 'disabled')
     st.trace_add('write', on_path)
+    pv_cb.configure(command=on_path)
     brow = ttk.Frame(fw)
     brow.pack(fill='x', pady=8)
     fw_go = ttk.Button(brow, text=T('펌웨어 만들기'))
@@ -421,7 +445,8 @@ def build_window(root, keep):
             fw_res['out'] = res
             fw_open.configure(state='normal' if res else 'disabled')
             on_path()
-        worker([fw_go], lambda: build_firmware(Path(s) if s else None, fw_log), done)
+        want = pv.get()
+        worker([fw_go, pv_cb], lambda: build_firmware(Path(s) if s else None, fw_log, want), done)
     fw_go.configure(command=fw_run)
     fw_open.configure(command=lambda: open_dir(fw_res.get('out')))
 
@@ -516,7 +541,7 @@ def cli(argv) -> int:
     if argv[0] == '--firmware':
         files = [a for a in argv[1:] if not a.startswith('--')]
         stock = Path(files[0]) if files else find_stock()
-        return 0 if build_firmware(stock, log) else 1
+        return 0 if build_firmware(stock, log, '--preview' in argv) else 1
     if argv[0] == '--recipes':
         return 0 if convert_recipes(collect_np3(argv[1:]), log) else 1
     log(T('사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN]                       펌웨어 만들기\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환'))

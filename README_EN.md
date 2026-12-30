@@ -16,7 +16,7 @@ The tool adds features only to the stock firmware versions below. Update the cam
 |---|---|:-:|---|---|
 | Full | E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` | ✅ Done |
 | Full | E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` | ✅ Done |
-| Test | E-M10 Mark II | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ Earlier build only (current v1g not checked) |
+| Test | E-M10 Mark II | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ Earlier build only (neither the default v1g nor the optional v3 checked) |
 | Test | E-M5 Mark III | 1.7 | `OLY_E_137_1700_0000_0000.BIN` | ❌ Not done (emulator only) |
 | Test | E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (emulator only) |
 | Test | E-M5 Mark I | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ Not done (emulator only) |
@@ -32,7 +32,7 @@ Check that the file name matches the table above. The tool refuses a different o
 |---|:-:|:-:|:-:|:-:|:-:|
 | E-M1 Mark II | ✓ | ✓ | ✓ | ✓ | ✓ |
 | E-M5 Mark II | ✓ | – | ✓ | ✓ | – |
-| E-M10 Mark II | ✓ | – | ✓ | ✓ | – |
+| E-M10 Mark II | ✓ | – | ✓ | ✓ | Test build v3 only |
 | E-M5 Mark III | ✓ | ✓ | ✓ | ✓ | ✓ |
 | E-M1 Mark I | ✓ | – | ✓ | ✓ | – |
 | E-M5 Mark I | ✓ | – | – | – | – |
@@ -148,7 +148,7 @@ Select a slot and press **OK** to open its menu.
 | ⑤ | Import from card | Pick from the recipes in the card's `EM1MOD` (split into pages of 14) to put in this slot (add or replace). A newly imported recipe starts in Light with grain off |
 | ⑥ | Clear slot | Press OK twice to empty the slot (delete) |
 
-In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode row is on the E-M1 Mark II and E-M5 Mark III only; the Grain row is on those two and the E-M1 Mark I. The E-M5 Mark I has no Manage recipes; it [loads them from the card in one go](#e-m5-mark-i-test-support).
+In the slot list, H after a name means Heavy and SH means Super Heavy. The Recipe mode row is on the E-M1 Mark II and E-M5 Mark III only; the Grain row is on those two, the E-M1 Mark I and the E-M10 Mark II test build v3. The E-M5 Mark I has no Manage recipes; it [loads them from the card in one go](#e-m5-mark-i-test-support).
 
 ⑤ Import list: OMR recipes on the card come first, the camera's built-in recipes below.
 
@@ -209,6 +209,17 @@ Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, S
 - **Grain**: set strength, size and color grain in the Grain row of the Picture Mode list. The Super Control Panel also has a GRAIN cell.
 - **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO.
 - **Star ratings**: in playback, the Fn3 button. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
+
+#### Test build v3 (chosen separately)
+The default is v1g. To get v3, load the official file in the tool and tick **Build the new test build v3 instead** (`--preview` on the command line). It has been checked in an emulator only, not on a real camera. It adds the following to the list above.
+
+- **Grain**: each recipe keeps its own. A change in the Grain row of the Picture Mode list, or in the GRAIN cell of the Super Control Panel, is saved to the recipe that is on, or to the normal picture modes when no recipe is on. For a recipe that is not on, open its slot in Manage recipes and use the Grain row.
+- **Myset**: registering a Myset while a recipe is on saves the recipe too. Recalling it turns on the recipe and its grain.
+- **Hybrid shutter**: turn it on in the "Hybrid Shutter" row of the Anti-Shock/Silent menu in Shooting Menu 2 (Off by default). It works in P, A, S and M with single and anti-shock single, without changing the drive mode: electronic first curtain up to 1/320 s, mechanical up to 1/4000 s (anti-shock single stays on the electronic first curtain), electronic up to 1/16000 s. Sequential, silent, flash, bracketing, HDR and bulb work as stock.
+- **XMP next to RAW**: shooting RAW with a recipe that carries Lightroom settings saves an `.XMP` of the same name, so the RAW opens with the recipe's look in Lightroom. For recipes imported with v1g, keep their OMR files in `EM1MOD` on the card and open the "Import from card" list once.
+- **Updating from v1g**: your recipes stay, and the grain you were using carries over to all of them.
+- **Not checked**: anything on a real camera, above all shooting with the hybrid shutter (with the built-in flash too), registering and recalling Mysets from the menu, and whether settings stay after power off.
+- **Still open**: the report that exposure changes do not show in the EVF while a recipe is selected is not fixed in v3 either.
 
 ## Restoring stock firmware
 Restoring removes every added feature (recipes, grain, ratings and so on) and puts the camera back on the stock firmware listed in [supported cameras](#supported-cameras).

@@ -46,6 +46,8 @@ def main(a):
     if old.exists() and old != dst:
         shutil.rmtree(old)
     cfg[cam]['release'], cfg[cam]['label'] = src.name, label
+    if cfg[cam].get('preview', {}).get('release') == src.name:      # 시험판이 기본판이 되면 따로 고르는 줄은 없앰
+        del cfg[cam]['preview']
     cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print(f'{cam}: {src.name} ({label})')
     if stock:
