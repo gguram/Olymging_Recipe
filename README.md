@@ -26,7 +26,7 @@
 - `Olympus firmware update without OM Workspace SD card BIN`
 - `Olympus firmware direct download BIN "OLY_E_" without Digital Camera Updater`
 
-받을 때는 위 표의 파일 이름과 같은지 확인하세요. 다른 파일이나 손댄 파일은 도구가 받지 않습니다.
+글에 나오는 OM 서버 직접 링크는 2026년 12월 현재 막혀 있습니다(403). 글에서 소개하는 커뮤니티 보관소나 파일 목록을 이용하고, 위 표의 파일 이름과 같은지 확인하세요. 어디서 받았든 도구가 크기와 SHA-256으로 공식 파일인지 검사해서, 다른 파일이나 손댄 파일은 받지 않습니다.
 
 | 기종 | 레시피 | Heavy·Super Heavy | 그레인 | 별점 | 하이브리드 셔터 |
 |---|:-:|:-:|:-:|:-:|:-:|

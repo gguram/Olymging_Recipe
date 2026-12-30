@@ -26,7 +26,7 @@ The tool adds features only to the stock firmware versions below. Update the cam
 - `Olympus firmware update without OM Workspace SD card BIN`
 - `Olympus firmware direct download BIN "OLY_E_" without Digital Camera Updater`
 
-Check that the file name matches the table above. The tool refuses a different or altered file.
+Direct links to the OM server in those posts are blocked as of December 2026 (403). Use the community archives or file lists the posts point to, and check that the file name matches the table above. Wherever the file comes from, the tool checks its size and SHA-256 against the official file and refuses a different or altered one.
 
 | Camera | Recipes | Heavy · Super Heavy | Grain | Ratings | Hybrid shutter |
 |---|:-:|:-:|:-:|:-:|:-:|
