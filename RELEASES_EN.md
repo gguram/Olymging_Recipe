@@ -44,19 +44,19 @@ Each cell is the firmware build in that version. ✅ confirmed on a real camera 
 
 ### hs3 (2026-12-28)
 - E-M1 Mark II: hybrid shutter (single shots switch between electronic first curtain, mechanical and electronic by shutter speed).
-- [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/hs3)
+- [release note](docs/en/notes/hs3.md)
 
 ### hv12 (2026-12-25)
 - E-M1 Mark II: Heavy takes about 4 s and Super Heavy about 16 s.
-- [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/hv12)
+- [release note](docs/en/notes/hv12.md)
 
 ### hv6 (2026-12-25)
 - E-M1 Mark II: recipe modes Light / Heavy / Super Heavy, grain per recipe.
 - The converter writes the new OMR format with the values Heavy needs.
 - E-M10 Mark II added as test support (v1g).
-- [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/hv6)
+- [release note](docs/en/notes/hv6.md)
 
 ### g62-v9g (2026-12-24)
 - Monochrome recipes, new grain (S/M/L, color grain), rating button setting moved, Lightroom preset conversion.
 - E-M1 Mark II: since the first public build, the video recording time limit is removed (29 minutes to 9 hours) and the focus stacking lens limit is removed.
-- [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/g62-v9g)
+- [release note](docs/en/notes/g62-v9g.md)
