@@ -7,9 +7,9 @@
 
   python olymging.py                                   창 열기
   python olymging.py --firmware 공식.BIN               펌웨어만 (명령줄, 기종 자동)
-  python olymging.py --firmware 공식.BIN --preview     따로 있는 새 시험판으로 (releases.json의 preview, 지금은 E-M10 Mark II)
+  python olymging.py --firmware 공식.BIN --test [판]   시험판으로 (releases.json의 tests. 판 이름을 빼면 가장 새 시험판)
   python olymging.py --recipes 파일.NP3 폴더 ...       레시피만 (명령줄)
-  python olymging.py --lang en                         화면 언어 (ko, en. 창 오른쪽 위에서도 바꿈)
+  python olymging.py --lang en                         화면 언어 (ko, en. 기본은 영어, 창 오른쪽 위에서도 바꿈)
 
 언어 파일: tool/lang/*.json (이 도구), tool/color/np3_studio/lang/*.json (변환기). 파일을 더하면 언어가 늘어남.
 기종별 빌드는 tool/releases.json 에서 정합니다(빌드 교체: tool/set_release.py).
@@ -65,7 +65,7 @@ def saved_lang() -> str:
     try:
         return json.loads(SETTINGS.read_text(encoding='utf-8')).get('lang', '')
     except (OSError, ValueError, AttributeError):
-        return ''                  # 고른 적 없음 -> 컴퓨터 언어
+        return ''                  # 고른 적 없음 -> 영어
 
 
 def save_lang(code):
@@ -77,11 +77,14 @@ def save_lang(code):
 
 # ---------------------------------------------------------------- 펌웨어
 UNTESTED = '주의: {name} 지원은 시험 단계입니다. 이 판은 아직 실제 카메라에서 확인하지 않았으니, 설치 후 문제가 생기면 restore 폴더의 순정 파일로 되돌리세요.'
+TEST_BUILD = '주의: {name} {build}은 실제 카메라에서 확인하지 않은 시험판입니다. 설치 후 문제가 생기면 restore 폴더의 순정 파일로 되돌리세요.'
 NEVER_RUN = '주의: {name}용은 실제 카메라에서 한 번도 실행한 적이 없는 시험판입니다. 설치 후 카메라가 켜지지 않을 수도 있습니다. 그 위험을 받아들일 수 있을 때만 설치하세요.'
 
 
 def caution(cam):
     """시험 지원 기종의 주의 문구. never_run이면 실제 카메라에서 돌려 본 적이 없는 판."""
+    if cam.get('test_build') and not cam.get('never_run'):
+        return T(TEST_BUILD, name=cam['name'], build=cam['label'])
     return T(NEVER_RUN if cam.get('never_run') else UNTESTED, name=cam['name'])
 
 
@@ -98,9 +101,24 @@ def detect(path: Path):
     return None, None
 
 
-def previewed(cam):
-    """새 시험판(preview)이 따로 있으면 그 판의 설정, 없으면 그대로."""
-    return {**cam, **cam['preview']} if cam.get('preview') else cam
+def tracks(cam):
+    """기종의 판을 (확인 완료판 또는 None, 시험판 목록)으로 나눔.
+
+    releases.json의 기종 항목이 기본판이고 tests는 그 뒤에 나온 시험판(오래된 것부터).
+    기본판을 실제 카메라에서 확인하지 않은 기종(untested)은 기본판도 시험판에 들어감."""
+    base = {k: v for k, v in cam.items() if k != 'tests'}
+    extra = [{**base, **t, 'untested': True, 'test_build': True} for t in cam.get('tests', [])]
+    return (None, [base] + extra) if cam.get('untested') else (base, extra)
+
+
+def choose(cam, test=None):
+    """test: None=기본판, True=가장 새 시험판, 문자열=그 이름의 시험판. 없으면 None."""
+    ok, tests = tracks(cam)
+    if test is None:
+        return ok or tests[0]
+    if test is True:
+        return tests[-1] if tests else None
+    return next((t for t in tests if t['label'].lower() == str(test).lower()), None)
 
 
 def find_stock():
@@ -168,7 +186,7 @@ def _build_em5(cam, stock, out, log) -> bool:
         return False
 
 
-def build_firmware(stock, log, preview=False) -> Path | None:
+def build_firmware(stock, log, test=None) -> Path | None:
     cams = cameras()
     if not stock:
         log(T('공식 펌웨어 파일을 불러와 주세요. 이 도구는 펌웨어를 내려받지 않습니다.'))
@@ -182,11 +200,12 @@ def build_firmware(stock, log, preview=False) -> Path | None:
         log(T('펌웨어 버전이 다르면 받지 않습니다. 카메라와 파일을 위 버전으로 맞춰 주세요.'))
         log(T('목록에 없는 기종이면 GitHub에서 최신 ZIP을 받아 주세요. 예전 ZIP에는 나중에 추가된 기종이 없습니다.'))
         return None
-    if preview:
-        if not cam.get('preview'):
-            log(T('{name}에는 따로 고르는 시험판이 없습니다.', name=cam['name']))
-            return None
-        cam = previewed(cam)
+    full = cam
+    cam = choose(full, test)
+    if not cam:
+        names = ', '.join(t['label'] for t in tracks(full)[1])
+        log(T('{name}에는 그 시험판이 없습니다. 있는 시험판: {list}', name=full['name'], list=names or T('없음')))
+        return None
     out = new_out()
     log(T('{app}: {name} {fw} 공식 펌웨어에 기능을 더합니다 (빌드 {build}).', app=APP, name=cam['name'], fw=cam['firmware'], build=cam['label']))
     if cam.get('untested'):
@@ -308,7 +327,7 @@ def gui():
     root.title(APP)
     root.geometry('760x560')
     root.minsize(620, 460)
-    keep = dict(stock=str(find_stock() or ''), files=[], fw={}, rc={}, logs={}, tab=0, preview=False)
+    keep = dict(stock=str(find_stock() or ''), files=[], fw={}, rc={}, logs={}, tab=0, track='', tlabel='', cam='')
     build_window(root, keep)
     root.mainloop()
 
@@ -396,14 +415,24 @@ def build_window(root, keep):
     info = tk.StringVar()
     info_lb = ttk.Label(fw, textvariable=info, wraplength=700, justify='left')
     info_lb.pack(anchor='w', pady=(6, 0))
-    pv = tk.BooleanVar(value=keep['preview'])
-    pv_cb = ttk.Checkbutton(fw, variable=pv)            # 새 시험판이 따로 있는 기종에서만 보임
+    # 만들 판: 확인 완료(실제 카메라에서 확인한 판) / 시험판(확인하지 않은 판). 기종을 알아낸 뒤에만 보임.
+    trk = ttk.Frame(fw)
+    tv = tk.StringVar(value=keep['track'])
+    ttk.Label(trk, text=T('만들 판:')).pack(side='left')
+    rb_ok = ttk.Radiobutton(trk, variable=tv, value='ok')
+    rb_ok.pack(side='left', padx=(8, 0))
+    rb_test = ttk.Radiobutton(trk, variable=tv, value='test')
+    rb_test.pack(side='left', padx=(14, 0))
+    tl = tk.StringVar(value=keep['tlabel'])
+    tl_box = ttk.Combobox(trk, textvariable=tl, state='readonly', width=8)   # 시험판이 여럿일 때만 보임
+    tnote = tk.StringVar()
+    ttk.Label(trk, textvariable=tnote, foreground='#666').pack(side='right')
 
     def on_path(*_):
         # 상태 줄: 할 일(회색), 알아낸 기종(초록), 시험 지원 주의(주황), 잘못된 파일(빨강). 맞는 파일일 때만 만들기 버튼이 켜짐.
         s = st.get().strip()
         keep['stock'] = s
-        c = has_pv = None
+        c = full = None
         if not s:
             text, color = T('공식 펌웨어 파일을 불러와 주세요. 이 도구는 펌웨어를 내려받지 않습니다.'), '#666'
         elif not Path(s).is_file():
@@ -411,28 +440,50 @@ def build_window(root, keep):
         else:
             k, c = detect(Path(s))
             if c:
-                has_pv = c.get('preview')
-                if has_pv and pv.get():
-                    c = previewed(c)
+                full = c
+                ok, tests = tracks(full)
+                labels = [t['label'] for t in tests]
+                if keep['cam'] != k:                    # 다른 기종의 파일: 기본판으로
+                    keep['cam'] = k
+                    tv.set('ok' if ok else 'test')
+                    tl.set(labels[0] if labels else '')
+                if tv.get() not in ('ok', 'test') or (tv.get() == 'ok' and not ok) or (tv.get() == 'test' and not tests):
+                    tv.set('ok' if ok else 'test')
+                if tl.get() not in labels:
+                    tl.set(labels[0] if labels else '')
+                rb_ok.configure(text=T('확인 완료 {build}', build=ok['label']) if ok else T('확인 완료 (이 기종은 아직 없음)'),
+                                state='normal' if ok else 'disabled')
+                rb_test.configure(text=(T('시험판') if len(tests) > 1 else T('시험판 {build}', build=labels[0])) if tests else T('시험판 (없음)'),
+                                  state='normal' if tests else 'disabled')
+                tl_box.configure(values=labels)
+                if len(tests) > 1:
+                    tl_box.pack(side='left', padx=(6, 0), after=rb_test)
+                else:
+                    tl_box.pack_forget()
+                c = ok if tv.get() == 'ok' else next(t for t in tests if t['label'] == tl.get())
+                tnote.set(T('실제 카메라에서 확인한 판') if tv.get() == 'ok' else T('실제 카메라에서 확인하지 않은 판'))
                 text = T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label'])
                 color = '#a60' if c.get('untested') else '#170'
+                if c.get('note'):
+                    text += '\n' + T('이 시험판에서 달라진 점: {note}', note=T(c['note']))
                 if c.get('untested'):
                     text += '\n' + caution(c)
             else:
                 text, color = T('지원하는 공식 펌웨어 파일이 아닙니다. 위 목록의 기종과 버전인지 확인해 주세요.') + '\n' + T('목록에 없는 기종이면 GitHub에서 최신 ZIP을 받아 주세요. 예전 ZIP에는 나중에 추가된 기종이 없습니다.'), '#a33'
         info.set(text)
         info_lb.configure(foreground=color)
-        if has_pv:
-            pv_cb.configure(text=T('새 시험판 {build}으로 만들기 (에뮬레이터만 확인, 새 기능은 README 참고)', build=has_pv['label']))
-            pv_cb.pack(anchor='w', pady=(6, 0), after=info_lb)
+        if full:
+            trk.pack(fill='x', pady=(6, 0), before=info_lb)
         else:
-            pv.set(False)              # 다른 파일로 바꾸면 기본판으로
-            pv_cb.pack_forget()
-        keep['preview'] = pv.get()
+            trk.pack_forget()
+        keep['track'], keep['tlabel'] = tv.get(), tl.get()
         if not busy:
+            tl_box.configure(state='readonly')
             fw_go.configure(state='normal' if c else 'disabled')
     st.trace_add('write', on_path)
-    pv_cb.configure(command=on_path)
+    rb_ok.configure(command=on_path)
+    rb_test.configure(command=on_path)
+    tl_box.bind('<<ComboboxSelected>>', on_path)
     brow = ttk.Frame(fw)
     brow.pack(fill='x', pady=8)
     fw_go = ttk.Button(brow, text=T('펌웨어 만들기'))
@@ -456,8 +507,8 @@ def build_window(root, keep):
             fw_res['out'] = res
             fw_open.configure(state='normal' if res else 'disabled')
             on_path()
-        want = pv.get()
-        worker([fw_go, pv_cb], lambda: build_firmware(Path(s) if s else None, fw_log, want), done)
+        want = tl.get() if tv.get() == 'test' else None
+        worker([fw_go, rb_ok, rb_test, tl_box], lambda: build_firmware(Path(s) if s else None, fw_log, want), done)
     fw_go.configure(command=fw_run)
     fw_open.configure(command=lambda: open_dir(fw_res.get('out')))
 
@@ -550,18 +601,26 @@ def cli(argv) -> int:
         log(T('Python 3.10 이상이 필요합니다.'))
         return 1
     if argv[0] == '--firmware':
-        files = [a for a in argv[1:] if not a.startswith('--')]
+        rest, test = list(argv[1:]), None
+        for flag in ('--test', '--preview'):          # --preview는 예전 이름(가장 새 시험판)
+            if flag in rest:
+                i = rest.index(flag)
+                nxt = rest[i + 1] if i + 1 < len(rest) else ''
+                named = flag == '--test' and nxt and not nxt.startswith('--') and not Path(nxt).is_file()
+                test = nxt if named else True
+                del rest[i:i + (2 if named else 1)]
+        files = [a for a in rest if not a.startswith('--')]
         stock = Path(files[0]) if files else find_stock()
-        return 0 if build_firmware(stock, log, '--preview' in argv) else 1
+        return 0 if build_firmware(stock, log, test) else 1
     if argv[0] == '--recipes':
         return 0 if convert_recipes(collect_np3(argv[1:]), log) else 1
-    log(T('사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN]                       펌웨어 만들기\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환'))
+    log(T('사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN] [--test [판]]         펌웨어 만들기 (--test: 시험판)\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환'))
     return 1
 
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    code = saved_lang()
+    code = saved_lang() or 'en'    # 기본은 영어. 창 오른쪽 위에서 바꾸면 기억함
     if '--lang' in args:
         i = args.index('--lang')
         code = args[i + 1] if i + 1 < len(args) else ''

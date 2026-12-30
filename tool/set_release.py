@@ -3,6 +3,11 @@
 
   python set_release.py em1mk2 <caduceus 릴리스 폴더, 예: .../releases/em1mk2/np3-g40> [--label g40] [--verify 공식.BIN]
   python set_release.py em5mk2 <E-M5 II 릴리스 폴더, 예: .../release_em5/np3-v8g>     [--label v8g] [--verify 공식.BIN]
+  python set_release.py em1mk1 <릴리스 폴더> --test [--note "달라진 점 한 줄"]            기본판은 두고 시험판으로 추가
+
+--test: 실제 카메라에서 확인하지 않은 새 판을 도구의 "시험판"에 더합니다(releases.json의 tests). 같은 이름이 있으면 바꿉니다.
+        note는 도구에 보이는 한 줄이고, 영어는 tool/lang/en.json에 같은 문장을 키로 넣습니다.
+        실기 확인이 끝나 기본판으로 올릴 때는 --test 없이 다시 돌리면 tests에서 빠집니다.
 
 가져오는 것: edits.json, SHA256SUMS(펌웨어 해시 줄만), card/ (E-M1 II 기본 목록). 펌웨어 .BIN은 절대 복사하지 않습니다.
 빌드를 바꾼 뒤에는 tool/versions.json 맨 위에 새 버전을 더하고 python tool/make_notes.py 를 돌리세요.
@@ -33,6 +38,8 @@ def main(a):
             if ln.strip() and ln.split(maxsplit=1)[1].lstrip('*').startswith(keep)]
     rel = TOOL / 'releases' / cam
     dst = rel / src.name
+    as_test = '--test' in a
+    note = a[a.index('--note') + 1] if '--note' in a else ''
     old = rel / cfg[cam]['release']
     if dst.exists():
         shutil.rmtree(dst)
@@ -44,15 +51,20 @@ def main(a):
             if f.is_file() and f.suffix.upper() != '.OMR':
                 (dst / f.relative_to(src)).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, dst / f.relative_to(src))
-    if old.exists() and old != dst:
-        shutil.rmtree(old)
-    cfg[cam]['release'], cfg[cam]['label'] = src.name, label
-    if cfg[cam].get('preview', {}).get('release') == src.name:      # 시험판이 기본판이 되면 따로 고르는 줄은 없앰
-        del cfg[cam]['preview']
+    tests = [t for t in cfg[cam].get('tests', []) if t['release'] != src.name and t['label'] != label]
+    if as_test:
+        tests.append({'label': label, 'release': src.name, **({'note': note} if note else {})})
+    else:                                                           # 기본판 교체. 시험판이 기본판이 되면 tests에서 빠짐
+        if old.exists() and old != dst:
+            shutil.rmtree(old)
+        cfg[cam]['release'], cfg[cam]['label'] = src.name, label
+    cfg[cam].pop('tests', None)
+    if tests:
+        cfg[cam]['tests'] = tests
     cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print(f'{cam}: {src.name} ({label})')
     if stock:
-        r = subprocess.run([sys.executable, str(TOOL / 'olymging.py'), '--firmware', stock])
+        r = subprocess.run([sys.executable, str(TOOL / 'olymging.py'), '--firmware', stock] + (['--test', label] if as_test else []))
         print('검증 통과' if r.returncode == 0 else '검증 실패')
         return r.returncode
     return 0

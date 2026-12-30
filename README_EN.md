@@ -20,9 +20,9 @@ The tool adds features only to the stock firmware versions below. Update the cam
 |---|---|:-:|---|---|
 | Full | E-M1 Mark II | 3.7 | `OLY_E_125_3700_0000_0000.BIN` | ✅ Done |
 | Full | E-M5 Mark II | 4.1 | `OLY_E_118_4100_0000_0000.BIN` | ✅ Done |
-| Test | E-M10 Mark II | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ Earlier build only (neither the default v1g nor the optional v3 checked) |
+| Test | E-M10 Mark II | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ Earlier build only (test builds v1g and v3 both unchecked) |
 | Test | E-M5 Mark III | 1.7 | `OLY_E_137_1700_0000_0000.BIN` | ❌ Not done (emulator only) |
-| Test | E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (emulator only) |
+| Test | E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (test builds t2 and t3, emulator only) |
 | Test | E-M5 Mark I | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ Not done (emulator only) |
 
 **Official file**: download the stock firmware file yourself and load it in the tool.
@@ -117,8 +117,8 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 
 ## Installation
 1. Download `Olymging_Recipe_<version>.zip` from the [latest release](https://github.com/gguram/Olymging_Recipe/releases/latest) and unzip it.
-2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`). The tool opens in your computer's language; switch between English and Korean at the top right.
-3. **Firmware tab**: click **Browse** and pick the official firmware file for your camera; the detected camera is shown in green. Click **Build firmware**, then **Open output folder** when it finishes. You supply the official file yourself ([how to find it](#supported-cameras)).
+2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`). The tool opens in English; switch to Korean at the top right, and it remembers your choice.
+3. **Firmware tab**: click **Browse** and pick the official firmware file for your camera; the detected camera is shown in green. Under **Build**, choose **Confirmed** (checked on a real camera) or **Test build** (not checked), picking from the list when there are several test builds; test-support cameras have test builds only. Click **Build firmware**, then **Open output folder** when it finishes. You supply the official file yourself ([how to find it](#supported-cameras)).
 
    ![Firmware tab of the tool](docs/img/en/0_tool.png)
 4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer; you need it to [restore stock firmware](#restoring-stock-firmware).
@@ -190,6 +190,7 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 - **Grain**: each recipe keeps its own. A change in the Grain row of the Picture Mode list, or in the color space (sRGB) cell of the Super Control Panel (dial for strength, OK for size), is saved to the recipe that is on, or to the normal picture modes when no recipe is on. For a recipe that is not on, open its slot in Manage recipes and use the Grain row. Change the color space in the Custom Menu.
 - **Myset**: recalling a Myset that has a recipe turns on the grain saved with that recipe.
 - **Updating from test build t1**: your recipes stay, and the grain you were using carries over to all of them.
+- **Midtone (test build t3)**: choose test build t3 in the tool (`--test t3` on the command line). In the Highlight & Shadow window, INFO opens the Midtone screen and INFO again goes back. The range is -7 to +7, and a long press of OK resets it to 0. It applies to live view and pictures with a recipe on or off, and stays after power off. It is not saved in Mysets.
 - **Star ratings**: in playback (single image), a front button beside the lens. Which of the two front buttons it is has not been confirmed on a real camera. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
 - **XMP beside RAW**: when you shoot RAW with a recipe that carries Lightroom settings, an `.XMP` with the same name is saved next to it, so Lightroom opens the RAW with the recipe's look.
 - **Date**: if the clock has been reset, the stock date setting screen opens when you turn the camera on.
@@ -223,8 +224,8 @@ Features and menus are the same as on the E-M1 Mark II: recipes (Light, Heavy, S
 - **Grain indicator**: a GRAIN logo shows on the left of the shooting screen, below ISO.
 - **Star ratings**: in playback, the Fn3 button. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
 
-#### Test build v3 (chosen separately)
-The default is v1g. To get v3, load the official file in the tool and tick **Build the new test build v3 instead** (`--preview` on the command line). It has been checked in an emulator only, not on a real camera. It adds the following to the list above.
+#### Test build v3
+In the tool, choose **Test build** under **Build** and pick v3 from the list (`--test v3` on the command line). It has been checked in an emulator only, not on a real camera. It adds the following to the list above.
 
 - **Grain**: each recipe keeps its own. A change in the Grain row of the Picture Mode list, or in the GRAIN cell of the Super Control Panel, is saved to the recipe that is on, or to the normal picture modes when no recipe is on. For a recipe that is not on, open its slot in Manage recipes and use the Grain row.
 - **Myset**: registering a Myset while a recipe is on saves the recipe too. Recalling it turns on the recipe and its grain.

@@ -1,5 +1,5 @@
 {
- "_note": "기종별 빌드. 빌드를 바꿀 때는 tool/set_release.py 를 쓰세요. enabled=false면 도구에서 숨김.",
+ "_note": "기종별 빌드. 빌드를 바꿀 때는 tool/set_release.py 를 쓰세요. enabled=false면 도구에서 숨김. untested=true면 기본판도 시험판. tests는 그 뒤에 나온 시험판(오래된 것부터, 추가: set_release.py --test).",
  "em1mk2": {
   "enabled": true,
   "name": "E-M1 Mark II",
@@ -60,10 +60,13 @@
   "label": "v1g",
   "builder": "em5",
   "release": "np3-v1",
-  "preview": {
-   "label": "v3",
-   "release": "np3-v3"
-  },
+  "tests": [
+   {
+    "label": "v3",
+    "release": "np3-v3",
+    "note": "레시피마다 그레인, 마이세트에 레시피 저장, 하이브리드 셔터, RAW 옆 XMP."
+   }
+  ],
   "stock_name": "OLY_E_120_1400_0000_0000.BIN",
   "stock_size": 69599232,
   "stock_sha256": "ff9d302318ecf6e06c0b31c181fc6a185e93623e819749db31cec7977fa92052",
@@ -83,6 +86,13 @@
   "label": "t2",
   "builder": "em5",
   "release": "np3-t2",
+  "tests": [
+   {
+    "label": "t3",
+    "release": "np3-t3",
+    "note": "하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤 조절 화면이 열립니다."
+   }
+  ],
   "stock_name": "OLY_E_109_4600_0000_0000.BIN",
   "stock_size": 69206016,
   "stock_sha256": "0fa4b14cb6361eddfbe6f9e94b4f5e3ded428a522fda79d2ce747bab34b21339",

@@ -8,7 +8,8 @@
 
 | 버전 | 날짜 | E-M1 Mark II | E-M5 Mark II | E-M10 Mark II | E-M5 Mark III | E-M1 Mark I | E-M5 Mark I |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [1.3](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.3) (최신) | 2026-12-30 | hs3 ✅ | v9g ✅ | v1g 🧪 (v3 선택 가능) | t5 🧪 | t2 🧪 | t1 🧪 |
+| [1.4](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4) (최신) | 2026-12-30 | hs3 ✅ | v9g ✅ | v1g 🧪 (v3 선택 가능) | t5 🧪 | t2 🧪 (t3 선택 가능) | t1 🧪 |
+| [1.3](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.3) | 2026-12-30 | hs3 ✅ | v9g ✅ | v1g 🧪 (v3 선택 가능) | t5 🧪 | t2 🧪 | t1 🧪 |
 | [hs3](https://github.com/gguram/Olymging_Recipe/releases/tag/hs3) | 2026-12-28 | hs3 ✅ | v9g ✅ | v1g 🧪 | – | – | – |
 | [hv12](https://github.com/gguram/Olymging_Recipe/releases/tag/hv12) | 2026-12-25 | hv12 ✅ | v9g ✅ | v1g 🧪 | – | – | – |
 | [hv6](https://github.com/gguram/Olymging_Recipe/releases/tag/hv6) | 2026-12-25 | hv6 ✅ | v9g ✅ | v1g 🧪 | – | – | – |
@@ -17,6 +18,14 @@
 칸의 글자는 그 버전에 든 펌웨어 빌드입니다. ✅ 실제 카메라에서 확인 · 🧪 시험 지원(실제 카메라 확인 전이거나 일부만 확인) · – 없음
 
 ## 바뀐 점
+
+### 1.4 (2026-12-30)
+- 도구에서 만들 판을 확인 완료(실제 카메라에서 확인한 판)와 시험판(확인하지 않은 판)으로 나눠 고릅니다. 시험 지원 기종은 시험판만 있습니다.
+- E-M1 Mark I: 시험판 t3 추가. 하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤(-7~+7)을 조절합니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.
+- 도구 화면은 영어로 열립니다. 창 오른쪽 위에서 한국어로 바꾸면 기억합니다.
+- 명령줄의 --preview는 --test [판 이름]으로 바뀌었습니다(--preview도 그대로 됩니다).
+- 다른 판은 그대로입니다.
+- [릴리스 노트](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4)
 
 ### 1.3 (2026-12-30)
 - 시험 지원 기종 추가: E-M5 Mark III(t5), E-M1 Mark I(t2), E-M5 Mark I(t1). 에뮬레이터에서만 확인했고 실제 카메라에서는 확인하지 않았습니다.

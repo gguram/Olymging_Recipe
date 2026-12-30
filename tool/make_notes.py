@@ -50,8 +50,8 @@ def mismatch(vers, cams):
         if k in cams:
             c = cams[k]
             want = {'label': c['label'], 'status': 'test' if c.get('untested') else 'ok'}
-            if c.get('preview'):
-                want['preview'] = c['preview']['label']
+            if c.get('tests'):
+                want['preview'] = ', '.join(t['label'] for t in c['tests'])
         if top.get(k) != want:
             out.append(f'{k}: versions.json {top.get(k)} / releases.json {want}')
     return out
