@@ -21,6 +21,13 @@
 | 시험 지원 | E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ 안 함 (에뮬레이터만) |
 | 시험 지원 | E-M5 Mark I | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ 안 함 (에뮬레이터만) |
 
+**공식 파일 찾기**: 구글 같은 검색 엔진에서 아래 검색어로 찾습니다. SD 카드로 직접 업데이트하는 방법을 다룬 포럼 글과 블로그가 나오고, 거기에 공식 파일을 받는 곳이 정리되어 있습니다.
+
+- `Olympus firmware update without OM Workspace SD card BIN`
+- `Olympus firmware direct download BIN "OLY_E_" without Digital Camera Updater`
+
+받을 때는 위 표의 파일 이름과 같은지 확인하세요. 다른 파일이나 손댄 파일은 도구가 받지 않습니다.
+
 | 기종 | 레시피 | Heavy·Super Heavy | 그레인 | 별점 | 하이브리드 셔터 |
 |---|:-:|:-:|:-:|:-:|:-:|
 | E-M1 Mark II | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -100,7 +107,7 @@
 ## 설치
 1. [ZIP으로 받아](https://github.com/gguram/Olymging_Recipe/archive/refs/heads/main.zip) 압축을 풉니다(이 페이지의 **Code > Download ZIP**과 같음).
 2. `Olymging_Windows.bat` 실행 (macOS/Linux: `sh Olymging_Mac_Linux.sh`). 화면은 컴퓨터 언어를 따르고, 창 오른쪽 위에서 한국어와 영어를 바꿀 수 있습니다.
-3. **펌웨어 탭**: **불러오기**로 기종의 공식 펌웨어 파일을 고르면 기종이 초록색으로 표시됩니다. **펌웨어 만들기**를 누르고, 끝나면 **결과 폴더 열기**를 누릅니다. 공식 파일은 직접 준비해야 합니다(도구는 내려받지 않음).
+3. **펌웨어 탭**: **불러오기**로 기종의 공식 펌웨어 파일을 고르면 기종이 초록색으로 표시됩니다. **펌웨어 만들기**를 누르고, 끝나면 **결과 폴더 열기**를 누릅니다. 공식 파일은 직접 준비합니다([찾는 방법](#지원-기종)).
 
    ![도구 펌웨어 탭](docs/img/0_tool.png)
 4. 결과 폴더의 `DCOLYMP`, `EM1MOD`를 SD 카드 맨 위에 복사합니다. `restore`는 [순정으로 되돌릴](#순정으로-되돌리기) 때 쓰니 컴퓨터에 보관합니다.

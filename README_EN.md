@@ -21,6 +21,13 @@ The tool adds features only to the stock firmware versions below. Update the cam
 | Test | E-M1 Mark I | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ Not done (emulator only) |
 | Test | E-M5 Mark I | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ Not done (emulator only) |
 
+**Finding the official file**: search the web (Google or similar) with the terms below. They bring up forum threads and blog posts about updating from an SD card, which list where the official files can be downloaded.
+
+- `Olympus firmware update without OM Workspace SD card BIN`
+- `Olympus firmware direct download BIN "OLY_E_" without Digital Camera Updater`
+
+Check that the file name matches the table above. The tool refuses a different or altered file.
+
 | Camera | Recipes | Heavy · Super Heavy | Grain | Ratings | Hybrid shutter |
 |---|:-:|:-:|:-:|:-:|:-:|
 | E-M1 Mark II | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -98,7 +105,7 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 ## Installation
 1. [Download the ZIP](https://github.com/gguram/Olymging_Recipe/archive/refs/heads/main.zip) and unzip it (same as **Code > Download ZIP** on this page).
 2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`). The tool opens in your computer's language; switch between English and Korean at the top right.
-3. **Firmware tab**: click **Browse** and pick the official firmware file for your camera; the detected camera is shown in green. Click **Build firmware**, then **Open output folder** when it finishes. You need to supply the official file yourself; the tool does not download it.
+3. **Firmware tab**: click **Browse** and pick the official firmware file for your camera; the detected camera is shown in green. Click **Build firmware**, then **Open output folder** when it finishes. You supply the official file yourself ([how to find it](#supported-cameras)).
 
    ![Firmware tab of the tool](docs/img/en/0_tool.png)
 4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer; you need it to [restore stock firmware](#restoring-stock-firmware).
