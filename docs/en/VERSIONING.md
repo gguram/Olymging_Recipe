@@ -36,6 +36,7 @@ The converter (the ZIP) has its own version, written **Tool 1.5.0**. It is the n
 | E-M1 Mark I | 1.1.0-beta.3 | t4 | 2026-12-30 | Midtone screen matched to the stock look | ❌ Emulator only |
 | E-M1 Mark I | 1.1.0-beta.2 | t3 | 2026-12-30 | Midtone adjustment (replaced by 1.1.0-beta.3) | ❌ Emulator only |
 | E-M1 Mark I | 1.0.0-beta.1 | t2 | 2026-12-30 | First test build | ❌ Emulator only |
+| E-M5 Mark I | 1.1.0-beta.2 | t2 | 2026-12-31 | Manage recipes, recipes saved in Mysets, XMP beside the RAW | ❌ Emulator only |
 | E-M5 Mark I | 1.0.0-beta.1 | t1 | 2026-12-30 | First test build (color recipes only) | ❌ Emulator only |
 
 The features in each camera are in the [README table](../../README_EN.md#features) and the per-camera guides.

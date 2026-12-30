@@ -8,7 +8,8 @@
 
 | 릴리스 | 날짜 | E-M1 Mark II | E-M5 Mark II | E-M10 Mark II | E-M5 Mark III | E-M1 Mark I | E-M5 Mark I |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [도구 1.5.0](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.0) (최신) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.0.0-beta.1 🧪 |
+| [도구 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) (최신) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.1.0-beta.2 🧪 |
+| [도구 1.5.0](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.0) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.0.0-beta.1 🧪 |
 | [도구 1.4.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4.1) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.0.0-beta.1 🧪 |
 | [도구 1.4](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 |
 | [도구 1.3](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.3) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 |
@@ -20,6 +21,12 @@
 칸의 숫자는 그 릴리스에 든 기종별 펌웨어 버전입니다. ✅ 실제 카메라에서 확인 · 🧪 시험 지원(실제 카메라 확인 전이거나 일부만 확인, 번호 뒤에 -beta.N) · – 없음
 
 ## 바뀐 점
+
+### 도구 1.5.1 (2026-12-31)
+- E-M5 Mark I: 시험판을 1.1.0-beta.2로 바꿨습니다. 레시피 관리(적용량, 위치 변경, 하나씩 가져오기, 비우기), 내설정에 레시피 저장, RAW 옆 XMP를 더했고, 초기화하거나 내설정을 불러도 레시피가 켜진 채 남던 문제를 고쳤습니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.
+- E-M5 Mark I에서 1.0.0-beta.1을 쓰던 경우, RAW 옆 XMP를 쓰려면 레시피를 카드에서 한 번 다시 불러와 주세요.
+- 다른 기종의 펌웨어는 그대로입니다.
+- [릴리스 노트](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1)
 
 ### 도구 1.5.0 (2026-12-31)
 - 펌웨어 판 이름을 기종별 버전 번호로 바꿨습니다(예: E-M1 Mark II hs3은 1.2.0). 실제 카메라에서 확인하기 전의 시험판은 번호 뒤에 -beta.N이 붙습니다. 규칙과 옛 이름 대조표는 docs/VERSIONING.md에 있습니다.

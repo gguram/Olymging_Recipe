@@ -46,7 +46,7 @@ Each camera gets a different set. Click a camera name for how to use it and the 
 | [E-M10 Mark II](docs/en/E-M10_Mark_II.md) | ✓ | – | ✓ | ✓ | Test build 1.1.0-beta.2 only | Test build 1.1.0-beta.2 only: recipes in Mysets, XMP beside the RAW |
 | [E-M5 Mark III](docs/en/E-M5_Mark_III.md) | ✓ | ✓ | ✓ | ✓ | ✓ | Video record limit removed, focus stacking lens limit removed, recipes in custom modes, XMP beside the RAW |
 | [E-M1 Mark I](docs/en/E-M1_Mark_I.md) | ✓ | – | ✓ | ✓ | – | XMP beside the RAW, Midtone adjustment (test build 1.1.0-beta.3 only) |
-| [E-M5 Mark I](docs/en/E-M5_Mark_I.md) | ✓ | – | – | – | – | – |
+| [E-M5 Mark I](docs/en/E-M5_Mark_I.md) | ✓ | – | – | – | – | Recipes saved in Mysets, XMP beside the RAW |
 
 - **Color recipes**: Nikon recipes (.NP3) and Lightroom presets (.xmp, .lrtemplate) are converted to camera recipes (.OMR) and chosen from the Picture Mode list or the Super Control Panel. Monochrome recipes shoot true black and white.
 - **Heavy, Super Heavy**: recipe modes that apply the original preset's color table to every pixel of the picture for a closer match. Super Heavy also adds clarity, texture, dehaze, vignette and grain.
@@ -73,7 +73,7 @@ Screen from the E-M1 Mark II.
 4. Copy `DCOLYMP` and `EM1MOD` from the output folder to the root of the SD card. Keep `restore` on your computer; you need it to [restore stock firmware](#restoring-stock-firmware).
 5. Fully charge the battery, put the card in the camera while it is off, then **hold the OK button and turn the camera on.** Do not turn it off or remove the card until the update finishes.
 6. Afterwards, delete only the `.BIN` inside `DCOLYMP` on the card.
-7. If the menu shows Manage recipes, the firmware is installed (on the E-M5 Mark I, look for Load Recipes in the Picture Mode list). Each [camera guide](#supported-cameras) says where it is.
+7. If the menu shows Manage recipes, the firmware is installed (on the E-M5 Mark I, at the bottom of the Picture Mode list). Each [camera guide](#supported-cameras) says where it is.
 
 ## Adding recipes
 

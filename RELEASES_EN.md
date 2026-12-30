@@ -8,7 +8,8 @@ Always download one file: `Olymging_Recipe_<version>.zip` from the [latest relea
 
 | Release | Date | E-M1 Mark II | E-M5 Mark II | E-M10 Mark II | E-M5 Mark III | E-M1 Mark I | E-M5 Mark I |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [Tool 1.5.0](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.0) (latest) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.0.0-beta.1 🧪 |
+| [Tool 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) (latest) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.1.0-beta.2 🧪 |
+| [Tool 1.5.0](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.0) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.0.0-beta.1 🧪 |
 | [Tool 1.4.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4.1) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.0.0-beta.1 🧪 |
 | [Tool 1.4](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 |
 | [Tool 1.3](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.3) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 |
@@ -20,6 +21,12 @@ Always download one file: `Olymging_Recipe_<version>.zip` from the [latest relea
 Each cell is that camera's firmware version in the release. ✅ confirmed on a real camera · 🧪 test support (not yet, or only partly, confirmed on a real camera; the number ends in -beta.N) · – not included
 
 ## Changes
+
+### Tool 1.5.1 (2026-12-31)
+- E-M5 Mark I: the test build is now 1.1.0-beta.2. It adds Manage recipes (mix, move, import one at a time, clear), recipes saved in Mysets and XMP beside the RAW, and fixes recipes staying on after a reset or a Myset recall. Checked in an emulator only; it has never run on a real camera.
+- E-M5 Mark I: if you used 1.0.0-beta.1, load your recipes from the card once more to get the XMP beside the RAW.
+- The firmware for the other cameras is unchanged.
+- [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1)
 
 ### Tool 1.5.0 (2026-12-31)
 - Firmware builds now carry a version number per camera instead of a work name (for example E-M1 Mark II hs3 is 1.2.0). Test builds not yet confirmed on a real camera end in -beta.N. The rule and the old names are in docs/en/VERSIONING.md.
