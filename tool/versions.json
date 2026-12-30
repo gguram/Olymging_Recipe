@@ -1,25 +1,50 @@
 {
-  "_note": "릴리스 기록 (새 것이 위). 맨 위가 지금 버전이고 도구 제목과 최신 릴리스 이름이 됩니다. 빌드나 도구가 바뀌면 맨 위에 새 버전을 더하고 python tool/make_notes.py 를 돌리세요. status: ok=실제 카메라에서 확인, test=시험 지원.",
+  "_note": "릴리스 기록 (새 것이 위). 맨 위가 지금 버전이고 도구 제목과 최신 릴리스 이름이 됩니다. 빌드나 도구가 바뀌면 맨 위에 새 버전을 더하고 python tool/make_notes.py 를 돌리세요. status: ok=실제 카메라에서 확인, test=시험 지원. version은 도구 버전, builds의 label은 기종별 펌웨어 버전(docs/VERSIONING.md). name은 도구 버전이 생기기 전 릴리스의 표시 이름.",
   "versions": [
+    {
+      "version": "1.5.0",
+      "tag": "v1.5.0",
+      "date": "2026-12-31",
+      "builds": {
+        "em1mk2": {"label": "1.2.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.2"},
+        "em5mk3": {"label": "1.0.0-beta.1", "status": "test"},
+        "em1mk1": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.3"},
+        "em5mk1": {"label": "1.0.0-beta.1", "status": "test"}
+      },
+      "ko": [
+        "펌웨어 판 이름을 기종별 버전 번호로 바꿨습니다(예: E-M1 Mark II hs3은 1.2.0). 실제 카메라에서 확인하기 전의 시험판은 번호 뒤에 -beta.N이 붙습니다. 규칙과 옛 이름 대조표는 docs/VERSIONING.md에 있습니다.",
+        "펌웨어 내용은 그대로입니다. 이미 설치했다면 다시 설치하지 않아도 됩니다.",
+        "변환 도구의 버전은 \"도구 1.5.0\"처럼 적어 펌웨어 버전과 구분합니다.",
+        "명령줄의 --test 뒤에는 새 번호를 적습니다(옛 이름도 받습니다)."
+      ],
+      "en": [
+        "Firmware builds now carry a version number per camera instead of a work name (for example E-M1 Mark II hs3 is 1.2.0). Test builds not yet confirmed on a real camera end in -beta.N. The rule and the old names are in docs/en/VERSIONING.md.",
+        "The firmware itself is unchanged. If you already installed it, there is no need to install again.",
+        "The converter's own version is written as \"Tool 1.5.0\" to keep it apart from firmware versions.",
+        "On the command line, --test takes the new number (old names still work)."
+      ]
+    },
     {
       "version": "1.4.1",
       "tag": "v1.4.1",
       "date": "2026-12-30",
       "builds": {
-        "em1mk2": {"label": "hs3", "status": "ok"},
-        "em5mk2": {"label": "v9g", "status": "ok"},
-        "em10mk2": {"label": "v1g", "status": "test", "preview": "v3"},
-        "em5mk3": {"label": "t5", "status": "test"},
-        "em1mk1": {"label": "t2", "status": "test", "preview": "t4"},
-        "em5mk1": {"label": "t1", "status": "test"}
+        "em1mk2": {"label": "1.2.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.2"},
+        "em5mk3": {"label": "1.0.0-beta.1", "status": "test"},
+        "em1mk1": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.3"},
+        "em5mk1": {"label": "1.0.0-beta.1", "status": "test"}
       },
       "ko": [
-        "E-M1 Mark I: 미드톤 시험판을 t3에서 t4로 바꿨습니다. 미드톤 화면의 이름표와 곡선을 순정 화면의 글자, 색, 굵기에 맞췄습니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.",
+        "E-M1 Mark I: 미드톤 시험판을 1.1.0-beta.2에서 1.1.0-beta.3으로 바꿨습니다. 미드톤 화면의 이름표와 곡선을 순정 화면의 글자, 색, 굵기에 맞췄습니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.",
         "README를 요약과 기종별 문서로 나눴습니다.",
         "다른 판은 그대로입니다."
       ],
       "en": [
-        "E-M1 Mark I: the Midtone test build is now t4 instead of t3. The Midtone label and curve match the stock screen's font, color and line weight. Checked in an emulator only; it has never run on a real camera.",
+        "E-M1 Mark I: the Midtone test build is now 1.1.0-beta.3 instead of 1.1.0-beta.2. The Midtone label and curve match the stock screen's font, color and line weight. Checked in an emulator only; it has never run on a real camera.",
         "The README is split into a summary and one guide per camera.",
         "The other builds are unchanged."
       ]
@@ -29,25 +54,25 @@
       "tag": "v1.4",
       "date": "2026-12-30",
       "builds": {
-        "em1mk2": {"label": "hs3", "status": "ok"},
-        "em5mk2": {"label": "v9g", "status": "ok"},
-        "em10mk2": {"label": "v1g", "status": "test", "preview": "v3"},
-        "em5mk3": {"label": "t5", "status": "test"},
-        "em1mk1": {"label": "t2", "status": "test", "preview": "t3"},
-        "em5mk1": {"label": "t1", "status": "test"}
+        "em1mk2": {"label": "1.2.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.2"},
+        "em5mk3": {"label": "1.0.0-beta.1", "status": "test"},
+        "em1mk1": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.2"},
+        "em5mk1": {"label": "1.0.0-beta.1", "status": "test"}
       },
       "ko": [
         "도구에서 만들 판을 확인 완료(실제 카메라에서 확인한 판)와 시험판(확인하지 않은 판)으로 나눠 고릅니다. 시험 지원 기종은 시험판만 있습니다.",
-        "E-M1 Mark I: 시험판 t3 추가. 하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤(-7~+7)을 조절합니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.",
+        "E-M1 Mark I: 시험판 1.1.0-beta.2 추가. 하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤(-7~+7)을 조절합니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.",
         "도구 화면은 영어로 열립니다. 창 오른쪽 위에서 한국어로 바꾸면 기억합니다.",
-        "명령줄의 --preview는 --test [판 이름]으로 바뀌었습니다(--preview도 그대로 됩니다).",
+        "명령줄의 --preview는 --test [버전]으로 바뀌었습니다(--preview도 그대로 됩니다).",
         "다른 판은 그대로입니다."
       ],
       "en": [
         "The tool now splits builds into Confirmed (checked on a real camera) and Test build (not checked). Test-support cameras have test builds only.",
-        "E-M1 Mark I: new test build t3. Pressing INFO in the Highlight & Shadow window adjusts Midtone (-7 to +7). Checked in an emulator only; it has never run on a real camera.",
+        "E-M1 Mark I: new test build 1.1.0-beta.2. Pressing INFO in the Highlight & Shadow window adjusts Midtone (-7 to +7). Checked in an emulator only; it has never run on a real camera.",
         "The tool opens in English. Switch to Korean at the top right and it remembers.",
-        "On the command line, --preview is now --test [build] (--preview still works).",
+        "On the command line, --preview is now --test [version] (--preview still works).",
         "The other builds are unchanged."
       ]
     },
@@ -56,79 +81,83 @@
       "tag": "v1.3",
       "date": "2026-12-30",
       "builds": {
-        "em1mk2": {"label": "hs3", "status": "ok"},
-        "em5mk2": {"label": "v9g", "status": "ok"},
-        "em10mk2": {"label": "v1g", "status": "test", "preview": "v3"},
-        "em5mk3": {"label": "t5", "status": "test"},
-        "em1mk1": {"label": "t2", "status": "test"},
-        "em5mk1": {"label": "t1", "status": "test"}
+        "em1mk2": {"label": "1.2.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.2"},
+        "em5mk3": {"label": "1.0.0-beta.1", "status": "test"},
+        "em1mk1": {"label": "1.0.0-beta.1", "status": "test"},
+        "em5mk1": {"label": "1.0.0-beta.1", "status": "test"}
       },
       "ko": [
-        "시험 지원 기종 추가: E-M5 Mark III(t5), E-M1 Mark I(t2), E-M5 Mark I(t1). 에뮬레이터에서만 확인했고 실제 카메라에서는 확인하지 않았습니다.",
-        "E-M10 Mark II: 시험판 v3을 도구에서 따로 고를 수 있습니다(기본은 v1g).",
+        "시험 지원 기종 추가: E-M5 Mark III(1.0.0-beta.1), E-M1 Mark I(1.0.0-beta.1), E-M5 Mark I(1.0.0-beta.1). 에뮬레이터에서만 확인했고 실제 카메라에서는 확인하지 않았습니다.",
+        "E-M10 Mark II: 시험판 1.1.0-beta.2를 도구에서 따로 고를 수 있습니다(기본은 1.0.0-beta.1).",
         "도구가 펌웨어를 내려받지 않습니다. 공식 파일을 직접 넣습니다.",
-        "E-M1 Mark II hs3, E-M5 Mark II v9g는 그대로입니다. 레시피는 다시 가져오지 않아도 됩니다.",
+        "E-M1 Mark II 1.2.0, E-M5 Mark II 1.0.0은 그대로입니다. 레시피는 다시 가져오지 않아도 됩니다.",
         "이 버전부터 릴리스 이름이 도구 버전입니다. ZIP 하나에 모든 기종이 들어 있습니다."
       ],
       "en": [
-        "New test-support cameras: E-M5 Mark III (t5), E-M1 Mark I (t2), E-M5 Mark I (t1). Checked in an emulator only, not on a real camera.",
-        "E-M10 Mark II: the test build v3 can be picked separately in the tool (v1g stays the default).",
+        "New test-support cameras: E-M5 Mark III (1.0.0-beta.1), E-M1 Mark I (1.0.0-beta.1), E-M5 Mark I (1.0.0-beta.1). Checked in an emulator only, not on a real camera.",
+        "E-M10 Mark II: the test build 1.1.0-beta.2 can be picked separately in the tool (1.0.0-beta.1 stays the default).",
         "The tool no longer downloads firmware. You load the official file yourself.",
-        "E-M1 Mark II hs3 and E-M5 Mark II v9g are unchanged. No need to import recipes again.",
+        "E-M1 Mark II 1.2.0 and E-M5 Mark II 1.0.0 are unchanged. No need to import recipes again.",
         "From this version on, releases are named after the tool version. One ZIP covers every camera."
       ]
     },
     {
       "version": "hs3",
+      "name": "E-M1 Mark II 1.2.0",
       "tag": "hs3",
       "date": "2026-12-28",
       "builds": {
-        "em1mk2": {"label": "hs3", "status": "ok"},
-        "em5mk2": {"label": "v9g", "status": "ok"},
-        "em10mk2": {"label": "v1g", "status": "test"}
+        "em1mk2": {"label": "1.2.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test"}
       },
       "ko": ["E-M1 Mark II: 하이브리드 셔터(단사에서 셔터 속도에 따라 전자 선막, 기계식, 전자셔터 자동 전환)."],
       "en": ["E-M1 Mark II: hybrid shutter (single shots switch between electronic first curtain, mechanical and electronic by shutter speed)."]
     },
     {
       "version": "hv12",
+      "name": "E-M1 Mark II 1.1.1",
       "tag": "hv12",
       "date": "2026-12-25",
       "builds": {
-        "em1mk2": {"label": "hv12", "status": "ok"},
-        "em5mk2": {"label": "v9g", "status": "ok"},
-        "em10mk2": {"label": "v1g", "status": "test"}
+        "em1mk2": {"label": "1.1.1", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test"}
       },
       "ko": ["E-M1 Mark II: Heavy 약 4초, Super Heavy 약 16초로 빨라짐."],
       "en": ["E-M1 Mark II: Heavy takes about 4 s and Super Heavy about 16 s."]
     },
     {
       "version": "hv6",
+      "name": "E-M1 Mark II 1.1.0",
       "tag": "hv6",
       "date": "2026-12-25",
       "builds": {
-        "em1mk2": {"label": "hv6", "status": "ok"},
-        "em5mk2": {"label": "v9g", "status": "ok"},
-        "em10mk2": {"label": "v1g", "status": "test"}
+        "em1mk2": {"label": "1.1.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test"}
       },
       "ko": [
         "E-M1 Mark II: 레시피 모드 Light / Heavy / Super Heavy, 레시피마다 그레인.",
         "변환 도구가 Heavy용 값이 든 새 OMR을 만듭니다.",
-        "E-M10 Mark II 시험 지원 추가(v1g)."
+        "E-M10 Mark II 시험 지원 추가(1.0.0-beta.1)."
       ],
       "en": [
         "E-M1 Mark II: recipe modes Light / Heavy / Super Heavy, grain per recipe.",
         "The converter writes the new OMR format with the values Heavy needs.",
-        "E-M10 Mark II added as test support (v1g)."
+        "E-M10 Mark II added as test support (1.0.0-beta.1)."
       ]
     },
     {
       "version": "g62-v9g",
+      "name": "E-M1 Mark II 1.0.0 · E-M5 Mark II 1.0.0",
       "tag": "g62-v9g",
       "date": "2026-12-24",
       "builds": {
-        "em1mk2": {"label": "g62", "status": "ok"},
-        "em5mk2": {"label": "v9g", "status": "ok"}
+        "em1mk2": {"label": "1.0.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"}
       },
       "ko": ["흑백 레시피, 새 그레인(S/M/L, 색 입자), 별점 버튼 설정 이동, 라이트룸 프리셋 변환.",
         "E-M1 Mark II: 첫 공개판부터 동영상 녹화 시간 제한 해제(29분 → 9시간)와 포커스 스태킹 렌즈 제한 해제가 들어 있습니다."],

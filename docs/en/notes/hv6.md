@@ -1,11 +1,11 @@
-# E-M1 Mark II hv6: Heavy · Super Heavy
+# E-M1 Mark II 1.1.0: Heavy · Super Heavy
 
 [한국어](https://github.com/gguram/Olymging_Recipe/releases/tag/hv6) | **English**
 
 > [!IMPORTANT]
 > **Download the ZIP from the [latest release](https://github.com/gguram/Olymging_Recipe/releases/latest), not the files on this old release.** It covers every supported camera and the features of this release.
 
-### E-M1 Mark II g62 → hv6
+### E-M1 Mark II 1.0.0 → 1.1.0
 - **Recipe modes Light / Heavy / Super Heavy**, chosen per recipe (Manage recipes > Recipe mode).
   - Light: as before, the camera's color controls matched to the recipe.
   - Heavy: a color table made from the original preset, applied to every pixel. Colors closer to the original.
@@ -20,10 +20,10 @@
 - New OMR files still load as Light on the E-M5 II, E-M10 II and older E-M1 II firmware.
 
 ### E-M5 Mark II, E-M10 Mark II
-- E-M5 II v9g and E-M10 II v1g (test support) are unchanged. Recipe modes are Light only.
+- E-M5 Mark II 1.0.0 and E-M10 Mark II 1.0.0-beta.1 (test support) are unchanged. Recipe modes are Light only.
 
 ### Checked on a real camera
-- E-M1 Mark II hv6: with one Lightroom preset recipe, Heavy about 4 s and Super Heavy about 16 s (grain not included).
+- E-M1 Mark II 1.1.0: with one Lightroom preset recipe, Heavy about 4 s and Super Heavy about 16 s (grain not included).
 
 ### Not checked yet
 - Whether the Heavy values of imported recipes stay in the camera after turning it off and on. Until then, keep the OMR files you use on the card.
@@ -37,4 +37,4 @@
 - Update: copy `DCOLYMP` and `EM1MOD` made by the tool to the root of the card, then hold OK and turn the camera on. Afterwards delete the `.BIN` inside `DCOLYMP`.
 - Back to stock: put the `.BIN` from `restore` into `DCOLYMP` on the card and update the same way.
 
-> Superseded by hv12.
+> Superseded by E-M1 Mark II 1.1.1.

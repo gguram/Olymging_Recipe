@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """기종의 빌드를 바꿉니다 (개발자용).
 
-  python set_release.py em1mk2 <caduceus 릴리스 폴더, 예: .../releases/em1mk2/np3-g40> [--label g40] [--verify 공식.BIN]
-  python set_release.py em5mk2 <E-M5 II 릴리스 폴더, 예: .../release_em5/np3-v8g>     [--label v8g] [--verify 공식.BIN]
-  python set_release.py em1mk1 <릴리스 폴더> --test [--note "달라진 점 한 줄"]            기본판은 두고 시험판으로 추가
+  python set_release.py em1mk2 <릴리스 폴더> --version 1.3.0 [--verify 공식.BIN]                          확인 완료 판으로 교체
+  python set_release.py em1mk1 <릴리스 폴더> --version 1.1.0-beta.4 --test [--note "달라진 점 한 줄"]     기본판은 두고 시험판으로 추가
+
+--version: 사용자에게 보이는 펌웨어 버전(필수, docs/VERSIONING.md). 기종마다 따로 세는 X.Y.Z이고, 실제 카메라에서 확인하지 않은 판은
+        X.Y.Z-beta.N입니다. N은 기종마다 하나로 이어서 세므로 그 기종에서 쓴 가장 큰 N보다 커야 합니다. 형식이 틀리면 아무것도 바꾸지 않습니다.
+        릴리스 폴더 이름(작업 이름)은 내부 기록일 뿐 사용자에게 보이지 않습니다.
 
 --test: 실제 카메라에서 확인하지 않은 새 판을 도구의 "시험판"에 더합니다(releases.json의 tests). 같은 이름이 있으면 바꿉니다.
         note는 도구에 보이는 한 줄이고, 영어는 tool/lang/en.json에 같은 문장을 키로 넣습니다.
@@ -14,6 +17,7 @@
 이전 빌드 폴더는 지우고 releases.json의 release/label을 바꿉니다. --verify를 주면 그 공식 파일로 만들어 해시를 확인합니다.
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -24,12 +28,30 @@ TOOL = Path(__file__).resolve().parent
 
 def main(a):
     cam, src = a[0], Path(a[1])
-    label = a[a.index('--label') + 1] if '--label' in a else src.name.split('-')[-1]
     stock = a[a.index('--verify') + 1] if '--verify' in a else None
     cfg_path = TOOL / 'releases.json'
     cfg = json.loads(cfg_path.read_text(encoding='utf-8'))
     if cam not in cfg:
         sys.exit(f'모르는 기종: {cam}')
+    as_test = '--test' in a
+    flag = next((f for f in ('--version', '--label') if f in a), None)
+    if not flag:
+        sys.exit('--version X.Y.Z (시험판은 X.Y.Z-beta.N)을 주세요. docs/VERSIONING.md')
+    label = a[a.index(flag) + 1]
+    m = re.fullmatch(r'\d+\.\d+\.\d+(?:-beta\.([1-9]\d*))?', label)
+    if not m:
+        sys.exit(f'버전 형식이 아닙니다: {label} (X.Y.Z 또는 X.Y.Z-beta.N)')
+    beta = as_test or bool(cfg[cam].get('untested'))
+    if bool(m.group(1)) != beta:
+        sys.exit(f'{label}: ' + ('실제 카메라에서 확인하지 않은 판은 -beta.N이 붙어야 합니다.' if beta else
+                                 '확인 완료 판에는 -beta가 붙지 않습니다. 확인 전이면 --test로 더하세요.'))
+    if m.group(1):
+        hist = json.loads((TOOL / 'versions.json').read_text(encoding='utf-8'))['versions']
+        used = [b.get(k, '') for v in hist for b in [v['builds'].get(cam, {})] for k in ('label', 'preview')]
+        used += [cfg[cam]['label']] + [t['label'] for t in cfg[cam].get('tests', []) if t['release'] != src.name]
+        top = max([int(n) for s in used for n in re.findall(r'-beta\.(\d+)', s)] or [0])
+        if int(m.group(1)) <= top:
+            sys.exit(f'{label}: 이 기종은 beta.{top}까지 썼습니다. N은 {top + 1} 이상이어야 합니다.')
     spec = json.loads((src / 'edits.json').read_text(encoding='utf-8'))
     if spec.get('stock_sha256') != cfg[cam]['stock_sha256']:
         sys.exit('edits.json의 공식 파일 해시가 releases.json과 다릅니다.')
@@ -38,7 +60,8 @@ def main(a):
             if ln.strip() and ln.split(maxsplit=1)[1].lstrip('*').startswith(keep)]
     rel = TOOL / 'releases' / cam
     dst = rel / src.name
-    as_test = '--test' in a
+    if dst.resolve() == src.resolve():
+        sys.exit('릴리스 폴더는 tool/releases 밖의 원본을 주세요.')
     note = a[a.index('--note') + 1] if '--note' in a else ''
     old = rel / cfg[cam]['release']
     if dst.exists():

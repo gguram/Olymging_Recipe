@@ -7,7 +7,7 @@
 
   python olymging.py                                   창 열기
   python olymging.py --firmware 공식.BIN               펌웨어만 (명령줄, 기종 자동)
-  python olymging.py --firmware 공식.BIN --test [판]   시험판으로 (releases.json의 tests. 판 이름을 빼면 가장 새 시험판)
+  python olymging.py --firmware 공식.BIN --test [버전] 시험판으로 (releases.json의 tests. 버전을 빼면 가장 새 시험판)
   python olymging.py --recipes 파일.NP3 폴더 ...       레시피만 (명령줄)
   python olymging.py --lang en                         화면 언어 (ko, en. 기본은 영어, 창 오른쪽 위에서도 바꿈)
 
@@ -43,7 +43,7 @@ def _version() -> str:
         return ''
 
 
-APP = ('Olymging Recipe ' + _version()).strip()
+APP = ('Olymging Recipe Tool ' + _version()).strip()     # 도구 버전. 펌웨어 버전(기종별 X.Y.Z)과 다름
 
 
 def cameras() -> dict:
@@ -112,13 +112,14 @@ def tracks(cam):
 
 
 def choose(cam, test=None):
-    """test: None=기본판, True=가장 새 시험판, 문자열=그 이름의 시험판. 없으면 None."""
+    """test: None=기본판, True=가장 새 시험판, 문자열=그 버전의 시험판(옛 작업 이름도 받음). 없으면 None."""
     ok, tests = tracks(cam)
     if test is None:
         return ok or tests[0]
     if test is True:
         return tests[-1] if tests else None
-    return next((t for t in tests if t['label'].lower() == str(test).lower()), None)
+    want = str(test).lower()
+    return next((t for t in tests if want in (t['label'].lower(), t['release'].split('-')[-1].lower())), None)
 
 
 def find_stock():
@@ -207,7 +208,7 @@ def build_firmware(stock, log, test=None) -> Path | None:
         log(T('{name}에는 그 시험판이 없습니다. 있는 시험판: {list}', name=full['name'], list=names or T('없음')))
         return None
     out = new_out()
-    log(T('{app}: {name} {fw} 공식 펌웨어에 기능을 더합니다 (빌드 {build}).', app=APP, name=cam['name'], fw=cam['firmware'], build=cam['label']))
+    log(T('{app}: {name} 순정 {fw} 펌웨어에 기능을 더합니다 (만들 펌웨어 버전 {build}).', app=APP, name=cam['name'], fw=cam['firmware'], build=cam['label']))
     if cam.get('untested'):
         log(caution(cam))
     log(T('공식 펌웨어 파일: {path}', path=stock))
@@ -221,7 +222,7 @@ def build_firmware(stock, log, test=None) -> Path | None:
     for f in ('SHA256SUMS', 'RELEASE', 'CAMERA'):        # 검사가 끝난 기록은 info 폴더로
         if (out / f).is_file():
             (out / f).replace(out / 'info' / f)
-    (out / 'info' / 'BUILD').write_text(f'{cam["name"]} {cam["firmware"]} {cam["label"]}\n', encoding='utf-8')
+    (out / 'info' / 'BUILD').write_text(f'{cam["name"]} {cam["label"]} (stock {cam["firmware"]}, {cam["release"]})\n', encoding='utf-8')
     n = bundled_recipes(out / 'EM1MOD')
     card = cam['card_name']
     log(T('\n완료했습니다. 결과 폴더:'))
@@ -462,7 +463,7 @@ def build_window(root, keep):
                     tl_box.pack_forget()
                 c = ok if tv.get() == 'ok' else next(t for t in tests if t['label'] == tl.get())
                 tnote.set(T('실제 카메라에서 확인한 판') if tv.get() == 'ok' else T('실제 카메라에서 확인하지 않은 판'))
-                text = T('감지된 기종: {name} {fw}  (빌드 {build})', name=c['name'], fw=c['firmware'], build=c['label'])
+                text = T('감지된 기종: {name}, 순정 {fw}  (만들 펌웨어 버전 {build})', name=c['name'], fw=c['firmware'], build=c['label'])
                 color = '#a60' if c.get('untested') else '#170'
                 if c.get('note'):
                     text += '\n' + T('이 시험판에서 달라진 점: {note}', note=T(c['note']))
@@ -614,7 +615,7 @@ def cli(argv) -> int:
         return 0 if build_firmware(stock, log, test) else 1
     if argv[0] == '--recipes':
         return 0 if convert_recipes(collect_np3(argv[1:]), log) else 1
-    log(T('사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN] [--test [판]]         펌웨어 만들기 (--test: 시험판)\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환'))
+    log(T('사용법:\n  olymging.py [--lang ko|en]                              창 열기\n  olymging.py --firmware [공식.BIN] [--test [버전]]       펌웨어 만들기 (--test: 시험판)\n  olymging.py --recipes 파일 또는 폴더 ...                레시피 변환'))
     return 1
 
 

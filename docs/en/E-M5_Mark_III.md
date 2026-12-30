@@ -4,7 +4,7 @@
 
 | Stock firmware | Official file | Build | Real-camera test |
 |:-:|---|---|---|
-| 1.7 | `OLY_E_137_1700_0000_0000.BIN` | test build t5 | ❌ Not done (emulator only) |
+| 1.7 | `OLY_E_137_1700_0000_0000.BIN` | test build 1.0.0-beta.1 | ❌ Not done (emulator only) |
 
 Downloading, installing, converting recipes and restoring stock firmware are covered in the [README](../../README_EN.md#installation).
 

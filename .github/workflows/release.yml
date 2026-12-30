@@ -27,11 +27,12 @@ jobs:
           ZIP="Olymging_Recipe_$VER.zip"
           git archive --format=zip --prefix="Olymging_Recipe_$VER/" -o "$ZIP" HEAD
           python3 tool/make_notes.py --body > body.md
+          TITLE=$(python3 tool/make_notes.py --title)
           git tag -f "$TAG"
           git push -f origin "refs/tags/$TAG"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "Olymging Recipe $VER" --notes-file body.md --latest
+            gh release edit "$TAG" --title "$TITLE" --notes-file body.md --latest
           else
-            gh release create "$TAG" --title "Olymging Recipe $VER" --notes-file body.md --latest
+            gh release create "$TAG" --title "$TITLE" --notes-file body.md --latest
           fi
           gh release upload "$TAG" "$ZIP" --clobber

@@ -4,7 +4,7 @@
 
 | Stock firmware | Official file | Build | Real-camera test |
 |:-:|---|---|---|
-| 4.1 | `OLY_E_118_4100_0000_0000.BIN` | v9g (confirmed) | ✅ Done |
+| 4.1 | `OLY_E_118_4100_0000_0000.BIN` | 1.0.0 (confirmed) | ✅ Done |
 
 Downloading, installing, converting recipes and restoring stock firmware are covered in the [README](../../README_EN.md#installation).
 

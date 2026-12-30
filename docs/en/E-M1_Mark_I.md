@@ -4,7 +4,7 @@
 
 | Stock firmware | Official file | Build | Real-camera test |
 |:-:|---|---|---|
-| 4.6 | `OLY_E_109_4600_0000_0000.BIN` | test builds t2, t4 | ❌ Not done (emulator only) |
+| 4.6 | `OLY_E_109_4600_0000_0000.BIN` | test builds 1.0.0-beta.1, 1.1.0-beta.3 | ❌ Not done (emulator only) |
 
 Downloading, installing, converting recipes and restoring stock firmware are covered in the [README](../../README_EN.md#installation).
 
@@ -15,7 +15,7 @@ Downloading, installing, converting recipes and restoring stock firmware are cov
 - Color recipes (Light), Manage recipes (21 slots)
 - Film grain (saved per recipe), star ratings
 - XMP beside the RAW
-- Midtone adjustment (test build t4 only)
+- Midtone adjustment (test build 1.1.0-beta.3 only)
 
 Not included: Heavy, Super Heavy, the hybrid shutter, the video record limit removal and the focus stacking lens limit removal.
 
@@ -25,7 +25,7 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 - **Choosing and managing recipes**: use the Picture Mode list (Menu > Shooting Menu 1 > Picture Mode) or the Picture Mode cell of the Super Control Panel. The Manage recipes row is in the Picture Mode list, and there are 21 slots.
 - **Grain**: each recipe keeps its own. A change in the Grain row of the Picture Mode list, or in the color space (sRGB) cell of the Super Control Panel (dial for strength, OK for size), is saved to the recipe that is on, or to the normal picture modes when no recipe is on. For a recipe that is not on, open its slot in Manage recipes and use the Grain row. Change the color space in the Custom Menu.
 - **Myset**: recalling a Myset that has a recipe turns on the grain saved with that recipe.
-- **Updating from test build t1**: your recipes stay, and the grain you were using carries over to all of them.
+- **Updating from an earlier test build**: your recipes stay, and the grain you were using carries over to all of them.
 - **Star ratings**: in playback (single image), a front button beside the lens. Which of the two front buttons it is has not been confirmed on a real camera. Set how many stars it gives in the "Rating button" row at the bottom of the Playback Menu.
 - **XMP beside RAW**: when you shoot RAW with a recipe that carries Lightroom settings, an `.XMP` with the same name is saved next to it, so Lightroom opens the RAW with the recipe's look.
 - **Date**: if the clock has been reset, the stock date setting screen opens when you turn the camera on.
@@ -34,9 +34,9 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 
 The slot menu of Manage recipes (Amount, Move, Import from card, Clear) works as described under [Managing recipes for the E-M1 Mark II](E-M1_Mark_II.md#managing-recipes). The screens there are from the E-M1 Mark II. On this camera the slot menu also has a Grain row and has no Recipe mode row.
 
-## Midtone (test build t4)
+## Midtone (test build 1.1.0-beta.3)
 
-In the tool, choose **Test build** under **Build** and pick t4 from the list (`--test t4` on the command line). t2 does not have it.
+In the tool, choose **Test build** under **Build** and pick 1.1.0-beta.3 from the list (`--test 1.1.0-beta.3` on the command line). 1.0.0-beta.1 does not have it.
 
 - In the Highlight & Shadow window, **INFO** opens the Midtone screen and INFO again goes back.
 - Adjust from -7 to +7 with a dial or the up and down buttons. A long press of **OK** resets it to 0.

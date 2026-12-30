@@ -4,7 +4,7 @@
   "enabled": true,
   "name": "E-M1 Mark II",
   "firmware": "3.7",
-  "label": "hs3",
+  "label": "1.2.0",
   "builder": "caduceus",
   "release": "np3-hs3",
   "stock_name": "OLY_E_125_3700_0000_0000.BIN",
@@ -20,7 +20,7 @@
   "enabled": true,
   "name": "E-M5 Mark II",
   "firmware": "4.1",
-  "label": "v9g",
+  "label": "1.0.0",
   "builder": "em5",
   "release": "np3-v9g",
   "stock_name": "OLY_E_118_4100_0000_0000.BIN",
@@ -38,7 +38,7 @@
   "untested": true,
   "name": "E-M5 Mark III",
   "firmware": "1.7",
-  "label": "t5",
+  "label": "1.0.0-beta.1",
   "builder": "caduceus",
   "release": "np3-t5",
   "stock_name": "OLY_E_137_1700_0000_0000.BIN",
@@ -57,12 +57,12 @@
   "untested": true,
   "name": "E-M10 Mark II",
   "firmware": "1.4",
-  "label": "v1g",
+  "label": "1.0.0-beta.1",
   "builder": "em5",
   "release": "np3-v1",
   "tests": [
    {
-    "label": "v3",
+    "label": "1.1.0-beta.2",
     "release": "np3-v3",
     "note": "레시피마다 그레인, 마이세트에 레시피 저장, 하이브리드 셔터, RAW 옆 XMP."
    }
@@ -83,7 +83,7 @@
   "never_run": true,
   "name": "E-M1 Mark I",
   "firmware": "4.6",
-  "label": "t2",
+  "label": "1.0.0-beta.1",
   "builder": "em5",
   "release": "np3-t2",
   "stock_name": "OLY_E_109_4600_0000_0000.BIN",
@@ -96,7 +96,7 @@
   ],
   "tests": [
    {
-    "label": "t4",
+    "label": "1.1.0-beta.3",
     "release": "np3-t4",
     "note": "하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤 조절 화면이 열립니다."
    }
@@ -109,7 +109,7 @@
   "never_run": true,
   "name": "E-M5 Mark I",
   "firmware": "2.3",
-  "label": "t1",
+  "label": "1.0.0-beta.1",
   "builder": "em5",
   "release": "np3-t1",
   "stock_name": "OLY_E_097_2300_0000_0000.BIN",

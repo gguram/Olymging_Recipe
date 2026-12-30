@@ -4,7 +4,7 @@
 
 | Stock firmware | Official file | Build | Real-camera test |
 |:-:|---|---|---|
-| 3.7 | `OLY_E_125_3700_0000_0000.BIN` | hs3 (confirmed) | ✅ Done |
+| 3.7 | `OLY_E_125_3700_0000_0000.BIN` | 1.2.0 (confirmed) | ✅ Done |
 
 Downloading, installing, converting recipes and restoring stock firmware are covered in the [README](../../README_EN.md#installation).
 
@@ -14,7 +14,7 @@ Downloading, installing, converting recipes and restoring stock firmware are cov
 - Hybrid shutter
 - Video record limit removed, focus stacking lens limit removed, recipes saved in custom modes
 
-Saving an XMP beside the RAW is not in this build (hs3).
+Saving an XMP beside the RAW is not in this build (1.2.0).
 
 ## Color recipes
 
