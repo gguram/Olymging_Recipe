@@ -9,8 +9,8 @@ An unofficial custom firmware tool for the **Olympus E-M1 Mark II** and **E-M5 M
 No firmware is distributed: the tool patches the official Olympus firmware on your own computer, and includes a converter that turns Nikon recipes and Lightroom presets into camera recipes. Runs on Windows, macOS and Linux.
 
 > [!IMPORTANT]
-> **Whatever your camera, download only the [latest ZIP](https://github.com/gguram/Olymging_Recipe/archive/refs/heads/main.zip).** It covers every camera in the table below.
-> hs3, hv12, hv6 and g62-v9g under Releases are older snapshots; you do not need them. Cameras added later (E-M1 Mark I, E-M5 Mark I, E-M5 Mark III) are missing there, so the tool says "Not an official firmware file".
+> **Whatever your camera, download only the ZIP from the [latest release](https://github.com/gguram/Olymging_Recipe/releases/latest).** It covers every camera in the table below, and the tool window title shows the same version.
+> The [release history](RELEASES_EN.md) lists which cameras each version supported. Older releases (hs3, hv12, hv6, g62-v9g) lack the cameras added later.
 
 ## Supported cameras
 
@@ -102,7 +102,7 @@ Press **OK** on the shooting screen to open the Super Control Panel. Move betwee
 - [Python 3.10 or later](https://www.python.org/downloads/) (on Windows, tick "Add python.exe to PATH" during setup)
 
 ## Installation
-1. [Download the ZIP](https://github.com/gguram/Olymging_Recipe/archive/refs/heads/main.zip) and unzip it (same as **Code > Download ZIP** on this page).
+1. Download `Olymging_Recipe_<version>.zip` from the [latest release](https://github.com/gguram/Olymging_Recipe/releases/latest) and unzip it.
 2. Run `Olymging_Windows.bat` (macOS/Linux: `sh Olymging_Mac_Linux.sh`). The tool opens in your computer's language; switch between English and Korean at the top right.
 3. **Firmware tab**: click **Browse** and pick the official firmware file for your camera; the detected camera is shown in green. Click **Build firmware**, then **Open output folder** when it finishes. You supply the official file yourself ([how to find it](#supported-cameras)).
 

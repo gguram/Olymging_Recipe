@@ -33,7 +33,17 @@ import i18n                        # noqa: E402  (NP3 Studio와 같은 파일)
 from i18n import T, TM             # noqa: E402
 i18n.add_dir(str(TOOL / 'lang'))
 SETTINGS = ROOT / 'settings.json'
-APP = 'Olymging Recipe 1.2'
+
+
+def _version() -> str:
+    """지금 버전 (tool/versions.json 맨 위 항목)."""
+    try:
+        return json.loads((TOOL / 'versions.json').read_text(encoding='utf-8'))['versions'][0]['version']
+    except Exception:
+        return ''
+
+
+APP = ('Olymging Recipe ' + _version()).strip()
 
 
 def cameras() -> dict:

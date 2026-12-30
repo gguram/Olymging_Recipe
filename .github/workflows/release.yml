@@ -1,0 +1,37 @@
+# main에 올라올 때마다 최신 릴리스를 main과 같게 맞춥니다.
+# 버전은 tool/versions.json 맨 위 항목입니다. 그 버전의 릴리스가 없으면 만들고, 있으면 ZIP과 본문을 새로 올립니다.
+name: Latest release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: latest-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release notes
+        run: python3 tool/make_notes.py --check
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          VER=$(python3 tool/make_notes.py --version)
+          TAG="v$VER"
+          ZIP="Olymging_Recipe_$VER.zip"
+          git archive --format=zip --prefix="Olymging_Recipe_$VER/" -o "$ZIP" HEAD
+          python3 tool/make_notes.py --body > body.md
+          git tag -f "$TAG"
+          git push -f origin "refs/tags/$TAG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Olymging Recipe $VER" --notes-file body.md --latest
+          else
+            gh release create "$TAG" --title "Olymging Recipe $VER" --notes-file body.md --latest
+          fi
+          gh release upload "$TAG" "$ZIP" --clobber

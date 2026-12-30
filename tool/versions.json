@@ -1,0 +1,87 @@
+{
+  "_note": "릴리스 기록 (새 것이 위). 맨 위가 지금 버전이고 도구 제목과 최신 릴리스 이름이 됩니다. 빌드나 도구가 바뀌면 맨 위에 새 버전을 더하고 python tool/make_notes.py 를 돌리세요. status: ok=실제 카메라에서 확인, test=시험 지원.",
+  "versions": [
+    {
+      "version": "1.3",
+      "tag": "v1.3",
+      "date": "2026-12-30",
+      "builds": {
+        "em1mk2": {"label": "hs3", "status": "ok"},
+        "em5mk2": {"label": "v9g", "status": "ok"},
+        "em10mk2": {"label": "v1g", "status": "test", "preview": "v3"},
+        "em5mk3": {"label": "t5", "status": "test"},
+        "em1mk1": {"label": "t2", "status": "test"},
+        "em5mk1": {"label": "t1", "status": "test"}
+      },
+      "ko": [
+        "시험 지원 기종 추가: E-M5 Mark III(t5), E-M1 Mark I(t2), E-M5 Mark I(t1). 에뮬레이터에서만 확인했고 실제 카메라에서는 확인하지 않았습니다.",
+        "E-M10 Mark II: 시험판 v3을 도구에서 따로 고를 수 있습니다(기본은 v1g).",
+        "도구가 펌웨어를 내려받지 않습니다. 공식 파일을 직접 넣습니다.",
+        "E-M1 Mark II hs3, E-M5 Mark II v9g는 그대로입니다. 레시피는 다시 가져오지 않아도 됩니다.",
+        "이 버전부터 릴리스 이름이 도구 버전입니다. ZIP 하나에 모든 기종이 들어 있습니다."
+      ],
+      "en": [
+        "New test-support cameras: E-M5 Mark III (t5), E-M1 Mark I (t2), E-M5 Mark I (t1). Checked in an emulator only, not on a real camera.",
+        "E-M10 Mark II: the test build v3 can be picked separately in the tool (v1g stays the default).",
+        "The tool no longer downloads firmware. You load the official file yourself.",
+        "E-M1 Mark II hs3 and E-M5 Mark II v9g are unchanged. No need to import recipes again.",
+        "From this version on, releases are named after the tool version. One ZIP covers every camera."
+      ]
+    },
+    {
+      "version": "hs3",
+      "tag": "hs3",
+      "date": "2026-12-28",
+      "builds": {
+        "em1mk2": {"label": "hs3", "status": "ok"},
+        "em5mk2": {"label": "v9g", "status": "ok"},
+        "em10mk2": {"label": "v1g", "status": "test"}
+      },
+      "ko": ["E-M1 Mark II: 하이브리드 셔터(단사에서 셔터 속도에 따라 전자 선막, 기계식, 전자셔터 자동 전환)."],
+      "en": ["E-M1 Mark II: hybrid shutter (single shots switch between electronic first curtain, mechanical and electronic by shutter speed)."]
+    },
+    {
+      "version": "hv12",
+      "tag": "hv12",
+      "date": "2026-12-25",
+      "builds": {
+        "em1mk2": {"label": "hv12", "status": "ok"},
+        "em5mk2": {"label": "v9g", "status": "ok"},
+        "em10mk2": {"label": "v1g", "status": "test"}
+      },
+      "ko": ["E-M1 Mark II: Heavy 약 4초, Super Heavy 약 16초로 빨라짐."],
+      "en": ["E-M1 Mark II: Heavy takes about 4 s and Super Heavy about 16 s."]
+    },
+    {
+      "version": "hv6",
+      "tag": "hv6",
+      "date": "2026-12-25",
+      "builds": {
+        "em1mk2": {"label": "hv6", "status": "ok"},
+        "em5mk2": {"label": "v9g", "status": "ok"},
+        "em10mk2": {"label": "v1g", "status": "test"}
+      },
+      "ko": [
+        "E-M1 Mark II: 레시피 모드 Light / Heavy / Super Heavy, 레시피마다 그레인.",
+        "변환 도구가 Heavy용 값이 든 새 OMR을 만듭니다.",
+        "E-M10 Mark II 시험 지원 추가(v1g)."
+      ],
+      "en": [
+        "E-M1 Mark II: recipe modes Light / Heavy / Super Heavy, grain per recipe.",
+        "The converter writes the new OMR format with the values Heavy needs.",
+        "E-M10 Mark II added as test support (v1g)."
+      ]
+    },
+    {
+      "version": "g62-v9g",
+      "tag": "g62-v9g",
+      "date": "2026-12-24",
+      "builds": {
+        "em1mk2": {"label": "g62", "status": "ok"},
+        "em5mk2": {"label": "v9g", "status": "ok"}
+      },
+      "ko": ["흑백 레시피, 새 그레인(S/M/L, 색 입자), 별점 버튼 설정 이동, 라이트룸 프리셋 변환."],
+      "en": ["Monochrome recipes, new grain (S/M/L, color grain), rating button setting moved, Lightroom preset conversion."]
+    }
+  ]
+}

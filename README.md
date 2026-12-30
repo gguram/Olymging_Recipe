@@ -9,8 +9,8 @@
 펌웨어 파일은 배포하지 않습니다. 내 컴퓨터에서 공식 올림푸스 펌웨어에 기능을 더해 만들고, 니콘 레시피와 라이트룸 프리셋을 카메라용 레시피로 바꾸는 변환기도 들어 있습니다. Windows, macOS, Linux에서 동작합니다.
 
 > [!IMPORTANT]
-> **어떤 기종이든 [최신 ZIP](https://github.com/gguram/Olymging_Recipe/archive/refs/heads/main.zip) 하나만 받으면 됩니다.** 아래 표의 기종이 모두 들어 있습니다.
-> Releases의 hs3, hv12, hv6, g62-v9g는 그때의 기록이라 받지 않아도 됩니다. 나중에 추가된 기종(E-M1 Mark I, E-M5 Mark I, E-M5 Mark III)은 거기에 없어서 "공식 펌웨어 파일이 아닙니다"라고 나옵니다.
+> **어떤 기종이든 [최신 릴리스](https://github.com/gguram/Olymging_Recipe/releases/latest)의 ZIP 하나만 받으면 됩니다.** 아래 표의 기종이 모두 들어 있고, 도구 창 제목에 같은 버전이 보입니다.
+> 버전마다 어떤 기종을 지원했는지는 [릴리스 기록](RELEASES.md)에 있습니다. 예전 릴리스(hs3, hv12, hv6, g62-v9g)에는 나중에 추가된 기종이 없습니다.
 
 ## 지원 기종
 
@@ -104,7 +104,7 @@
 - [Python 3.10 이상](https://www.python.org/downloads/) (Windows는 설치 때 "Add python.exe to PATH" 체크)
 
 ## 설치
-1. [ZIP으로 받아](https://github.com/gguram/Olymging_Recipe/archive/refs/heads/main.zip) 압축을 풉니다(이 페이지의 **Code > Download ZIP**과 같음).
+1. [최신 릴리스](https://github.com/gguram/Olymging_Recipe/releases/latest)에서 `Olymging_Recipe_버전.zip`을 받아 압축을 풉니다.
 2. `Olymging_Windows.bat` 실행 (macOS/Linux: `sh Olymging_Mac_Linux.sh`). 화면은 컴퓨터 언어를 따르고, 창 오른쪽 위에서 한국어와 영어를 바꿀 수 있습니다.
 3. **펌웨어 탭**: **불러오기**로 기종의 공식 펌웨어 파일을 고르면 기종이 초록색으로 표시됩니다. **펌웨어 만들기**를 누르고, 끝나면 **결과 폴더 열기**를 누릅니다. 공식 파일은 직접 준비합니다([찾는 방법](#지원-기종)).
 
