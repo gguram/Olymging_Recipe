@@ -96,8 +96,8 @@
   ],
   "tests": [
    {
-    "label": "1.1.0-beta.5",
-    "release": "np3-t6",
+    "label": "1.1.0-beta.6",
+    "release": "np3-t7",
     "note": "하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤 조절 화면이 열립니다."
    }
   ]

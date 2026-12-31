@@ -8,7 +8,8 @@
 
 | 릴리스 | 날짜 | E-M1 Mark II | E-M5 Mark II | E-M10 Mark II | E-M5 Mark III | E-M1 Mark I | E-M5 Mark I |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [도구 1.5.2](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.2) (최신) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.5 선택 가능) | 1.1.0-beta.2 🧪 |
+| [도구 1.5.3](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.3) (최신) | 2027-01-01 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.6 선택 가능) | 1.1.0-beta.2 🧪 |
+| [도구 1.5.2](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.2) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.5 선택 가능) | 1.1.0-beta.2 🧪 |
 | [도구 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.1.0-beta.2 🧪 |
 | [도구 1.5.0](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.0) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.0.0-beta.1 🧪 |
 | [도구 1.4.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4.1) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.0.0-beta.1 🧪 |
@@ -22,6 +23,13 @@
 칸의 숫자는 그 릴리스에 든 기종별 펌웨어 버전입니다. ✅ 실제 카메라에서 확인 · 🧪 시험 지원(실제 카메라 확인 전이거나 일부만 확인, 번호 뒤에 -beta.N) · – 없음
 
 ## 바뀐 점
+
+### 도구 1.5.3 (2027-01-01)
+- E-M1 Mark I: 미드톤 시험판을 1.1.0-beta.5에서 1.1.0-beta.6으로 바꿨습니다. INFO를 눌렀을 때 계조 창이 닫힐 수 있는 경우 두 가지를 더 막았습니다(미드톤 준비가 끝나기 전에 창을 연 경우, INFO를 누른 뒤 버튼을 누른 채 값을 바꾸고 뗀 경우). 제보된 증상의 원인이 이것인지는 확정되지 않았고, 실제 카메라에서도 확인하지 않았습니다.
+- 미드톤은 시험판 1.1.0-beta.6에만 있습니다. 도구가 처음 골라 두는 1.0.0-beta.1에서는 INFO를 누르면 순정처럼 창이 닫힙니다. 도구의 "만들 판"에서 시험판을 고르고 목록에서 1.1.0-beta.6을 골라 주세요.
+- 그래도 INFO에 창이 닫히면 바로 사진을 한 장 찍어 주세요. 카드 맨 위에 기록 파일 MIDLOG.TXT가 남습니다.
+- E-M1 Mark I의 1.0.0-beta.1과 다른 기종의 펌웨어는 그대로입니다.
+- [릴리스 노트](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.3)
 
 ### 도구 1.5.2 (2026-12-31)
 - E-M1 Mark I: 미드톤 시험판을 1.1.0-beta.3에서 1.1.0-beta.5로 바꿨습니다. 버튼을 누른 채 값을 바꾸고 INFO를 누른 뒤 버튼을 뗄 때 계조 창이 닫히는 경우를 막았습니다. 실제 카메라에서는 아직 확인하지 않았습니다.
