@@ -4,7 +4,7 @@
 
 | Stock firmware | Official file | Build | Real-camera test |
 |:-:|---|---|---|
-| 4.6 | `OLY_E_109_4600_0000_0000.BIN` | test builds 1.0.0-beta.1, 1.1.0-beta.3 | ❌ Not done (emulator only) |
+| 4.6 | `OLY_E_109_4600_0000_0000.BIN` | test builds 1.0.0-beta.1, 1.1.0-beta.5 | ❌ Not done (emulator only) |
 
 Downloading, installing, converting recipes and restoring stock firmware are covered in the [README](../../README_EN.md#installation).
 
@@ -15,7 +15,7 @@ Downloading, installing, converting recipes and restoring stock firmware are cov
 - Color recipes (Light), Manage recipes (21 slots)
 - Film grain (saved per recipe), star ratings
 - XMP beside the RAW
-- Midtone adjustment (test build 1.1.0-beta.3 only)
+- Midtone adjustment (test build 1.1.0-beta.5 only)
 
 Not included: Heavy, Super Heavy, the hybrid shutter, the video record limit removal and the focus stacking lens limit removal.
 
@@ -34,12 +34,13 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 
 The slot menu of Manage recipes (Amount, Move, Import from card, Clear) works as described under [Managing recipes for the E-M1 Mark II](E-M1_Mark_II.md#managing-recipes). The screens there are from the E-M1 Mark II. On this camera the slot menu also has a Grain row and has no Recipe mode row.
 
-## Midtone (test build 1.1.0-beta.3)
+## Midtone (test build 1.1.0-beta.5)
 
-> [!WARNING]
-> **Known issue:** in 1.1.0-beta.3, pressing INFO on the Midtone screen closes the window. A fix is in progress.
+> [!NOTE]
+> About 1.1.0-beta.5: it blocks one case where the Highlight & Shadow window closed: changing the value while holding a button, pressing INFO, then releasing the button. Not yet confirmed on a real camera.
+> If INFO still closes the window, take a picture right away. A log file, MIDLOG.TXT, is then left at the top of the card.
 
-In the tool, choose **Test build** under **Build** and pick 1.1.0-beta.3 from the list (`--test 1.1.0-beta.3` on the command line). 1.0.0-beta.1 does not have it.
+In the tool, choose **Test build** under **Build** and pick 1.1.0-beta.5 from the list (`--test 1.1.0-beta.5` on the command line). 1.0.0-beta.1 does not have it.
 
 - In the Highlight & Shadow window, **INFO** opens the Midtone screen and INFO again goes back.
 - Adjust from -7 to +7 with a dial or the up and down buttons. A long press of **OK** resets it to 0.

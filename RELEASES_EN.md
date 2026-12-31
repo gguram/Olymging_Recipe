@@ -8,7 +8,8 @@ Always download one file: `Olymging_Recipe_<version>.zip` from the [latest relea
 
 | Release | Date | E-M1 Mark II | E-M5 Mark II | E-M10 Mark II | E-M5 Mark III | E-M1 Mark I | E-M5 Mark I |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [Tool 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) (latest) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.1.0-beta.2 🧪 |
+| [Tool 1.5.2](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.2) (latest) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.5 optional) | 1.1.0-beta.2 🧪 |
+| [Tool 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.1.0-beta.2 🧪 |
 | [Tool 1.5.0](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.0) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.0.0-beta.1 🧪 |
 | [Tool 1.4.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4.1) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.0.0-beta.1 🧪 |
 | [Tool 1.4](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 |
@@ -21,6 +22,12 @@ Always download one file: `Olymging_Recipe_<version>.zip` from the [latest relea
 Each cell is that camera's firmware version in the release. ✅ confirmed on a real camera · 🧪 test support (not yet, or only partly, confirmed on a real camera; the number ends in -beta.N) · – not included
 
 ## Changes
+
+### Tool 1.5.2 (2026-12-31)
+- E-M1 Mark I: the Midtone test build is now 1.1.0-beta.5 instead of 1.1.0-beta.3. It blocks one case where the Highlight & Shadow window closed: changing the value while holding a button, pressing INFO, then releasing the button. Not yet confirmed on a real camera.
+- If INFO still closes the window, take a picture right away. A log file, MIDLOG.TXT, is then left at the top of the card.
+- The default E-M1 Mark I build (1.0.0-beta.1) and the firmware for the other cameras are unchanged.
+- [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.2)
 
 ### Tool 1.5.1 (2026-12-31)
 - E-M5 Mark I: the test build is now 1.1.0-beta.2. It adds Manage recipes (mix, move, import one at a time, clear), recipes saved in Mysets and XMP beside the RAW, and fixes recipes staying on after a reset or a Myset recall. Checked in an emulator only; it has never run on a real camera.

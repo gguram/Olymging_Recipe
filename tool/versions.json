@@ -2,6 +2,29 @@
   "_note": "릴리스 기록 (새 것이 위). 맨 위가 지금 버전이고 도구 제목과 최신 릴리스 이름이 됩니다. 빌드나 도구가 바뀌면 맨 위에 새 버전을 더하고 python tool/make_notes.py 를 돌리세요. status: ok=실제 카메라에서 확인, test=시험 지원. version은 도구 버전, builds의 label은 기종별 펌웨어 버전(docs/VERSIONING.md). name은 도구 버전이 생기기 전 릴리스의 표시 이름.",
   "versions": [
     {
+      "version": "1.5.2",
+      "tag": "v1.5.2",
+      "date": "2026-12-31",
+      "builds": {
+        "em1mk2": {"label": "1.2.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.2"},
+        "em5mk3": {"label": "1.0.0-beta.1", "status": "test"},
+        "em1mk1": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.5"},
+        "em5mk1": {"label": "1.1.0-beta.2", "status": "test"}
+      },
+      "ko": [
+        "E-M1 Mark I: 미드톤 시험판을 1.1.0-beta.3에서 1.1.0-beta.5로 바꿨습니다. 버튼을 누른 채 값을 바꾸고 INFO를 누른 뒤 버튼을 뗄 때 계조 창이 닫히는 경우를 막았습니다. 실제 카메라에서는 아직 확인하지 않았습니다.",
+        "그래도 INFO에 창이 닫히면 바로 사진을 한 장 찍어 주세요. 카드 맨 위에 기록 파일 MIDLOG.TXT가 남습니다.",
+        "E-M1 Mark I의 기본 판(1.0.0-beta.1)과 다른 기종의 펌웨어는 그대로입니다."
+      ],
+      "en": [
+        "E-M1 Mark I: the Midtone test build is now 1.1.0-beta.5 instead of 1.1.0-beta.3. It blocks one case where the Highlight & Shadow window closed: changing the value while holding a button, pressing INFO, then releasing the button. Not yet confirmed on a real camera.",
+        "If INFO still closes the window, take a picture right away. A log file, MIDLOG.TXT, is then left at the top of the card.",
+        "The default E-M1 Mark I build (1.0.0-beta.1) and the firmware for the other cameras are unchanged."
+      ]
+    },
+    {
       "version": "1.5.1",
       "tag": "v1.5.1",
       "date": "2026-12-31",

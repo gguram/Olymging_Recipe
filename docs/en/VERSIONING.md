@@ -33,7 +33,8 @@ The converter (the ZIP) has its own version, written **Tool 1.5.0**. It is the n
 | E-M10 Mark II | 1.1.0-beta.2 | v3 | 2026-12-30 | Grain per recipe, recipes in Mysets, hybrid shutter, XMP beside the RAW | ❌ Emulator only |
 | E-M10 Mark II | 1.0.0-beta.1 | v1g | 2026-12-25 | Color recipes, grain, ratings | ⚠️ This build not checked |
 | E-M5 Mark III | 1.0.0-beta.1 | t5 | 2026-12-30 | First test build | ❌ Emulator only |
-| E-M1 Mark I | 1.1.0-beta.3 | t4 | 2026-12-30 | Midtone screen matched to the stock look | ❌ Emulator only |
+| E-M1 Mark I | 1.1.0-beta.5 | t6 | 2026-12-31 | Blocks one case where the Midtone window closed, logs the reason to MIDLOG.TXT | ❌ Emulator only |
+| E-M1 Mark I | 1.1.0-beta.3 | t4 | 2026-12-30 | Midtone screen matched to the stock look (replaced by 1.1.0-beta.5) | ❌ Emulator only |
 | E-M1 Mark I | 1.1.0-beta.2 | t3 | 2026-12-30 | Midtone adjustment (replaced by 1.1.0-beta.3) | ❌ Emulator only |
 | E-M1 Mark I | 1.0.0-beta.1 | t2 | 2026-12-30 | First test build | ❌ Emulator only |
 | E-M5 Mark I | 1.1.0-beta.2 | t2 | 2026-12-31 | Manage recipes, recipes saved in Mysets, XMP beside the RAW | ❌ Emulator only |

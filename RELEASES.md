@@ -8,7 +8,8 @@
 
 | 릴리스 | 날짜 | E-M1 Mark II | E-M5 Mark II | E-M10 Mark II | E-M5 Mark III | E-M1 Mark I | E-M5 Mark I |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [도구 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) (최신) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.1.0-beta.2 🧪 |
+| [도구 1.5.2](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.2) (최신) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.5 선택 가능) | 1.1.0-beta.2 🧪 |
+| [도구 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.1.0-beta.2 🧪 |
 | [도구 1.5.0](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.0) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.0.0-beta.1 🧪 |
 | [도구 1.4.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4.1) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 선택 가능) | 1.0.0-beta.1 🧪 |
 | [도구 1.4](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.4) | 2026-12-30 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.2 선택 가능) | 1.0.0-beta.1 🧪 |
@@ -21,6 +22,12 @@
 칸의 숫자는 그 릴리스에 든 기종별 펌웨어 버전입니다. ✅ 실제 카메라에서 확인 · 🧪 시험 지원(실제 카메라 확인 전이거나 일부만 확인, 번호 뒤에 -beta.N) · – 없음
 
 ## 바뀐 점
+
+### 도구 1.5.2 (2026-12-31)
+- E-M1 Mark I: 미드톤 시험판을 1.1.0-beta.3에서 1.1.0-beta.5로 바꿨습니다. 버튼을 누른 채 값을 바꾸고 INFO를 누른 뒤 버튼을 뗄 때 계조 창이 닫히는 경우를 막았습니다. 실제 카메라에서는 아직 확인하지 않았습니다.
+- 그래도 INFO에 창이 닫히면 바로 사진을 한 장 찍어 주세요. 카드 맨 위에 기록 파일 MIDLOG.TXT가 남습니다.
+- E-M1 Mark I의 기본 판(1.0.0-beta.1)과 다른 기종의 펌웨어는 그대로입니다.
+- [릴리스 노트](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.2)
 
 ### 도구 1.5.1 (2026-12-31)
 - E-M5 Mark I: 시험판을 1.1.0-beta.2로 바꿨습니다. 레시피 관리(적용량, 위치 변경, 하나씩 가져오기, 비우기), 내설정에 레시피 저장, RAW 옆 XMP를 더했고, 초기화하거나 내설정을 불러도 레시피가 켜진 채 남던 문제를 고쳤습니다. 에뮬레이터에서만 확인했고 실제 카메라에서는 한 번도 실행하지 않았습니다.
