@@ -4,17 +4,26 @@
 
 | Stock firmware | Official file | Build | Real-camera test |
 |:-:|---|---|---|
-| 3.7 | `OLY_E_125_3700_0000_0000.BIN` | 1.2.0 (confirmed) | ✅ Done |
+| 3.7 | `OLY_E_125_3700_0000_0000.BIN` | 1.3.0 (confirmed) | ✅ Done (the Super Control Panel AF area dial is checked in the emulator only) |
 
 Downloading, installing, converting recipes and restoring stock firmware are covered in the [README](../../README_EN.md#installation).
+
+> [!WARNING]
+> **If you use 1.0.0 to 1.2.0, update to 1.3.0.** It fixes a problem where pressing the HDR / drive button with a recipe in use could shut the camera down. No need to import recipes again.
+
+The installed version is shown in the Manage recipes row of **Shooting Menu 1**.
 
 ## What is included
 - Color recipes (Light, Heavy, Super Heavy), Manage recipes (16 slots)
 - Film grain (saved per recipe), star ratings
+- [Handheld High Res Shot](#handheld-high-res-shot), [Live ND](#live-nd)
 - Hybrid shutter
+- XMP saved beside the RAW (for Lightroom)
 - Video record limit removed, focus stacking lens limit removed, recipes saved in custom modes
 
-Saving an XMP beside the RAW is not in this build (1.2.0).
+Known issues:
+- The `.XMP` of the last RAW may not be written until the next picture is saved. If you turn the camera off right away, that picture may have no `.XMP`.
+- After power-on, a picture taken by touch shutter or the phone app without a half-press may be saved without grain, and Heavy as Light. Half-press the shutter button once and they apply.
 
 ## Color recipes
 
@@ -45,6 +54,35 @@ Round grain modeled on negative film, coarser in the shadows and finer in the hi
 
 Rate images in playback with the front buttons (Fn1/Fn2). Set how many stars each button gives in **Playback Menu > Rating buttons** (in place of the stock Print Order row); the row is grayed out with no card or no pictures. Lightroom and Windows Explorer read the rating (XMP inside JPGs, a .XMP sidecar for ORFs).
 
+## Handheld High Res Shot
+
+Makes a picture of about 50 megapixels (8160×6120) without a tripod. One press takes a series of frames and the camera merges them.
+
+1. Pick High Res Shot in the drive list and press **INFO** (or open High Res Shot in the menu).
+2. Set **Shooting Method** to **Handheld**. **Tripod** is the stock method.
+3. Turn image stabilization on and press the shutter once. Processing takes about 25 s; the playback, MENU and OK buttons wait until it is done.
+
+- In test pictures, merged scenes had about 1.5 to 1.7 times the detail of a normal picture.
+- A scene with weak or blurry detail may be built from the first frame only. The file is still high-res, but its detail is about that of a normal picture.
+- High-res pictures (tripod included) get only the **colors** of the recipe. Grain, Heavy and Super Heavy are not applied.
+
+## Live ND
+
+Makes a long exposure as if an ND filter were fitted. One press takes a series of frames and merges them into one picture.
+
+1. Pick **Live ND**, next to High Res Shot, in the drive list.
+2. Press **INFO** to choose the strength (ND2 to ND512).
+3. Press the shutter once. The shutter speed on screen and in the picture data is the total exposure time.
+
+| Shutter per frame | ND2 | ND8 | ND32 | ND64 | ND128 | ND256 | ND512 |
+|---|---|---|---|---|---|---|---|
+| 1/60 s | 1/30 s | 1/8 s | 1/2 s | 1 s | 2 s | 4 s | 8 s |
+| 1/30 s | 1/15 s | 1/4 s | 1 s | 2 s | 4 s | 8 s | 15 s |
+
+- The shutter of each frame does not go slower than 1/30 s.
+- S-AF and electronic-shutter sequential shooting are used only during the shot; your settings then come back. Keep the camera still while it shoots.
+- ND8 is confirmed on a real camera. The other strengths are checked in the emulator only.
+
 ## Hybrid shutter
 
 For single shots, the shutter type follows the shutter speed. Turn it on in **Shooting Menu 2 > Anti-Shock/Silent > Hybrid Shutter** (Off by default). Works in P, A, S and M.
@@ -55,13 +93,16 @@ For single shots, the shutter type follows the shutter speed. Turn it on in **Sh
 | faster than 1/320 s to 1/8000 s | mechanical |
 | faster than 1/8000 s to 1/32000 s | electronic |
 
-- Works in single, anti-shock single and self-timer, without changing the drive mode. Sequential, silent, flash, High Res Shot, Pro Capture, HDR, bracketing and bulb work as stock.
+- Works in single, anti-shock single and self-timer, without changing the drive mode. It does not act in sequential, silent, flash, High Res Shot, Live ND, Pro Capture, HDR, bracketing or bulb.
 - Above 1/8000 s, as with the stock silent shutter, fast subjects can look skewed and LED lighting can show banding.
 
 ## Other features
 
 - **Video recording time**: the limit for one clip (29 minutes on stock) is raised to 9 hours. The real length depends on card space, battery and heat.
 - **Focus stacking**: the supported-lens check of in-camera Focus Stacking is removed. It can be used with AF lenses that are not on the supported list, but the result is not guaranteed.
+- **XMP beside the RAW**: saves a Lightroom `.XMP` beside each RAW shot with a recipe.
+- **AF area cell of the Super Control Panel**: turning the dial changes the AF target type (all, single and so on). In this build it is checked in the emulator only.
+- **Playback info**: shows the name of the recipe used. For RAW-only pictures the name is read from the `.XMP` beside it (checked in the emulator only).
 - **Custom modes**: registering a custom mode (C1 to C3) while a recipe is on saves the recipe and its grain too. Recalling it turns them on.
 
 ## Using the Super Control Panel

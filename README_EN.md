@@ -41,7 +41,7 @@ Each camera gets a different set. Click a camera name for how to use it and the 
 
 | Camera | Recipes | Heavy, Super Heavy | Grain | Ratings | Hybrid shutter | Other features |
 |---|:-:|:-:|:-:|:-:|:-:|---|
-| [E-M1 Mark II](docs/en/E-M1_Mark_II.md) | ✓ | ✓ | ✓ | ✓ | ✓ | Video record limit removed, focus stacking lens limit removed, recipes in custom modes |
+| [E-M1 Mark II](docs/en/E-M1_Mark_II.md) | ✓ | ✓ | ✓ | ✓ | ✓ | Handheld High Res Shot, Live ND, XMP beside RAW, video record limit removed, focus stacking lens limit removed, recipes in custom modes |
 | [E-M5 Mark II](docs/en/E-M5_Mark_II.md) | ✓ | – | ✓ | ✓ | – | – |
 | [E-M10 Mark II](docs/en/E-M10_Mark_II.md) | ✓ | – | ✓ | ✓ | Test build 1.1.0-beta.2 only | Test build 1.1.0-beta.2 only: recipes in Mysets, XMP beside the RAW |
 | [E-M5 Mark III](docs/en/E-M5_Mark_III.md) | ✓ | ✓ | ✓ | ✓ | ✓ | Video record limit removed, focus stacking lens limit removed, recipes in custom modes, XMP beside the RAW |

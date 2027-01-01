@@ -8,7 +8,8 @@ Always download one file: `Olymging_Recipe_<version>.zip` from the [latest relea
 
 | Release | Date | E-M1 Mark II | E-M5 Mark II | E-M10 Mark II | E-M5 Mark III | E-M1 Mark I | E-M5 Mark I |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [Tool 1.5.3](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.3) (latest) | 2027-01-01 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.6 optional) | 1.1.0-beta.2 🧪 |
+| [Tool 1.5.4](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.4) (latest) | 2027-01-01 | 1.3.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.6 optional) | 1.1.0-beta.2 🧪 |
+| [Tool 1.5.3](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.3) | 2027-01-01 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.6 optional) | 1.1.0-beta.2 🧪 |
 | [Tool 1.5.2](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.2) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.5 optional) | 1.1.0-beta.2 🧪 |
 | [Tool 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.1.0-beta.2 🧪 |
 | [Tool 1.5.0](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.0) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.0.0-beta.1 🧪 |
@@ -23,6 +24,15 @@ Always download one file: `Olymging_Recipe_<version>.zip` from the [latest relea
 Each cell is that camera's firmware version in the release. ✅ confirmed on a real camera · 🧪 test support (not yet, or only partly, confirmed on a real camera; the number ends in -beta.N) · – not included
 
 ## Changes
+
+### Tool 1.5.4 (2027-01-01)
+- E-M1 Mark II 1.3.0: fixes a problem where pressing the HDR / drive button with a recipe in use could shut the camera down. Update if you use 1.0.0 to 1.2.0. No need to import recipes again.
+- Handheld High Res Shot: makes a picture of about 50 megapixels without a tripod. Processing takes about 25 s. Only the recipe's colors are applied, not grain or Heavy. A scene with weak or blurry detail may be built from the first frame only, with about the detail of a normal picture.
+- Live ND: merges a series of frames into one long exposure (ND2 to ND512). ND8 is confirmed on a real camera; the other strengths are checked in the emulator only.
+- Saves a Lightroom XMP beside a RAW shot with a recipe, and playback info shows the recipe name. C1 to C3 keep their recipe when you reorder recipes, and the elapsed time of videos longer than 1 h 59 min is fixed.
+- Turning the dial in the AF area cell of the Super Control Panel changes the AF target type. In this build it is checked in the emulator only.
+- The firmware for the other cameras is unchanged.
+- [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.4)
 
 ### Tool 1.5.3 (2027-01-01)
 - E-M1 Mark I: the Midtone test build is now 1.1.0-beta.6 instead of 1.1.0-beta.5. It blocks two more cases where the Highlight & Shadow window could close on INFO: opening the window before Midtone is ready, and pressing INFO, then changing the value while holding a button and releasing it. Whether this is the cause of the reported problem is not settled, and it has not been confirmed on a real camera.

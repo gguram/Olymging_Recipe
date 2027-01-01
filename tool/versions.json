@@ -2,6 +2,35 @@
   "_note": "릴리스 기록 (새 것이 위). 맨 위가 지금 버전이고 도구 제목과 최신 릴리스 이름이 됩니다. 빌드나 도구가 바뀌면 맨 위에 새 버전을 더하고 python tool/make_notes.py 를 돌리세요. status: ok=실제 카메라에서 확인, test=시험 지원. version은 도구 버전, builds의 label은 기종별 펌웨어 버전(docs/VERSIONING.md). name은 도구 버전이 생기기 전 릴리스의 표시 이름.",
   "versions": [
     {
+      "version": "1.5.4",
+      "tag": "v1.5.4",
+      "date": "2027-01-01",
+      "builds": {
+        "em1mk2": {"label": "1.3.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.2"},
+        "em5mk3": {"label": "1.0.0-beta.1", "status": "test"},
+        "em1mk1": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.6"},
+        "em5mk1": {"label": "1.1.0-beta.2", "status": "test"}
+      },
+      "ko": [
+        "E-M1 Mark II 1.3.0: 레시피를 쓰는 중에 HDR/연사 버튼을 누르면 카메라가 꺼질 수 있던 문제를 고쳤습니다. 1.0.0 ~ 1.2.0을 쓰고 있다면 업데이트하세요. 레시피는 다시 가져오지 않아도 됩니다.",
+        "손에 들고 고해상도: 삼각대 없이 약 5천만 화소 사진을 만듭니다. 처리에 약 25초 걸립니다. 레시피는 색만 들어가고 그레인과 Heavy는 빠집니다. 무늬가 약하거나 흐린 장면은 첫 장만으로 만들어 세부가 일반 사진과 비슷할 수 있습니다.",
+        "라이브 ND: 여러 장을 한 장으로 합쳐 긴 노출 사진을 만듭니다(ND2 ~ ND512). 실제 카메라에서는 ND8을 확인했고, 다른 세기는 에뮬레이터로만 확인했습니다.",
+        "레시피로 찍은 RAW 옆에 Lightroom용 XMP를 저장하고, 재생 정보에 레시피 이름이 나옵니다. 레시피 순서를 바꿔도 C1~C3이 같은 레시피를 부르고, 1시간 59분을 넘는 영상의 경과 시간 표시도 고쳤습니다.",
+        "슈퍼 컨트롤 패널의 AF 영역 칸에서 다이얼을 돌리면 AF 타깃 종류가 바뀝니다. 이 판에서는 에뮬레이터로만 확인했습니다.",
+        "다른 기종의 펌웨어는 그대로입니다."
+      ],
+      "en": [
+        "E-M1 Mark II 1.3.0: fixes a problem where pressing the HDR / drive button with a recipe in use could shut the camera down. Update if you use 1.0.0 to 1.2.0. No need to import recipes again.",
+        "Handheld High Res Shot: makes a picture of about 50 megapixels without a tripod. Processing takes about 25 s. Only the recipe's colors are applied, not grain or Heavy. A scene with weak or blurry detail may be built from the first frame only, with about the detail of a normal picture.",
+        "Live ND: merges a series of frames into one long exposure (ND2 to ND512). ND8 is confirmed on a real camera; the other strengths are checked in the emulator only.",
+        "Saves a Lightroom XMP beside a RAW shot with a recipe, and playback info shows the recipe name. C1 to C3 keep their recipe when you reorder recipes, and the elapsed time of videos longer than 1 h 59 min is fixed.",
+        "Turning the dial in the AF area cell of the Super Control Panel changes the AF target type. In this build it is checked in the emulator only.",
+        "The firmware for the other cameras is unchanged."
+      ]
+    },
+    {
       "version": "1.5.3",
       "tag": "v1.5.3",
       "date": "2027-01-01",

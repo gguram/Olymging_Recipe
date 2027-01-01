@@ -25,6 +25,7 @@ The converter (the ZIP) has its own version, written **Tool 1.5.0**. It is the n
 
 | Camera | Firmware version | Old name | Date | Changes | Real camera check |
 |---|---|---|---|---|---|
+| E-M1 Mark II | 1.3.0 | hr52 | 2027-01-01 | Handheld High Res Shot, Live ND, XMP beside RAW, HDR / drive button shutdown fixed | ✅ (Super Control Panel AF area dial: emulator only) |
 | E-M1 Mark II | 1.2.0 | hs3 | 2026-12-28 | Hybrid shutter | ✅ |
 | E-M1 Mark II | 1.1.1 | hv12 | 2026-12-25 | Heavy down to about 4 s, Super Heavy to about 16 s | ✅ |
 | E-M1 Mark II | 1.1.0 | hv6 | 2026-12-25 | Recipe modes Light / Heavy / Super Heavy, grain per recipe | ✅ |

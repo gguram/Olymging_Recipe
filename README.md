@@ -41,7 +41,7 @@
 
 | 기종 | 레시피 | Heavy·Super Heavy | 그레인 | 별점 | 하이브리드 셔터 | 그 밖의 기능 |
 |---|:-:|:-:|:-:|:-:|:-:|---|
-| [E-M1 Mark II](docs/E-M1_Mark_II.md) | ✓ | ✓ | ✓ | ✓ | ✓ | 녹화 시간 제한 해제, 포커스 스태킹 렌즈 제한 해제, 커스텀 모드에 레시피 저장 |
+| [E-M1 Mark II](docs/E-M1_Mark_II.md) | ✓ | ✓ | ✓ | ✓ | ✓ | 손에 들고 고해상도, 라이브 ND, RAW 옆 XMP, 녹화 시간 제한 해제, 포커스 스태킹 렌즈 제한 해제, 커스텀 모드에 레시피 저장 |
 | [E-M5 Mark II](docs/E-M5_Mark_II.md) | ✓ | – | ✓ | ✓ | – | – |
 | [E-M10 Mark II](docs/E-M10_Mark_II.md) | ✓ | – | ✓ | ✓ | 시험판 1.1.0-beta.2만 | 시험판 1.1.0-beta.2만: 마이세트에 레시피 저장, RAW 옆 XMP |
 | [E-M5 Mark III](docs/E-M5_Mark_III.md) | ✓ | ✓ | ✓ | ✓ | ✓ | 녹화 시간 제한 해제, 포커스 스태킹 렌즈 제한 해제, 커스텀 모드에 레시피 저장, RAW 옆 XMP |
