@@ -8,7 +8,8 @@ Always download one file: `Olymging_Recipe_<version>.zip` from the [latest relea
 
 | Release | Date | E-M1 Mark II | E-M5 Mark II | E-M10 Mark II | E-M5 Mark III | E-M1 Mark I | E-M5 Mark I |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [Tool 1.5.4](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.4) (latest) | 2027-01-01 | 1.3.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.6 optional) | 1.1.0-beta.2 🧪 |
+| [Tool 1.5.5](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.5) (latest) | 2027-01-01 | 1.3.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.7 optional) | 1.1.0-beta.2 🧪 |
+| [Tool 1.5.4](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.4) | 2027-01-01 | 1.3.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.6 optional) | 1.1.0-beta.2 🧪 |
 | [Tool 1.5.3](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.3) | 2027-01-01 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.6 optional) | 1.1.0-beta.2 🧪 |
 | [Tool 1.5.2](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.2) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.5 optional) | 1.1.0-beta.2 🧪 |
 | [Tool 1.5.1](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.1) | 2026-12-31 | 1.2.0 ✅ | 1.0.0 ✅ | 1.0.0-beta.1 🧪 (1.1.0-beta.2 optional) | 1.0.0-beta.1 🧪 | 1.0.0-beta.1 🧪 (1.1.0-beta.3 optional) | 1.1.0-beta.2 🧪 |
@@ -24,6 +25,14 @@ Always download one file: `Olymging_Recipe_<version>.zip` from the [latest relea
 Each cell is that camera's firmware version in the release. ✅ confirmed on a real camera · 🧪 test support (not yet, or only partly, confirmed on a real camera; the number ends in -beta.N) · – not included
 
 ## Changes
+
+### Tool 1.5.5 (2027-01-01)
+- E-M1 Mark I experimental build 1.1.0-beta.7: the horizontal recipe list opened from Picture Mode in the Super Control Panel no longer closes on INFO. It replaces 1.1.0-beta.6.
+- It has never run on a real camera and is checked in the emulator only. That the reported screen was this list is an assumption. Install only if you can accept the risk of a camera that no longer starts.
+- The build the tool selects at first is still 1.0.0-beta.1. For the experimental build, choose Test build under Build in the tool and pick 1.1.0-beta.7 from the list. Midtone is only in this build as well.
+- If INFO still closes a screen, tell us which screen it was and how you opened it.
+- E-M1 Mark I 1.0.0-beta.1 and the firmware for the other cameras are unchanged.
+- [release note](https://github.com/gguram/Olymging_Recipe/releases/tag/v1.5.5)
 
 ### Tool 1.5.4 (2027-01-01)
 - E-M1 Mark II 1.3.0: fixes a problem where pressing the HDR / drive button with a recipe in use could shut the camera down. Update if you use 1.0.0 to 1.2.0. No need to import recipes again.

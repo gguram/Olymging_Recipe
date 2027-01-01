@@ -40,7 +40,7 @@
 "없음": "none",
 "{name}에는 그 시험판이 없습니다. 있는 시험판: {list}": "There is no such test build for the {name}. Test builds: {list}",
 "주의: {name} {build}은 실제 카메라에서 확인하지 않은 시험판입니다. 설치 후 문제가 생기면 restore 폴더의 순정 파일로 되돌리세요.": "Caution: {name} {build} is a test build that has not been checked on a real camera. If anything goes wrong after installing it, go back with the stock file in the restore folder.",
-"하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤 조절 화면이 열립니다.": "Pressing INFO in the Highlight & Shadow window opens a Midtone screen.",
+"실험판: 하이라이트·섀도 계조 창에서 INFO를 누르면 미드톤 조절 화면이 열리고, 레시피 가로 목록은 INFO를 눌러도 닫히지 않습니다.": "Experimental: pressing INFO in the Highlight & Shadow window opens a Midtone screen, and the horizontal recipe list stays open on INFO.",
 "레시피마다 그레인, 마이세트에 레시피 저장, 하이브리드 셔터, RAW 옆 XMP.": "Grain per recipe, recipe saved in Mysets, hybrid shutter, XMP beside the RAW.",
 "감지된 기종: {name}, 순정 {fw}  (만들 펌웨어 버전 {build})": "Detected camera: {name}, stock {fw}  (building firmware version {build})",
 "파일을 찾을 수 없습니다: {path}": "File not found: {path}",

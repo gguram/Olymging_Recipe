@@ -2,6 +2,33 @@
   "_note": "릴리스 기록 (새 것이 위). 맨 위가 지금 버전이고 도구 제목과 최신 릴리스 이름이 됩니다. 빌드나 도구가 바뀌면 맨 위에 새 버전을 더하고 python tool/make_notes.py 를 돌리세요. status: ok=실제 카메라에서 확인, test=시험 지원. version은 도구 버전, builds의 label은 기종별 펌웨어 버전(docs/VERSIONING.md). name은 도구 버전이 생기기 전 릴리스의 표시 이름.",
   "versions": [
     {
+      "version": "1.5.5",
+      "tag": "v1.5.5",
+      "date": "2027-01-01",
+      "builds": {
+        "em1mk2": {"label": "1.3.0", "status": "ok"},
+        "em5mk2": {"label": "1.0.0", "status": "ok"},
+        "em10mk2": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.2"},
+        "em5mk3": {"label": "1.0.0-beta.1", "status": "test"},
+        "em1mk1": {"label": "1.0.0-beta.1", "status": "test", "preview": "1.1.0-beta.7"},
+        "em5mk1": {"label": "1.1.0-beta.2", "status": "test"}
+      },
+      "ko": [
+        "E-M1 Mark I 실험판 1.1.0-beta.7: 슈퍼 컨트롤 패널의 픽처 모드에서 연 레시피 가로 목록이 INFO를 눌러도 닫히지 않습니다. 1.1.0-beta.6을 대신합니다.",
+        "실제 카메라에서 한 번도 실행하지 않았고 에뮬레이터로만 확인했습니다. 제보된 화면이 이 목록이었는지는 추정입니다. 켜지지 않게 될 위험을 받아들일 수 있을 때만 설치하세요.",
+        "도구가 처음 골라 두는 판은 1.0.0-beta.1 그대로입니다. 실험판은 도구의 \"만들 판\"에서 시험판을 고르고 목록에서 1.1.0-beta.7을 골라 주세요. 미드톤도 이 판에만 있습니다.",
+        "INFO에 화면이 닫히면 어느 화면에서 어떻게 열었는지 알려 주세요.",
+        "E-M1 Mark I의 1.0.0-beta.1과 다른 기종의 펌웨어는 그대로입니다."
+      ],
+      "en": [
+        "E-M1 Mark I experimental build 1.1.0-beta.7: the horizontal recipe list opened from Picture Mode in the Super Control Panel no longer closes on INFO. It replaces 1.1.0-beta.6.",
+        "It has never run on a real camera and is checked in the emulator only. That the reported screen was this list is an assumption. Install only if you can accept the risk of a camera that no longer starts.",
+        "The build the tool selects at first is still 1.0.0-beta.1. For the experimental build, choose Test build under Build in the tool and pick 1.1.0-beta.7 from the list. Midtone is only in this build as well.",
+        "If INFO still closes a screen, tell us which screen it was and how you opened it.",
+        "E-M1 Mark I 1.0.0-beta.1 and the firmware for the other cameras are unchanged."
+      ]
+    },
+    {
       "version": "1.5.4",
       "tag": "v1.5.4",
       "date": "2027-01-01",

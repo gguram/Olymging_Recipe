@@ -22,7 +22,7 @@
 | 정식 지원 | [E-M5 Mark II](docs/E-M5_Mark_II.md) | 4.1 | `OLY_E_118_4100_0000_0000.BIN` | ✅ 완료 |
 | 시험 지원 | [E-M10 Mark II](docs/E-M10_Mark_II.md) | 1.4 | `OLY_E_120_1400_0000_0000.BIN` | ⚠️ 이전 판만 (시험판 1.0.0-beta.1, 1.1.0-beta.2 모두 미확인) |
 | 시험 지원 | [E-M5 Mark III](docs/E-M5_Mark_III.md) | 1.7 | `OLY_E_137_1700_0000_0000.BIN` | ❌ 안 함 (에뮬레이터만) |
-| 시험 지원 | [E-M1 Mark I](docs/E-M1_Mark_I.md) | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ 안 함 (시험판 1.0.0-beta.1, 1.1.0-beta.6 모두 에뮬레이터만) |
+| 시험 지원 | [E-M1 Mark I](docs/E-M1_Mark_I.md) | 4.6 | `OLY_E_109_4600_0000_0000.BIN` | ❌ 안 함 (시험판 1.0.0-beta.1, 실험판 1.1.0-beta.7 모두 에뮬레이터만) |
 | 시험 지원 | [E-M5 Mark I](docs/E-M5_Mark_I.md) | 2.3 | `OLY_E_097_2300_0000_0000.BIN` | ❌ 안 함 (에뮬레이터만) |
 
 **공식 파일**: 순정 펌웨어 파일을 직접 받아서 도구에 넣습니다.
@@ -45,7 +45,7 @@
 | [E-M5 Mark II](docs/E-M5_Mark_II.md) | ✓ | – | ✓ | ✓ | – | – |
 | [E-M10 Mark II](docs/E-M10_Mark_II.md) | ✓ | – | ✓ | ✓ | 시험판 1.1.0-beta.2만 | 시험판 1.1.0-beta.2만: 마이세트에 레시피 저장, RAW 옆 XMP |
 | [E-M5 Mark III](docs/E-M5_Mark_III.md) | ✓ | ✓ | ✓ | ✓ | ✓ | 녹화 시간 제한 해제, 포커스 스태킹 렌즈 제한 해제, 커스텀 모드에 레시피 저장, RAW 옆 XMP |
-| [E-M1 Mark I](docs/E-M1_Mark_I.md) | ✓ | – | ✓ | ✓ | – | RAW 옆 XMP, 미드톤 조절(시험판 1.1.0-beta.6만) |
+| [E-M1 Mark I](docs/E-M1_Mark_I.md) | ✓ | – | ✓ | ✓ | – | RAW 옆 XMP, 미드톤 조절(실험판 1.1.0-beta.7만) |
 | [E-M5 Mark I](docs/E-M5_Mark_I.md) | ✓ | – | – | – | – | 내설정에 레시피 저장, RAW 옆 XMP |
 
 - **컬러 레시피**: 니콘 레시피(.NP3)나 라이트룸 프리셋(.xmp, .lrtemplate)을 카메라용 레시피(.OMR)로 바꿔, 화상효과 목록이나 슈퍼 컨트롤 패널에서 고릅니다. 흑백 레시피는 진짜 흑백으로 찍힙니다.

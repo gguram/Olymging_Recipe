@@ -4,7 +4,7 @@
 
 | Stock firmware | Official file | Build | Real-camera test |
 |:-:|---|---|---|
-| 4.6 | `OLY_E_109_4600_0000_0000.BIN` | test builds 1.0.0-beta.1, 1.1.0-beta.6 | ❌ Not done (emulator only) |
+| 4.6 | `OLY_E_109_4600_0000_0000.BIN` | test build 1.0.0-beta.1, experimental build 1.1.0-beta.7 | ❌ Not done (emulator only) |
 
 Downloading, installing, converting recipes and restoring stock firmware are covered in the [README](../../README_EN.md#installation).
 
@@ -15,7 +15,7 @@ Downloading, installing, converting recipes and restoring stock firmware are cov
 - Color recipes (Light), Manage recipes (21 slots)
 - Film grain (saved per recipe), star ratings
 - XMP beside the RAW
-- Midtone adjustment (test build 1.1.0-beta.6 only)
+- Midtone adjustment (experimental build 1.1.0-beta.7 only)
 
 Not included: Heavy, Super Heavy, the hybrid shutter, the video record limit removal and the focus stacking lens limit removal.
 
@@ -34,16 +34,20 @@ This is the first E-M1, from 2013. Features and menus are nearly the same as on 
 
 The slot menu of Manage recipes (Amount, Move, Import from card, Clear) works as described under [Managing recipes for the E-M1 Mark II](E-M1_Mark_II.md#managing-recipes). The screens there are from the E-M1 Mark II. On this camera the slot menu also has a Grain row and has no Recipe mode row.
 
-## Midtone (test build 1.1.0-beta.6)
+## Midtone (experimental build 1.1.0-beta.7)
 
 > [!NOTE]
-> Midtone is only in test build 1.1.0-beta.6. In 1.0.0-beta.1, which the tool selects at first, INFO closes the window as in the stock firmware.
+> Midtone is only in experimental build 1.1.0-beta.7. In 1.0.0-beta.1, which the tool selects at first, INFO closes the window as in the stock firmware.
 >
-> About 1.1.0-beta.6: it blocks two more cases where the Highlight & Shadow window could close on INFO: opening the window before Midtone is ready, and pressing INFO, then changing the value while holding a button and releasing it. Whether this is the cause of the reported problem is not settled, and it has not been confirmed on a real camera.
+> **What changed in experimental build 1.1.0-beta.7**
+> - The horizontal recipe list opened from Picture Mode in the Super Control Panel no longer closes on INFO. In the emulator, stock firmware and 1.1.0-beta.6 close it and this build keeps it open. OK, MENU and a half-press of the shutter still close it as usual.
+> - If Midtone is not ready when you press INFO in the Highlight & Shadow window, the camera tries to prepare it again, and if that fails the window stays open.
+> - With no recipe on the camera, or at the Color Creator position, INFO in the horizontal list works as in the stock firmware.
+> - That the reported screen was this list is an assumption, and nothing has been checked on a real camera.
 >
-> If INFO still closes the window, take a picture right away. A log file, MIDLOG.TXT, is then left at the top of the card.
+> If INFO still closes a screen, tell us which screen it was and how you opened it. If it was the Highlight & Shadow window, take a picture right away and send the log file MIDLOG.TXT from the top of the card as well. The recipe list is not logged in this file.
 
-In the tool, choose **Test build** under **Build** and pick 1.1.0-beta.6 from the list (`--test 1.1.0-beta.6` on the command line).
+In the tool, choose **Test build** under **Build** and pick 1.1.0-beta.7 from the list (`--test 1.1.0-beta.7` on the command line).
 
 - In the Highlight & Shadow window, **INFO** opens the Midtone screen and INFO again goes back.
 - Adjust from -7 to +7 with a dial or the up and down buttons. A long press of **OK** resets it to 0.
